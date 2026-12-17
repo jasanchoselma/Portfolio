@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortafuegos perimetral, proxy y VPN con pfSense · Prácticas · José Antonio Sancho Selma</title>
+<meta name="description" content="9 prácticas del bloque pfSense: Un bloque entero alrededor de un mismo cortafuegos: empecé instalándolo y acabé con una red segmentada en zona…">
+<meta name="theme-color" content="#0D0E10">
+<meta name="author" content="José Antonio Sancho Selma">
+<meta property="og:title" content="Cortafuegos perimetral, proxy y VPN con pfSense · Prácticas · José Antonio Sancho Selma">
+<meta property="og:description" content="9 prácticas del bloque pfSense: Un bloque entero alrededor de un mismo cortafuegos: empecé instalándolo y acabé con una red segmentada en zona…">
+<meta property="og:url" content="https://jasancho.com/practicas/pfsense/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jasancho.com">
+<meta property="og:image" content="https://jasancho.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jasancho.com/practicas/pfsense/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/practicas/p.css?v=79df411cda">
+<script src="/practicas/p.js?v=79df411cda"></script>
+</head>
+<body style="--c:#4FD8E0">
+<header class="top">
+  <a class="back" href="/#proyectos">← jasancho.com</a>
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/practicas/">/practicas</a><span>/pfsense</span></nav>
+  <button type="button" class="lang" id="lang" aria-label="Cambiar idioma / Switch language"><b data-l="es">EN</b><b data-l="en">ES</b></button>
+</header>
+<main>
+<section class="hero">
+  <p class="kick"><i></i>IPS.01 – IPS.09 · <span data-l="es">2.º trimestre</span><span data-l="en">2nd term</span></p>
+  <h1><span data-l="es">Cortafuegos perimetral, proxy y VPN con pfSense</span><span data-l="en">Perimeter firewall, proxy and VPN with pfSense</span></h1>
+  <p class="intro"><span data-l="es">Un bloque entero alrededor de un mismo cortafuegos: empecé instalándolo y acabé con una red segmentada en zonas, un proxy que inspecciona HTTPS, dos VPN con autenticación contra el dominio y un IDS vigilando el tráfico.</span><span data-l="en">A whole block built around one firewall: I started by installing it and ended up with a network split into zones, a proxy that inspects HTTPS, two VPNs authenticating against the domain and an IDS watching the traffic.</span></p>
+  <dl class="stats">
+    <div><dt><span data-l="es">prácticas</span><span data-l="en">practicals</span></dt><dd>9</dd></div>
+    <div><dt><span data-l="es">destacadas</span><span data-l="en">highlights</span></dt><dd>3</dd></div>
+    <div><dt><span data-l="es">tecnologías</span><span data-l="en">technologies</span></dt><dd>34</dd></div>
+  </dl>
+</section>
+<section class="feat" aria-label="Destacadas">
+  <h2><span data-l="es">Las que más valor aportan</span><span data-l="en">The most valuable ones</span></h2>
+  <div class="fts"><a class="ft" href="#ips-04" data-open>
+      <span class="code">IPS.04</span><b><span data-l="es">Proxy transparente con inspección HTTPS</span><span data-l="en">Transparent proxy with HTTPS inspection</span></b><small><span data-l="es">Squid con SSL Bump y una autoridad certificadora propia</span><span data-l="en">Squid with SSL Bump and my own certificate authority</span></small>
+      <span class="tg">Squid · SSL Bump · PKI</span></a><a class="ft" href="#ips-07" data-open>
+      <span class="code">IPS.07</span><b><span data-l="es">OpenVPN con autenticación RADIUS contra el dominio</span><span data-l="en">OpenVPN with RADIUS authentication against the domain</span></b><small><span data-l="es">Solo entran por VPN los usuarios del grupo autorizado</span><span data-l="en">Only users in the authorised group can connect</span></small>
+      <span class="tg">OpenVPN · RADIUS · NPS</span></a><a class="ft" href="#ips-08" data-open>
+      <span class="code">IPS.08</span><b><span data-l="es">Detección de intrusos con Suricata</span><span data-l="en">Intrusion detection with Suricata</span></b><small><span data-l="es">IDS en el cortafuegos vigilando WAN→DMZ y LAN→DMZ</span><span data-l="en">IDS on the firewall watching WAN→DMZ and LAN→DMZ</span></small>
+      <span class="tg">Suricata · IDS · Snort</span></a></div>
+</section>
+<section class="all">
+  <div class="all-h">
+    <h2><span data-l="es">Todas las prácticas</span><span data-l="en">All practicals</span></h2>
+    <label class="srch"><span class="vh">Buscar</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="buscar: suricata, vpn, windows…" data-ph-en="search: suricata, vpn, windows…"></label>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar por tecnología"><button type="button" class="chip" data-t="pfSense">pfSense</button><button type="button" class="chip" data-t="Windows Server 2025">Windows Server 2025</button><button type="button" class="chip" data-t="OpenVPN">OpenVPN</button><button type="button" class="chip" data-t="PKI">PKI</button><button type="button" class="chip" data-t="Squid">Squid</button></div>
+  <p class="none" id="none" hidden><span data-l="es">Ninguna práctica coincide con ese filtro.</span><span data-l="en">No practical matches that filter.</span></p>
+  <div class="list" id="list">
+<details class="pr" id="ips-01" data-tags="pfSense|FreeBSD|VirtualBox" data-s="ips.01 instalación de pfsense installing pfsense cortafuegos dedicado con interfaces wan y lan dedicated firewall with wan and lan interfaces pfsense freebsd virtualbox instalé pfsense (basado en freebsd) en una máquina virtual con dos interfaces: wan hacia fuera y lan hacia la red interna. completé el asistente inicial: nombre, dns, zona horaria y direccionamiento de cada interfaz. dejé la administración web accesible solo con las reglas necesarias. installed pfsense (freebsd-based) on a virtual machine with two interfaces: wan facing out and lan facing the internal network. went through the setup wizard: hostname, dns, time zone and addressing for each interface. left the web admin reachable only through the rules it needs.">
+  <summary>
+    <span class="code">IPS.01</span>
+    <span class="ttl"><b><span data-l="es">Instalación de pfSense</span><span data-l="en">Installing pfSense</span></b><small><span data-l="es">Cortafuegos dedicado con interfaces WAN y LAN</span><span data-l="en">Dedicated firewall with WAN and LAN interfaces</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé pfSense (basado en FreeBSD) en una máquina virtual con dos interfaces: WAN hacia fuera y LAN hacia la red interna.</li><li>Completé el asistente inicial: nombre, DNS, zona horaria y direccionamiento de cada interfaz.</li><li>Dejé la administración web accesible solo con las reglas necesarias.</li></ul><ul class="did" data-l="en"><li>Installed pfSense (FreeBSD-based) on a virtual machine with two interfaces: WAN facing out and LAN facing the internal network.</li><li>Went through the setup wizard: hostname, DNS, time zone and addressing for each interface.</li><li>Left the web admin reachable only through the rules it needs.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Por qué conviene que el enrutado y el filtrado vivan en un equipo dedicado y no repartidos entre los servidores.</span><span data-l="en">Why routing and filtering belong on a dedicated box rather than scattered across the servers.</span></p>
+    <ul class="tags"><li>pfSense</li><li>FreeBSD</li><li>VirtualBox</li></ul>
+    <a class="perma" href="#ips-01"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="ips-02" data-tags="pfSense|DMZ|DHCP|Windows Server 2025|Ubuntu Server" data-s="ips.02 segmentación lan y dmz lan and dmz segmentation dos redes separadas con su propio dhcp two separate networks, each with its own dhcp pfsense dmz dhcp windows server 2025 ubuntu server añadí una tercera interfaz para crear una dmz separada de la lan. configuré dhcp en las dos redes con rangos y reservas para los servidores. coloqué un windows server 2025 en la lan y un ubuntu server 24.04 en la dmz. added a third interface to create a dmz separate from the lan. set up dhcp on both networks with ranges and reservations for the servers. placed a windows server 2025 on the lan and an ubuntu server 24.04 in the dmz.">
+  <summary>
+    <span class="code">IPS.02</span>
+    <span class="ttl"><b><span data-l="es">Segmentación LAN y DMZ</span><span data-l="en">LAN and DMZ segmentation</span></b><small><span data-l="es">Dos redes separadas con su propio DHCP</span><span data-l="en">Two separate networks, each with its own DHCP</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Añadí una tercera interfaz para crear una DMZ separada de la LAN.</li><li>Configuré DHCP en las dos redes con rangos y reservas para los servidores.</li><li>Coloqué un Windows Server 2025 en la LAN y un Ubuntu Server 24.04 en la DMZ.</li></ul><ul class="did" data-l="en"><li>Added a third interface to create a DMZ separate from the LAN.</li><li>Set up DHCP on both networks with ranges and reservations for the servers.</li><li>Placed a Windows Server 2025 on the LAN and an Ubuntu Server 24.04 in the DMZ.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que la DMZ existe para que, si cae un servicio publicado, el atacante no tenga camino directo a la red interna.</span><span data-l="en">That the DMZ exists so that, if a published service falls, the attacker has no direct path into the internal network.</span></p>
+    <ul class="tags"><li>pfSense</li><li>DMZ</li><li>DHCP</li><li>Windows Server 2025</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#ips-02"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="ips-03" data-tags="pfSense|NAT|DNAT|SNAT|SSH|FTP|SMB|MySQL" data-s="ips.03 snat, dnat y reglas entre zonas snat, dnat and inter-zone rules publicar servicios de la dmz sin abrir la lan publishing dmz services without opening the lan pfsense nat dnat snat ssh ftp smb mysql redirigí puertos desde la wan y la lan hacia la dmz para ssh, ftp, http, smb y mysql, usando puertos alternativos donde tenía sentido. configuré snat para que la dmz salga a internet con la dirección del cortafuegos. bloqueé cualquier conexión que nazca en la dmz hacia la lan y dejé solo las reglas imprescindibles. forwarded ports from the wan and the lan to the dmz for ssh, ftp, http, smb and mysql, using alternative ports where it made sense. configured snat so the dmz reaches the internet with the firewall&#x27;s address. blocked any connection starting in the dmz towards the lan and kept only the essential rules.">
+  <summary>
+    <span class="code">IPS.03</span>
+    <span class="ttl"><b><span data-l="es">SNAT, DNAT y reglas entre zonas</span><span data-l="en">SNAT, DNAT and inter-zone rules</span></b><small><span data-l="es">Publicar servicios de la DMZ sin abrir la LAN</span><span data-l="en">Publishing DMZ services without opening the LAN</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Redirigí puertos desde la WAN y la LAN hacia la DMZ para SSH, FTP, HTTP, SMB y MySQL, usando puertos alternativos donde tenía sentido.</li><li>Configuré SNAT para que la DMZ salga a internet con la dirección del cortafuegos.</li><li>Bloqueé cualquier conexión que nazca en la DMZ hacia la LAN y dejé solo las reglas imprescindibles.</li></ul><ul class="did" data-l="en"><li>Forwarded ports from the WAN and the LAN to the DMZ for SSH, FTP, HTTP, SMB and MySQL, using alternative ports where it made sense.</li><li>Configured SNAT so the DMZ reaches the internet with the firewall&#x27;s address.</li><li>Blocked any connection starting in the DMZ towards the LAN and kept only the essential rules.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">A pensar las reglas por dirección: quién puede iniciar la conexión importa tanto como qué puerto se abre.</span><span data-l="en">To think about rules by direction: who can start the connection matters as much as which port is open.</span></p>
+    <ul class="tags"><li>pfSense</li><li>NAT</li><li>DNAT</li><li>SNAT</li><li>SSH</li><li>FTP</li><li>SMB</li><li>MySQL</li></ul>
+    <a class="perma" href="#ips-03"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="ips-04" data-tags="Squid|SSL Bump|PKI|OpenSSL|pfSense|Windows" data-s="ips.04 proxy transparente con inspección https transparent proxy with https inspection squid con ssl bump y una autoridad certificadora propia squid with ssl bump and my own certificate authority squid ssl bump pki openssl pfsense windows creé una ca raíz y una ca intermedia firmada por ella para emitir los certificados del proxy. puse squid en modo transparente en la lan: los equipos pasan por él sin configurar nada. activé ssl bump para poder inspeccionar el tráfico https e instalé el certificado de la ca en los clientes windows. bloqueé dominios concretos (tiendas, streaming y vídeo), roté los registros cada 15 días y desactivé la caché. created a root ca and an intermediate ca signed by it to issue the proxy&#x27;s certificates. ran squid in transparent mode on the lan: machines go through it without any configuration. enabled ssl bump to inspect https traffic and installed the ca certificate on the windows clients. blocked specific domains (shopping, streaming and video), rotated logs every 15 days and disabled caching.">
+  <summary>
+    <span class="code">IPS.04</span>
+    <span class="ttl"><b><span data-l="es">Proxy transparente con inspección HTTPS</span><span data-l="en">Transparent proxy with HTTPS inspection</span></b><small><span data-l="es">Squid con SSL Bump y una autoridad certificadora propia</span><span data-l="en">Squid with SSL Bump and my own certificate authority</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Creé una CA raíz y una CA intermedia firmada por ella para emitir los certificados del proxy.</li><li>Puse Squid en modo transparente en la LAN: los equipos pasan por él sin configurar nada.</li><li>Activé SSL Bump para poder inspeccionar el tráfico HTTPS e instalé el certificado de la CA en los clientes Windows.</li><li>Bloqueé dominios concretos (tiendas, streaming y vídeo), roté los registros cada 15 días y desactivé la caché.</li></ul><ul class="did" data-l="en"><li>Created a root CA and an intermediate CA signed by it to issue the proxy&#x27;s certificates.</li><li>Ran Squid in transparent mode on the LAN: machines go through it without any configuration.</li><li>Enabled SSL Bump to inspect HTTPS traffic and installed the CA certificate on the Windows clients.</li><li>Blocked specific domains (shopping, streaming and video), rotated logs every 15 days and disabled caching.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo funciona de verdad una cadena de confianza TLS y por qué inspeccionar HTTPS exige controlar los equipos cliente.</span><span data-l="en">How a TLS chain of trust really works, and why inspecting HTTPS requires controlling the client machines.</span></p>
+    <ul class="tags"><li>Squid</li><li>SSL Bump</li><li>PKI</li><li>OpenSSL</li><li>pfSense</li><li>Windows</li></ul>
+    <a class="perma" href="#ips-04"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="ips-05" data-tags="SquidGuard|Squid|ACL|pfSense" data-s="ips.05 filtrado web por categorías con squidguard category-based web filtering with squidguard listas negras públicas aplicadas sobre el proxy public blacklists applied on top of the proxy squidguard squid acl pfsense instalé squidguard sobre el proxy y cargué las listas negras de la universidad de toulouse. bloqueé categorías completas, como redes sociales y acortadores de enlaces, con listas de control de acceso. comprobé desde los clientes qué se permitía y qué no. installed squidguard on top of the proxy and loaded the university of toulouse blacklists. blocked whole categories, such as social networks and link shorteners, with access control lists. checked from the clients what was allowed and what wasn&#x27;t.">
+  <summary>
+    <span class="code">IPS.05</span>
+    <span class="ttl"><b><span data-l="es">Filtrado web por categorías con SquidGuard</span><span data-l="en">Category-based web filtering with SquidGuard</span></b><small><span data-l="es">Listas negras públicas aplicadas sobre el proxy</span><span data-l="en">Public blacklists applied on top of the proxy</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé SquidGuard sobre el proxy y cargué las listas negras de la Universidad de Toulouse.</li><li>Bloqueé categorías completas, como redes sociales y acortadores de enlaces, con listas de control de acceso.</li><li>Comprobé desde los clientes qué se permitía y qué no.</li></ul><ul class="did" data-l="en"><li>Installed SquidGuard on top of the proxy and loaded the University of Toulouse blacklists.</li><li>Blocked whole categories, such as social networks and link shorteners, with access control lists.</li><li>Checked from the clients what was allowed and what wasn&#x27;t.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que filtrar por categorías mantenidas por terceros escala mucho mejor que ir bloqueando dominios a mano.</span><span data-l="en">That filtering by third-party-maintained categories scales far better than blocking domains by hand.</span></p>
+    <ul class="tags"><li>SquidGuard</li><li>Squid</li><li>ACL</li><li>pfSense</li></ul>
+    <a class="perma" href="#ips-05"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="ips-06" data-tags="OpenVPN|PKI|pfSense|RDP|Windows Server 2025" data-s="ips.06 vpn de acceso remoto con openvpn remote-access vpn with openvpn administrar un windows server por rdp desde fuera, cifrado managing a windows server over rdp from outside, encrypted openvpn pki pfsense rdp windows server 2025 monté un servidor openvpn en pfsense con su propia ca y certificados de servidor y cliente. creé las reglas de cortafuegos para el túnel y un usuario de acceso. me conecté desde un equipo externo y administré el windows server 2025 de la lan por rdp a través de la vpn. set up an openvpn server on pfsense with its own ca and server and client certificates. created the firewall rules for the tunnel and an access user. connected from an outside machine and managed the lan&#x27;s windows server 2025 over rdp through the vpn.">
+  <summary>
+    <span class="code">IPS.06</span>
+    <span class="ttl"><b><span data-l="es">VPN de acceso remoto con OpenVPN</span><span data-l="en">Remote-access VPN with OpenVPN</span></b><small><span data-l="es">Administrar un Windows Server por RDP desde fuera, cifrado</span><span data-l="en">Managing a Windows Server over RDP from outside, encrypted</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Monté un servidor OpenVPN en pfSense con su propia CA y certificados de servidor y cliente.</li><li>Creé las reglas de cortafuegos para el túnel y un usuario de acceso.</li><li>Me conecté desde un equipo externo y administré el Windows Server 2025 de la LAN por RDP a través de la VPN.</li></ul><ul class="did" data-l="en"><li>Set up an OpenVPN server on pfSense with its own CA and server and client certificates.</li><li>Created the firewall rules for the tunnel and an access user.</li><li>Connected from an outside machine and managed the LAN&#x27;s Windows Server 2025 over RDP through the VPN.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que RDP nunca debe quedar expuesto a internet: se llega a él a través de un túnel autenticado.</span><span data-l="en">That RDP should never be exposed to the internet: you reach it through an authenticated tunnel.</span></p>
+    <ul class="tags"><li>OpenVPN</li><li>PKI</li><li>pfSense</li><li>RDP</li><li>Windows Server 2025</li></ul>
+    <a class="perma" href="#ips-06"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="ips-07" data-tags="OpenVPN|RADIUS|NPS|Active Directory|Windows Server 2025|pfSense" data-s="ips.07 openvpn con autenticación radius contra el dominio openvpn with radius authentication against the domain solo entran por vpn los usuarios del grupo autorizado only users in the authorised group can connect openvpn radius nps active directory windows server 2025 pfsense instalé el rol nps en windows server para que actúe como servidor radius. creé en active directory un grupo vpnusers y una directiva que solo deja conectarse a sus miembros. configuré openvpn en pfsense para que valide las credenciales contra radius. probé el acceso con usuarios dentro y fuera del grupo, con ping y rdp. installed the nps role on windows server so it works as a radius server. created a vpnusers group in active directory and a policy that only lets its members in. configured openvpn on pfsense to validate credentials against radius. tested access with users inside and outside the group, using ping and rdp.">
+  <summary>
+    <span class="code">IPS.07</span>
+    <span class="ttl"><b><span data-l="es">OpenVPN con autenticación RADIUS contra el dominio</span><span data-l="en">OpenVPN with RADIUS authentication against the domain</span></b><small><span data-l="es">Solo entran por VPN los usuarios del grupo autorizado</span><span data-l="en">Only users in the authorised group can connect</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé el rol NPS en Windows Server para que actúe como servidor RADIUS.</li><li>Creé en Active Directory un grupo VPNUsers y una directiva que solo deja conectarse a sus miembros.</li><li>Configuré OpenVPN en pfSense para que valide las credenciales contra RADIUS.</li><li>Probé el acceso con usuarios dentro y fuera del grupo, con ping y RDP.</li></ul><ul class="did" data-l="en"><li>Installed the NPS role on Windows Server so it works as a RADIUS server.</li><li>Created a VPNUsers group in Active Directory and a policy that only lets its members in.</li><li>Configured OpenVPN on pfSense to validate credentials against RADIUS.</li><li>Tested access with users inside and outside the group, using ping and RDP.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Centralizar la autenticación: dar o quitar acceso VPN es meter o sacar a alguien de un grupo, sin tocar el cortafuegos.</span><span data-l="en">Centralising authentication: granting or revoking VPN access is just adding or removing someone from a group, without touching the firewall.</span></p>
+    <ul class="tags"><li>OpenVPN</li><li>RADIUS</li><li>NPS</li><li>Active Directory</li><li>Windows Server 2025</li><li>pfSense</li></ul>
+    <a class="perma" href="#ips-07"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="ips-08" data-tags="Suricata|IDS|Snort|Emerging Threats|Nmap|pfSense" data-s="ips.08 detección de intrusos con suricata intrusion detection with suricata ids en el cortafuegos vigilando wan→dmz y lan→dmz ids on the firewall watching wan→dmz and lan→dmz suricata ids snort emerging threats nmap pfsense instalé suricata en pfsense y desactivé el offloading de la tarjeta de red (checksum, tso y lro), que impide inspeccionar bien los paquetes. activé firmas de emerging threats y de snort con un oinkcode, además de reglas propias para el tráfico wan→dmz y lan→dmz. lancé escaneos con nmap para comprobar que las alertas saltaban y las analicé en los registros. añadí el paquete watchdog para que suricata se reinicie solo si se cae. installed suricata on pfsense and disabled nic offloading (checksum, tso and lro), which prevents proper packet inspection. enabled emerging threats and snort signatures with an oinkcode, plus my own rules for wan→dmz and lan→dmz traffic. ran nmap scans to check that alerts fired and analysed them in the logs. added the watchdog package so suricata restarts on its own if it goes down.">
+  <summary>
+    <span class="code">IPS.08</span>
+    <span class="ttl"><b><span data-l="es">Detección de intrusos con Suricata</span><span data-l="en">Intrusion detection with Suricata</span></b><small><span data-l="es">IDS en el cortafuegos vigilando WAN→DMZ y LAN→DMZ</span><span data-l="en">IDS on the firewall watching WAN→DMZ and LAN→DMZ</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé Suricata en pfSense y desactivé el offloading de la tarjeta de red (checksum, TSO y LRO), que impide inspeccionar bien los paquetes.</li><li>Activé firmas de Emerging Threats y de Snort con un Oinkcode, además de reglas propias para el tráfico WAN→DMZ y LAN→DMZ.</li><li>Lancé escaneos con Nmap para comprobar que las alertas saltaban y las analicé en los registros.</li><li>Añadí el paquete Watchdog para que Suricata se reinicie solo si se cae.</li></ul><ul class="did" data-l="en"><li>Installed Suricata on pfSense and disabled NIC offloading (checksum, TSO and LRO), which prevents proper packet inspection.</li><li>Enabled Emerging Threats and Snort signatures with an Oinkcode, plus my own rules for WAN→DMZ and LAN→DMZ traffic.</li><li>Ran Nmap scans to check that alerts fired and analysed them in the logs.</li><li>Added the Watchdog package so Suricata restarts on its own if it goes down.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que un IDS solo sirve si alguien mira sus alertas y si sigue vivo: la monitorización también hay que monitorizarla.</span><span data-l="en">That an IDS is only useful if someone reads its alerts and it stays alive: monitoring needs monitoring too.</span></p>
+    <ul class="tags"><li>Suricata</li><li>IDS</li><li>Snort</li><li>Emerging Threats</li><li>Nmap</li><li>pfSense</li></ul>
+    <a class="perma" href="#ips-08"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="ips-09" data-tags="WireGuard|pfSense|VPN|SIEM" data-s="ips.09 vpn con wireguard hacia la red del siem wireguard vpn into the siem network túnel ligero con claves para administrar el siem en remoto lightweight key-based tunnel to manage the siem remotely wireguard pfsense vpn siem añadí una red privada nueva para el servidor siem. instalé wireguard en pfsense, creé el túnel y generé las claves del servidor y del cliente. configuré el cliente en el equipo anfitrión y comprobé el acceso remoto al siem a través del túnel. added a new private network for the siem server. installed wireguard on pfsense, created the tunnel and generated the server and client keys. configured the client on the host machine and checked remote access to the siem through the tunnel.">
+  <summary>
+    <span class="code">IPS.09</span>
+    <span class="ttl"><b><span data-l="es">VPN con WireGuard hacia la red del SIEM</span><span data-l="en">WireGuard VPN into the SIEM network</span></b><small><span data-l="es">Túnel ligero con claves para administrar el SIEM en remoto</span><span data-l="en">Lightweight key-based tunnel to manage the SIEM remotely</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Añadí una red privada nueva para el servidor SIEM.</li><li>Instalé WireGuard en pfSense, creé el túnel y generé las claves del servidor y del cliente.</li><li>Configuré el cliente en el equipo anfitrión y comprobé el acceso remoto al SIEM a través del túnel.</li></ul><ul class="did" data-l="en"><li>Added a new private network for the SIEM server.</li><li>Installed WireGuard on pfSense, created the tunnel and generated the server and client keys.</li><li>Configured the client on the host machine and checked remote access to the SIEM through the tunnel.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">La diferencia práctica entre OpenVPN y WireGuard: menos configuración, claves en vez de certificados y mucho mejor rendimiento.</span><span data-l="en">The practical difference between OpenVPN and WireGuard: less configuration, keys instead of certificates and much better performance.</span></p>
+    <ul class="tags"><li>WireGuard</li><li>pfSense</li><li>VPN</li><li>SIEM</li></ul>
+    <a class="perma" href="#ips-09"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+  </div>
+  <p class="xp"><button type="button" id="xall"><span data-l="es">Desplegar todas</span><span data-l="en">Expand all</span></button></p>
+</section>
+<nav class="others" aria-label="Otros bloques">
+  <h2><span data-l="es">Otros bloques</span><span data-l="en">Other blocks</span></h2>
+  <div><a href="/practicas/wazuh/" style="--c:#B48CFF"><i></i><span data-l="es">Wazuh</span><span data-l="en">Wazuh</span><small>11</small></a></div>
+</nav>
+</main>
+<footer class="foot">
+  <span>© José Antonio Sancho Selma</span>
+  <a href="/#contacto"><span data-l="es">¿Te interesa algo de esto? Escríbeme →</span><span data-l="en">Interested in any of this? Get in touch →</span></a>
+</footer>
+</body>
+</html>

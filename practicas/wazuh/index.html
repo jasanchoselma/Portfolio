@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIEM, detección y respuesta automática con Wazuh · Prácticas · José Antonio Sancho Selma</title>
+<meta name="description" content="11 prácticas del bloque Wazuh: Monté un SIEM desde cero y le fui conectando equipos Linux y Windows. Después le añadí capas: IDS en cada equi…">
+<meta name="theme-color" content="#0D0E10">
+<meta name="author" content="José Antonio Sancho Selma">
+<meta property="og:title" content="SIEM, detección y respuesta automática con Wazuh · Prácticas · José Antonio Sancho Selma">
+<meta property="og:description" content="11 prácticas del bloque Wazuh: Monté un SIEM desde cero y le fui conectando equipos Linux y Windows. Después le añadí capas: IDS en cada equi…">
+<meta property="og:url" content="https://jasancho.com/practicas/wazuh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jasancho.com">
+<meta property="og:image" content="https://jasancho.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jasancho.com/practicas/wazuh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/practicas/p.css?v=79df411cda">
+<script src="/practicas/p.js?v=79df411cda"></script>
+</head>
+<body style="--c:#B48CFF">
+<header class="top">
+  <a class="back" href="/#proyectos">← jasancho.com</a>
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/practicas/">/practicas</a><span>/wazuh</span></nav>
+  <button type="button" class="lang" id="lang" aria-label="Cambiar idioma / Switch language"><b data-l="es">EN</b><b data-l="en">ES</b></button>
+</header>
+<main>
+<section class="hero">
+  <p class="kick"><i></i>WZ.01 – WZ.11 · <span data-l="es">2.º trimestre</span><span data-l="en">2nd term</span></p>
+  <h1><span data-l="es">SIEM, detección y respuesta automática con Wazuh</span><span data-l="en">SIEM, detection and automated response with Wazuh</span></h1>
+  <p class="intro"><span data-l="es">Monté un SIEM desde cero y le fui conectando equipos Linux y Windows. Después le añadí capas: IDS en cada equipo, vigilancia de archivos con YARA y VirusTotal, alertas por correo y respuestas automáticas que bloquean atacantes o ponen en cuarentena el malware sin que nadie intervenga.</span><span data-l="en">I built a SIEM from scratch and connected Linux and Windows machines to it. Then I added layers: an IDS on every machine, file monitoring with YARA and VirusTotal, email alerts and automated responses that block attackers or quarantine malware with nobody stepping in.</span></p>
+  <dl class="stats">
+    <div><dt><span data-l="es">prácticas</span><span data-l="en">practicals</span></dt><dd>11</dd></div>
+    <div><dt><span data-l="es">destacadas</span><span data-l="en">highlights</span></dt><dd>3</dd></div>
+    <div><dt><span data-l="es">tecnologías</span><span data-l="en">technologies</span></dt><dd>23</dd></div>
+  </dl>
+</section>
+<section class="feat" aria-label="Destacadas">
+  <h2><span data-l="es">Las que más valor aportan</span><span data-l="en">The most valuable ones</span></h2>
+  <div class="fts"><a class="ft" href="#wz-04" data-open>
+      <span class="code">WZ.04</span><b><span data-l="es">Integridad de archivos y YARA</span><span data-l="en">File integrity and YARA</span></b><small><span data-l="es">Cada archivo nuevo o modificado se analiza con reglas YARA</span><span data-l="en">Every new or modified file is scanned with YARA rules</span></small>
+      <span class="tg">FIM · YARA · Valhalla</span></a><a class="ft" href="#wz-10" data-open>
+      <span class="code">WZ.10</span><b><span data-l="es">Respuesta activa: bloqueo automático de atacantes</span><span data-l="en">Active response: automatic attacker blocking</span></b><small><span data-l="es">Una fuerza bruta por SSH acaba con la IP bloqueada en iptables</span><span data-l="en">An SSH brute-force attempt ends with the IP blocked in iptables</span></small>
+      <span class="tg">Active Response · iptables · SSH</span></a><a class="ft" href="#wz-11" data-open>
+      <span class="code">WZ.11</span><b><span data-l="es">Respuesta activa: cuarentena de malware</span><span data-l="en">Active response: malware quarantine</span></b><small><span data-l="es">Descarga → análisis en VirusTotal → cuarentena → alerta crítica</span><span data-l="en">Download → VirusTotal scan → quarantine → critical alert</span></small>
+      <span class="tg">Active Response · FIM · VirusTotal</span></a></div>
+</section>
+<section class="all">
+  <div class="all-h">
+    <h2><span data-l="es">Todas las prácticas</span><span data-l="en">All practicals</span></h2>
+    <label class="srch"><span class="vh">Buscar</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="buscar: suricata, vpn, windows…" data-ph-en="search: suricata, vpn, windows…"></label>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar por tecnología"><button type="button" class="chip" data-t="Wazuh">Wazuh</button><button type="button" class="chip" data-t="Ubuntu Desktop">Ubuntu Desktop</button><button type="button" class="chip" data-t="Windows 11">Windows 11</button><button type="button" class="chip" data-t="FIM">FIM</button><button type="button" class="chip" data-t="Ubuntu Server">Ubuntu Server</button><button type="button" class="chip" data-t="Active Response">Active Response</button><button type="button" class="chip" data-t="Linux">Linux</button><button type="button" class="chip" data-t="Suricata">Suricata</button><button type="button" class="chip" data-t="VirusTotal">VirusTotal</button></div>
+  <p class="none" id="none" hidden><span data-l="es">Ninguna práctica coincide con ese filtro.</span><span data-l="en">No practical matches that filter.</span></p>
+  <div class="list" id="list">
+<details class="pr" id="wz-01" data-tags="Wazuh|SIEM|Ubuntu Server|OpenSearch" data-s="wz.01 instalación del siem wazuh installing the wazuh siem manager, indexer y dashboard en un ubuntu server manager, indexer and dashboard on an ubuntu server wazuh siem ubuntu server opensearch instalé los tres componentes de wazuh (manager, indexer y dashboard) con el instalador oficial. activé la detección de vulnerabilidades del propio servidor. installed wazuh&#x27;s three components (manager, indexer and dashboard) with the official installer. enabled vulnerability detection on the server itself.">
+  <summary>
+    <span class="code">WZ.01</span>
+    <span class="ttl"><b><span data-l="es">Instalación del SIEM Wazuh</span><span data-l="en">Installing the Wazuh SIEM</span></b><small><span data-l="es">Manager, Indexer y Dashboard en un Ubuntu Server</span><span data-l="en">Manager, Indexer and Dashboard on an Ubuntu Server</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé los tres componentes de Wazuh (Manager, Indexer y Dashboard) con el instalador oficial.</li><li>Activé la detección de vulnerabilidades del propio servidor.</li></ul><ul class="did" data-l="en"><li>Installed Wazuh&#x27;s three components (Manager, Indexer and Dashboard) with the official installer.</li><li>Enabled vulnerability detection on the server itself.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo se reparte un SIEM: quien recibe y analiza los eventos, quien los guarda e indexa y quien los muestra.</span><span data-l="en">How a SIEM is split: who receives and analyses events, who stores and indexes them, and who displays them.</span></p>
+    <ul class="tags"><li>Wazuh</li><li>SIEM</li><li>Ubuntu Server</li><li>OpenSearch</li></ul>
+    <a class="perma" href="#wz-01"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="wz-02" data-tags="Wazuh|Ubuntu Desktop|Linux" data-s="wz.02 agente wazuh en ubuntu desktop wazuh agent on ubuntu desktop primer equipo linux enviando eventos al siem first linux machine sending events to the siem wazuh ubuntu desktop linux instalé el agente en ubuntu desktop y lo registré en el manager. comprobé que sus registros y eventos llegaban y se correlacionaban en el panel. installed the agent on ubuntu desktop and registered it with the manager. checked that its logs and events arrived and were correlated in the dashboard.">
+  <summary>
+    <span class="code">WZ.02</span>
+    <span class="ttl"><b><span data-l="es">Agente Wazuh en Ubuntu Desktop</span><span data-l="en">Wazuh agent on Ubuntu Desktop</span></b><small><span data-l="es">Primer equipo Linux enviando eventos al SIEM</span><span data-l="en">First Linux machine sending events to the SIEM</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé el agente en Ubuntu Desktop y lo registré en el Manager.</li><li>Comprobé que sus registros y eventos llegaban y se correlacionaban en el panel.</li></ul><ul class="did" data-l="en"><li>Installed the agent on Ubuntu Desktop and registered it with the Manager.</li><li>Checked that its logs and events arrived and were correlated in the dashboard.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que el agente es el sensor local: recoge, preprocesa y además puede ejecutar respuestas en el propio equipo.</span><span data-l="en">That the agent is the local sensor: it collects, pre-processes and can also run responses on the machine itself.</span></p>
+    <ul class="tags"><li>Wazuh</li><li>Ubuntu Desktop</li><li>Linux</li></ul>
+    <a class="perma" href="#wz-02"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="wz-03" data-tags="Suricata|Wazuh|IDS|Ubuntu Desktop" data-s="wz.03 suricata integrado con wazuh en linux suricata integrated with wazuh on linux las alertas del ids del equipo aparecen en el siem the machine&#x27;s ids alerts show up in the siem suricata wazuh ids ubuntu desktop instalé suricata en el ubuntu desktop que ya tenía el agente. hice que el agente lea el registro de eventos de suricata y lo envíe al manager. comprobé con escaneos de puertos que las alertas se veían centralizadas en el panel. installed suricata on the ubuntu desktop that already had the agent. made the agent read suricata&#x27;s event log and ship it to the manager. checked with port scans that the alerts appeared centrally in the dashboard.">
+  <summary>
+    <span class="code">WZ.03</span>
+    <span class="ttl"><b><span data-l="es">Suricata integrado con Wazuh en Linux</span><span data-l="en">Suricata integrated with Wazuh on Linux</span></b><small><span data-l="es">Las alertas del IDS del equipo aparecen en el SIEM</span><span data-l="en">The machine&#x27;s IDS alerts show up in the SIEM</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé Suricata en el Ubuntu Desktop que ya tenía el agente.</li><li>Hice que el agente lea el registro de eventos de Suricata y lo envíe al Manager.</li><li>Comprobé con escaneos de puertos que las alertas se veían centralizadas en el panel.</li></ul><ul class="did" data-l="en"><li>Installed Suricata on the Ubuntu Desktop that already had the agent.</li><li>Made the agent read Suricata&#x27;s event log and ship it to the Manager.</li><li>Checked with port scans that the alerts appeared centrally in the dashboard.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que la red y el equipo se ven distintos: un IDS en el propio endpoint detecta lo que el perimetral no ve.</span><span data-l="en">That the network and the host look different: an IDS on the endpoint catches what the perimeter one can&#x27;t see.</span></p>
+    <ul class="tags"><li>Suricata</li><li>Wazuh</li><li>IDS</li><li>Ubuntu Desktop</li></ul>
+    <a class="perma" href="#wz-03"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="wz-04" data-tags="FIM|YARA|Valhalla|Wazuh|Ubuntu Desktop" data-s="wz.04 integridad de archivos y yara file integrity and yara cada archivo nuevo o modificado se analiza con reglas yara every new or modified file is scanned with yara rules fim yara valhalla wazuh ubuntu desktop configuré la monitorización de integridad (fim) sobre los directorios sensibles del sistema. instalé yara con las reglas del feed valhalla y lo enlacé al fim, de forma que cada cambio dispara un análisis. las coincidencias llegan al manager como alertas clasificadas. set up file integrity monitoring (fim) on the system&#x27;s sensitive directories. installed yara with the valhalla rule feed and linked it to fim, so every change triggers a scan. matches reach the manager as classified alerts.">
+  <summary>
+    <span class="code">WZ.04</span>
+    <span class="ttl"><b><span data-l="es">Integridad de archivos y YARA</span><span data-l="en">File integrity and YARA</span></b><small><span data-l="es">Cada archivo nuevo o modificado se analiza con reglas YARA</span><span data-l="en">Every new or modified file is scanned with YARA rules</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Configuré la monitorización de integridad (FIM) sobre los directorios sensibles del sistema.</li><li>Instalé YARA con las reglas del feed Valhalla y lo enlacé al FIM, de forma que cada cambio dispara un análisis.</li><li>Las coincidencias llegan al Manager como alertas clasificadas.</li></ul><ul class="did" data-l="en"><li>Set up file integrity monitoring (FIM) on the system&#x27;s sensitive directories.</li><li>Installed YARA with the Valhalla rule feed and linked it to FIM, so every change triggers a scan.</li><li>Matches reach the Manager as classified alerts.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo pasar de «algo ha cambiado» a «esto que ha cambiado se parece a este malware conocido».</span><span data-l="en">How to go from “something changed” to “this change looks like this known malware”.</span></p>
+    <ul class="tags"><li>FIM</li><li>YARA</li><li>Valhalla</li><li>Wazuh</li><li>Ubuntu Desktop</li></ul>
+    <a class="perma" href="#wz-04"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="wz-05" data-tags="Wazuh|Windows 11|Visor de eventos" data-s="wz.05 agente wazuh en windows 11 wazuh agent on windows 11 eventos de windows centralizados en el siem windows events centralised in the siem wazuh windows 11 visor de eventos instalé el agente en windows 11, lo registré y aseguré su conexión con el manager. recogí los registros del sistema, de las aplicaciones y del visor de eventos. installed the agent on windows 11, registered it and secured its connection to the manager. collected system, application and event viewer logs.">
+  <summary>
+    <span class="code">WZ.05</span>
+    <span class="ttl"><b><span data-l="es">Agente Wazuh en Windows 11</span><span data-l="en">Wazuh agent on Windows 11</span></b><small><span data-l="es">Eventos de Windows centralizados en el SIEM</span><span data-l="en">Windows events centralised in the SIEM</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé el agente en Windows 11, lo registré y aseguré su conexión con el Manager.</li><li>Recogí los registros del sistema, de las aplicaciones y del Visor de eventos.</li></ul><ul class="did" data-l="en"><li>Installed the agent on Windows 11, registered it and secured its connection to the Manager.</li><li>Collected system, application and Event Viewer logs.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que con un solo panel se puede vigilar una red mixta de Linux y Windows.</span><span data-l="en">That a single dashboard can watch a mixed Linux and Windows network.</span></p>
+    <ul class="tags"><li>Wazuh</li><li>Windows 11</li><li>Visor de eventos</li></ul>
+    <a class="perma" href="#wz-05"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="wz-06" data-tags="Suricata|Npcap|Emerging Threats|Wazuh|Windows 11" data-s="wz.06 suricata en windows 11 suricata on windows 11 ids en un endpoint windows con npcap y emerging threats ids on a windows endpoint with npcap and emerging threats suricata npcap emerging threats wazuh windows 11 instalé npcap para capturar tráfico y suricata con las reglas de emerging threats. integré sus alertas con el agente de wazuh para verlas en la consola del siem. lo probé con escaneos de puertos. installed npcap to capture traffic and suricata with the emerging threats rules. integrated its alerts with the wazuh agent to see them in the siem console. tested it with port scans.">
+  <summary>
+    <span class="code">WZ.06</span>
+    <span class="ttl"><b><span data-l="es">Suricata en Windows 11</span><span data-l="en">Suricata on Windows 11</span></b><small><span data-l="es">IDS en un endpoint Windows con Npcap y Emerging Threats</span><span data-l="en">IDS on a Windows endpoint with Npcap and Emerging Threats</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé Npcap para capturar tráfico y Suricata con las reglas de Emerging Threats.</li><li>Integré sus alertas con el agente de Wazuh para verlas en la consola del SIEM.</li><li>Lo probé con escaneos de puertos.</li></ul><ul class="did" data-l="en"><li>Installed Npcap to capture traffic and Suricata with the Emerging Threats rules.</li><li>Integrated its alerts with the Wazuh agent to see them in the SIEM console.</li><li>Tested it with port scans.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Las diferencias de captura de tráfico entre Linux y Windows y cómo salvarlas.</span><span data-l="en">The differences in traffic capture between Linux and Windows, and how to bridge them.</span></p>
+    <ul class="tags"><li>Suricata</li><li>Npcap</li><li>Emerging Threats</li><li>Wazuh</li><li>Windows 11</li></ul>
+    <a class="perma" href="#wz-06"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="wz-07" data-tags="FIM|VirusTotal|API|Wazuh|Windows 11" data-s="wz.07 integridad de archivos con virustotal file integrity with virustotal cada archivo nuevo en windows se comprueba contra más de 50 antivirus every new file on windows is checked against 50+ antivirus engines fim virustotal api wazuh windows 11 configuré fim en windows 11 sobre carpetas críticas y la de descargas. integré la api de virustotal en el manager para que consulte la reputación de cada archivo creado o modificado. las detecciones aparecen como alertas en wazuh. configured fim on windows 11 for critical folders and the downloads folder. integrated the virustotal api into the manager so it checks the reputation of every created or modified file. detections show up as alerts in wazuh.">
+  <summary>
+    <span class="code">WZ.07</span>
+    <span class="ttl"><b><span data-l="es">Integridad de archivos con VirusTotal</span><span data-l="en">File integrity with VirusTotal</span></b><small><span data-l="es">Cada archivo nuevo en Windows se comprueba contra más de 50 antivirus</span><span data-l="en">Every new file on Windows is checked against 50+ antivirus engines</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Configuré FIM en Windows 11 sobre carpetas críticas y la de descargas.</li><li>Integré la API de VirusTotal en el Manager para que consulte la reputación de cada archivo creado o modificado.</li><li>Las detecciones aparecen como alertas en Wazuh.</li></ul><ul class="did" data-l="en"><li>Configured FIM on Windows 11 for critical folders and the downloads folder.</li><li>Integrated the VirusTotal API into the Manager so it checks the reputation of every created or modified file.</li><li>Detections show up as alerts in Wazuh.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">A combinar la vigilancia local con inteligencia en la nube sin subir los archivos: basta con su hash.</span><span data-l="en">To combine local monitoring with cloud intelligence without uploading the files: the hash is enough.</span></p>
+    <ul class="tags"><li>FIM</li><li>VirusTotal</li><li>API</li><li>Wazuh</li><li>Windows 11</li></ul>
+    <a class="perma" href="#wz-07"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="wz-08" data-tags="Postfix|SMTP|Wazuh|Ubuntu Server" data-s="wz.08 alertas por correo electrónico email alerts las alertas importantes llegan al correo vía postfix important alerts reach my inbox via postfix postfix smtp wazuh ubuntu server configuré postfix como relay smtp autenticado, ya que wazuh no autentica por sí mismo. ajusté qué alertas se envían por nivel, por regla y por grupo. set up postfix as an authenticated smtp relay, since wazuh doesn&#x27;t authenticate on its own. tuned which alerts get sent by level, rule and group.">
+  <summary>
+    <span class="code">WZ.08</span>
+    <span class="ttl"><b><span data-l="es">Alertas por correo electrónico</span><span data-l="en">Email alerts</span></b><small><span data-l="es">Las alertas importantes llegan al correo vía Postfix</span><span data-l="en">Important alerts reach my inbox via Postfix</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Configuré Postfix como relay SMTP autenticado, ya que Wazuh no autentica por sí mismo.</li><li>Ajusté qué alertas se envían por nivel, por regla y por grupo.</li></ul><ul class="did" data-l="en"><li>Set up Postfix as an authenticated SMTP relay, since Wazuh doesn&#x27;t authenticate on its own.</li><li>Tuned which alerts get sent by level, rule and group.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que avisar de todo es como no avisar de nada: hay que filtrar para que el correo se lea.</span><span data-l="en">That alerting on everything is like alerting on nothing: you have to filter so the email gets read.</span></p>
+    <ul class="tags"><li>Postfix</li><li>SMTP</li><li>Wazuh</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#wz-08"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="wz-09" data-tags="Wazuh|APT|Ubuntu Server|Windows 11" data-s="wz.09 actualización del siem y de los agentes updating the siem and its agents manager por repositorio oficial y agentes desde el panel manager from the official repo, agents from the dashboard wazuh apt ubuntu server windows 11 habilité el repositorio oficial de wazuh y actualicé el manager y sus componentes con apt. actualicé en remoto los agentes de windows 11 y ubuntu desde el dashboard. comprobé que las reglas y configuraciones propias se conservaban y que todos los agentes seguían conectados. enabled the official wazuh repository and updated the manager and its components with apt. remotely updated the windows 11 and ubuntu agents from the dashboard. checked that custom rules and settings survived and every agent stayed connected.">
+  <summary>
+    <span class="code">WZ.09</span>
+    <span class="ttl"><b><span data-l="es">Actualización del SIEM y de los agentes</span><span data-l="en">Updating the SIEM and its agents</span></b><small><span data-l="es">Manager por repositorio oficial y agentes desde el panel</span><span data-l="en">Manager from the official repo, agents from the dashboard</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Habilité el repositorio oficial de Wazuh y actualicé el Manager y sus componentes con APT.</li><li>Actualicé en remoto los agentes de Windows 11 y Ubuntu desde el Dashboard.</li><li>Comprobé que las reglas y configuraciones propias se conservaban y que todos los agentes seguían conectados.</li></ul><ul class="did" data-l="en"><li>Enabled the official Wazuh repository and updated the Manager and its components with APT.</li><li>Remotely updated the Windows 11 and Ubuntu agents from the Dashboard.</li><li>Checked that custom rules and settings survived and every agent stayed connected.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que una herramienta de seguridad desactualizada es otra vulnerabilidad, y que actualizar también se planifica.</span><span data-l="en">That an outdated security tool is one more vulnerability, and that updates need planning too.</span></p>
+    <ul class="tags"><li>Wazuh</li><li>APT</li><li>Ubuntu Server</li><li>Windows 11</li></ul>
+    <a class="perma" href="#wz-09"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="wz-10" data-tags="Active Response|iptables|SSH|Wazuh|Linux" data-s="wz.10 respuesta activa: bloqueo automático de atacantes active response: automatic attacker blocking una fuerza bruta por ssh acaba con la ip bloqueada en iptables an ssh brute-force attempt ends with the ip blocked in iptables active response iptables ssh wazuh linux repasé cómo bloquear una ip a mano con iptables. activé el módulo firewall-drop de wazuh para que, ante intentos fallidos repetidos de ssh, añada la regla de bloqueo él solo. simulé el ataque y comprobé que la ip quedaba bloqueada. went over how to block an ip by hand with iptables. enabled wazuh&#x27;s firewall-drop module so that, on repeated failed ssh attempts, it adds the block rule on its own. simulated the attack and checked that the ip got blocked.">
+  <summary>
+    <span class="code">WZ.10</span>
+    <span class="ttl"><b><span data-l="es">Respuesta activa: bloqueo automático de atacantes</span><span data-l="en">Active response: automatic attacker blocking</span></b><small><span data-l="es">Una fuerza bruta por SSH acaba con la IP bloqueada en iptables</span><span data-l="en">An SSH brute-force attempt ends with the IP blocked in iptables</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Repasé cómo bloquear una IP a mano con iptables.</li><li>Activé el módulo firewall-drop de Wazuh para que, ante intentos fallidos repetidos de SSH, añada la regla de bloqueo él solo.</li><li>Simulé el ataque y comprobé que la IP quedaba bloqueada.</li></ul><ul class="did" data-l="en"><li>Went over how to block an IP by hand with iptables.</li><li>Enabled Wazuh&#x27;s firewall-drop module so that, on repeated failed SSH attempts, it adds the block rule on its own.</li><li>Simulated the attack and checked that the IP got blocked.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">El salto de detectar a responder: el sistema reacciona en segundos, sin esperar a que alguien lea la alerta.</span><span data-l="en">The jump from detecting to responding: the system reacts in seconds, without waiting for someone to read the alert.</span></p>
+    <ul class="tags"><li>Active Response</li><li>iptables</li><li>SSH</li><li>Wazuh</li><li>Linux</li></ul>
+    <a class="perma" href="#wz-10"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="wz-11" data-tags="Active Response|FIM|VirusTotal|Wazuh|Ubuntu Desktop" data-s="wz.11 respuesta activa: cuarentena de malware active response: malware quarantine descarga → análisis en virustotal → cuarentena → alerta crítica download → virustotal scan → quarantine → critical alert active response fim virustotal wazuh ubuntu desktop vigilé con fim la carpeta de descargas de un ubuntu desktop. cada archivo nuevo se consulta en virustotal y, si es malicioso, un script de respuesta activa lo mueve a cuarentena. creé una regla que genera una alerta crítica de nivel 12. lo probé con el archivo de prueba eicar. monitored a ubuntu desktop&#x27;s downloads folder with fim. every new file is checked on virustotal and, if it&#x27;s malicious, an active-response script moves it to quarantine. wrote a rule that raises a level-12 critical alert. tested it with the eicar test file.">
+  <summary>
+    <span class="code">WZ.11</span>
+    <span class="ttl"><b><span data-l="es">Respuesta activa: cuarentena de malware</span><span data-l="en">Active response: malware quarantine</span></b><small><span data-l="es">Descarga → análisis en VirusTotal → cuarentena → alerta crítica</span><span data-l="en">Download → VirusTotal scan → quarantine → critical alert</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Vigilé con FIM la carpeta de descargas de un Ubuntu Desktop.</li><li>Cada archivo nuevo se consulta en VirusTotal y, si es malicioso, un script de respuesta activa lo mueve a cuarentena.</li><li>Creé una regla que genera una alerta crítica de nivel 12.</li><li>Lo probé con el archivo de prueba EICAR.</li></ul><ul class="did" data-l="en"><li>Monitored a Ubuntu Desktop&#x27;s downloads folder with FIM.</li><li>Every new file is checked on VirusTotal and, if it&#x27;s malicious, an active-response script moves it to quarantine.</li><li>Wrote a rule that raises a level-12 critical alert.</li><li>Tested it with the EICAR test file.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">A encadenar piezas sueltas (FIM, VirusTotal, reglas y scripts) en un flujo de respuesta completo y automático.</span><span data-l="en">To chain separate pieces (FIM, VirusTotal, rules and scripts) into a complete, automated response flow.</span></p>
+    <ul class="tags"><li>Active Response</li><li>FIM</li><li>VirusTotal</li><li>Wazuh</li><li>Ubuntu Desktop</li></ul>
+    <a class="perma" href="#wz-11"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+  </div>
+  <p class="xp"><button type="button" id="xall"><span data-l="es">Desplegar todas</span><span data-l="en">Expand all</span></button></p>
+</section>
+<nav class="others" aria-label="Otros bloques">
+  <h2><span data-l="es">Otros bloques</span><span data-l="en">Other blocks</span></h2>
+  <div><a href="/practicas/pfsense/" style="--c:#4FD8E0"><i></i><span data-l="es">pfSense</span><span data-l="en">pfSense</span><small>9</small></a></div>
+</nav>
+</main>
+<footer class="foot">
+  <span>© José Antonio Sancho Selma</span>
+  <a href="/#contacto"><span data-l="es">¿Te interesa algo de esto? Escríbeme →</span><span data-l="en">Interested in any of this? Get in touch →</span></a>
+</footer>
+</body>
+</html>
