@@ -40,7 +40,7 @@
 <link rel="canonical" href="https://jasancho.com/">
 <link rel="author" href="/humans.txt">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="/vendor/lab3d.js?v=430e50823f">
+<link rel="modulepreload" href="/vendor/lab3d.js?v=50ab0838cd">
 <link rel="preload" href="/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -2139,6 +2139,11 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 .mon-ms,.mon-st{white-space:nowrap}
 @media (max-width:860px){ .mon-r{grid-template-columns:10px minmax(0,1fr) 62px 60px 28px;gap:7px;padding:8px 10px} .mon-h{grid-template-columns:minmax(0,1fr) 62px 60px 28px;gap:7px;padding:4px 10px 6px 27px;font-size:8.5px;letter-spacing:.1em}
   .mon-ms{font-size:11.5px} .mon-st{font-size:9px;letter-spacing:.06em} .mon-go{width:26px;height:24px} }
+
+/* rendimiento: animaciones CSS pausadas fuera de pantalla o bajo el escritorio */
+.anim-off,.anim-off *,.anim-off *::before,.anim-off *::after,html.desk-on main *,html.desk-on main *::before,html.desk-on main *::after,html.desk-on body>footer *{animation-play-state:paused!important}
+/* móvil: la tarjeta de inicio no debe salirse de la pantalla */
+.ios-w{max-width:calc(100% - 28px)} .ios-wt .dk-status{white-space:normal!important;max-width:100%;line-height:1.35}
 </style>
 </head>
 <body>
@@ -2407,7 +2412,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
-<script type="module" src="/vendor/lab3d.js?v=430e50823f"></script>
+<script type="module" src="/vendor/lab3d.js?v=50ab0838cd"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 
@@ -2706,7 +2711,7 @@ setInterval(tickClock,30000);
 
 /* =================== scroll como transferencia =================== */
 (function rx(){
-  let total=0; try{ total=new Blob([document.documentElement.outerHTML]).size/1024; }catch(e){ total=90; }
+  let total=0; try{ const nv=performance.getEntriesByType("navigation")[0]; total=(nv&&nv.decodedBodySize||document.documentElement.outerHTML.length)/1024; }catch(e){ total=90; }
   const bar=$("#rx"), lab=$("#rxl"); let raf=0;
   const upd=()=>{ raf=0; const h=document.documentElement.scrollHeight-innerHeight, p=h>0?Math.min(1,scrollY/h):1;
     bar.style.setProperty("--p",p); lab.innerHTML=`rx <b>${(total*p).toFixed(1)}</b> / ${total.toFixed(1)} KB`; };
@@ -3131,8 +3136,9 @@ function drawAudit(){
   /* ---- bucle principal: radar, latido, paquetes, anillos ---- */
   const pingLast={}; let lastPkt=0,lastAtk=0,nextAtk=1400,lastBeat=0;
   const radarNodes=NODES.filter(n=>!n.cloud).map(n=>({n,phi:((Math.atan2(n.y-250,n.x-350)*180/Math.PI)+360)%360}));
+  let netVis=true; if("IntersectionObserver" in window) new IntersectionObserver(es=>{ netVis=es[0].isIntersecting; },{rootMargin:"120px"}).observe(svg);
   function loop(ts){
-    if(!document.hidden){
+    if(!document.hidden&&netVis&&!document.documentElement.classList.contains("desk-on")){
       const ang=-((ts/9000)%1)*360; sw.setAttribute("transform",`rotate(${ang.toFixed(2)} 350 250)`);
       const lead=((ang-30)%360+360)%360;
       radarNodes.forEach(({n,phi})=>{ const d=((phi-lead)%360+360)%360; if((d<5||d>355)&&ts-(pingLast[n.k]||0)>3000&&n.k!==alarmNode){ pingLast[n.k]=ts; ring(n.x,n.y,C.vio,10,36,800,1.2,.7); nodeEl[n.k].classList.add("pinged"); setTimeout(()=>nodeEl[n.k].classList.remove("pinged"),450); } });
@@ -3537,7 +3543,7 @@ function renderTimeline(){
   tlFill();
 }
 function tlFill(){ const tl=$("#tl"); if(!tl) return; const r=tl.getBoundingClientRect(), p=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)); $("#tl-fill").style.setProperty("--f",(p*100).toFixed(1)+"%"); }
-addEventListener("scroll",()=>requestAnimationFrame(tlFill),{passive:true});
+let tlRaf=0; addEventListener("scroll",()=>{ if(!tlRaf) tlRaf=requestAnimationFrame(()=>{ tlRaf=0; tlFill(); }); },{passive:true});
 function timelinePlain(){ return TIMELINE.map(e=>`${tx(e.date).padEnd(16)} ${tx(e.title)} — ${tx(e.sub)}`).join("\n"); }
 
 /* ---- CV imprimible desde los datos ---- */
@@ -3688,8 +3694,10 @@ function initCursor(){
   // dentro de dialogs (capa superior) uso el cursor del sistema
   const sync=()=>{ const open=!!document.querySelector("dialog[open]")||!document.getElementById("term")?.hidden; R.classList.toggle("cur-off",open); if(open) R.classList.remove("has-cur"); };
   new MutationObserver(sync).observe(document.body,{attributes:true,subtree:true,attributeFilter:["open","hidden"]});
-  (function loop(){ rx+=(x-rx)*.18; ry+=(y-ry)*.18; dot.style.transform=`translate(${x}px,${y}px)`; ring.style.transform=`translate(${rx}px,${ry}px)`;
-    pvX+=(pvTX-pvX)*.12; pvY+=(pvTY-pvY)*.12; if(pvEl) pvEl.style.left=pvX+"px", pvEl.style.top=pvY+"px";
+  let cl="";
+  (function loop(){ rx+=(x-rx)*.18; ry+=(y-ry)*.18; pvX+=(pvTX-pvX)*.12; pvY+=(pvTY-pvY)*.12;
+    const k=`${x}|${y}|${rx.toFixed(1)}|${ry.toFixed(1)}|${pvX.toFixed(1)}|${pvY.toFixed(1)}`;
+    if(k!==cl){ cl=k; dot.style.transform=`translate(${x}px,${y}px)`; ring.style.transform=`translate(${rx}px,${ry}px)`; if(pvEl) pvEl.style.left=pvX+"px", pvEl.style.top=pvY+"px"; }
     requestAnimationFrame(loop); })();
 }
 
@@ -3751,6 +3759,8 @@ function initMotion(){
 }
 function fxLang7(){ buildMarquees(); decorateHeads(); if(window.ScrollTrigger) ScrollTrigger.refresh(); }
 initField(); initCursor(); buildMarquees(); decorateHeads(); decorateContact(); initMotion();
+/* rendimiento: las secciones fuera de pantalla no animan */
+(function(){ if(!("IntersectionObserver" in window)) return; const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("anim-off",!e.isIntersecting)),{rootMargin:"200px 0px"}); document.querySelectorAll("main > *, body > footer").forEach(el=>io.observe(el)); })();
 
 /* =================== v8 · laboratorio isométrico =================== */
 const ARW_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
@@ -4073,7 +4083,7 @@ function tlShow(i){
 }
 function tlFill(){}
 // la inclinación del ordenador usa el mismo bucle
-(function pcLoop(){ const S=SCENES.pc; if(S&&S.world&&S.world.isConnected){ S.crz+=(S.trz-S.crz)*.08; S.crx+=(S.trx-S.crx)*.08; S.world.style.setProperty("--ry",S.crz.toFixed(2)+"deg"); S.world.style.setProperty("--rx",S.crx.toFixed(2)+"deg"); } requestAnimationFrame(pcLoop); })();
+(function pcLoop(){ const S=SCENES.pc; if(S&&S.world&&S.world.isConnected&&(Math.abs(S.trz-S.crz)>.01||Math.abs(S.trx-S.crx)>.01||!S.pcInit)){ S.pcInit=1; S.crz+=(S.trz-S.crz)*.08; S.crx+=(S.trx-S.crx)*.08; S.world.style.setProperty("--ry",S.crz.toFixed(2)+"deg"); S.world.style.setProperty("--rx",S.crx.toFixed(2)+"deg"); } requestAnimationFrame(pcLoop); })();
 
 /* =================== v9 · escenas WebGL (three.js) =================== */
 const LABX = () => (window.LAB && window.LAB.ok) ? window.LAB : null;
