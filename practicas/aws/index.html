@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidor en la nube con AWS EC2 · Prácticas · José Antonio Sancho Selma</title>
+<meta name="description" content="11 prácticas del bloque AWS: Lo aprendido en local, llevado a una nube pública: una instancia EC2 que fui ampliando práctica a práctica con…">
+<meta name="theme-color" content="#0D0E10">
+<meta name="author" content="José Antonio Sancho Selma">
+<meta property="og:title" content="Servidor en la nube con AWS EC2 · Prácticas · José Antonio Sancho Selma">
+<meta property="og:description" content="11 prácticas del bloque AWS: Lo aprendido en local, llevado a una nube pública: una instancia EC2 que fui ampliando práctica a práctica con…">
+<meta property="og:url" content="https://jasancho.com/practicas/aws/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jasancho.com">
+<meta property="og:image" content="https://jasancho.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jasancho.com/practicas/aws/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/practicas/p.css?v=a88a1e3b30">
+<script src="/practicas/p.js?v=a88a1e3b30"></script>
+</head>
+<body style="--c:#FFA94D">
+<header class="top">
+  <a class="back" href="/#proyectos">← jasancho.com</a>
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/practicas/">/practicas</a><span>/aws</span></nav>
+  <button type="button" class="lang" id="lang" aria-label="Cambiar idioma / Switch language"><b data-l="es">EN</b><b data-l="en">ES</b></button>
+</header>
+<main>
+<section class="hero">
+  <p class="kick"><i></i>AWS.01 – AWS.10 · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></p>
+  <h1><span data-l="es">Servidor en la nube con AWS EC2</span><span data-l="en">Cloud server on AWS EC2</span></h1>
+  <p class="intro"><span data-l="es">Lo aprendido en local, llevado a una nube pública: una instancia EC2 que fui ampliando práctica a práctica con usuarios SSH, web HTTPS, transferencia de archivos cifrada, base de datos y contenedores detrás de Nginx Proxy Manager. Al final la protegí con Cloudflare por mi cuenta.</span><span data-l="en">What I learned locally, taken to a public cloud: an EC2 instance I grew practical by practical with SSH users, HTTPS web, encrypted file transfer, a database and containers behind Nginx Proxy Manager. In the end I protected it with Cloudflare on my own initiative.</span></p>
+  <dl class="stats">
+    <div><dt><span data-l="es">prácticas</span><span data-l="en">practicals</span></dt><dd>11</dd></div>
+    <div><dt><span data-l="es">destacadas</span><span data-l="en">highlights</span></dt><dd>3</dd></div>
+    <div><dt><span data-l="es">tecnologías</span><span data-l="en">technologies</span></dt><dd>33</dd></div>
+  </dl>
+</section>
+<section class="feat" aria-label="Destacadas">
+  <h2><span data-l="es">Las que más valor aportan</span><span data-l="en">The most valuable ones</span></h2>
+  <div class="fts"><a class="ft" href="#aws-03" data-open>
+      <span class="code">AWS.03</span><b><span data-l="es">Apache con HTTPS y Let&#x27;s Encrypt</span><span data-l="en">Apache with HTTPS and Let&#x27;s Encrypt</span></b><small><span data-l="es">Dominio propio con certificado real que se renueva solo</span><span data-l="en">Own domain with a real certificate that renews itself</span></small>
+      <span class="tg">Apache · HTTPS · Certbot</span></a><a class="ft" href="#aws-09" data-open>
+      <span class="code">AWS.09</span><b><span data-l="es">Nginx Proxy Manager como puerta de entrada</span><span data-l="en">Nginx Proxy Manager as the front door</span></b><small><span data-l="es">Un subdominio con HTTPS por servicio, sin exponer puertos internos</span><span data-l="en">One HTTPS subdomain per service, with no internal ports exposed</span></small>
+      <span class="tg">Nginx Proxy Manager · Docker · Let&#x27;s Encrypt</span></a><a class="ft" href="#extra" data-open>
+      <span class="code">EXTRA</span><b><span data-l="es">Seguridad perimetral con Cloudflare (proyecto propio)</span><span data-l="en">Perimeter security with Cloudflare (personal project)</span></b><small><span data-l="es">DNS, proxy y TLS estricto delante de AWS, y esta web con cabeceras A+</span><span data-l="en">DNS, proxy and strict TLS in front of AWS, and this site with A+ headers</span></small>
+      <span class="tg">Cloudflare · Workers · Turnstile</span></a></div>
+</section>
+<section class="all">
+  <div class="all-h">
+    <h2><span data-l="es">Todas las prácticas</span><span data-l="en">All practicals</span></h2>
+    <label class="srch"><span class="vh">Buscar</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="buscar: suricata, vpn, windows…" data-ph-en="search: suricata, vpn, windows…"></label>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar por tecnología"><button type="button" class="chip" data-t="AWS EC2">AWS EC2</button><button type="button" class="chip" data-t="Docker">Docker</button><button type="button" class="chip" data-t="HTTPS">HTTPS</button><button type="button" class="chip" data-t="Let&#x27;s Encrypt">Let&#x27;s Encrypt</button><button type="button" class="chip" data-t="SSH">SSH</button><button type="button" class="chip" data-t="Certbot">Certbot</button><button type="button" class="chip" data-t="FileZilla">FileZilla</button><button type="button" class="chip" data-t="Nginx Proxy Manager">Nginx Proxy Manager</button><button type="button" class="chip" data-t="PEM">PEM</button></div>
+  <p class="none" id="none" hidden><span data-l="es">Ninguna práctica coincide con ese filtro.</span><span data-l="en">No practical matches that filter.</span></p>
+  <div class="list" id="list">
+<details class="pr" id="aws-01" data-tags="AWS EC2|Ubuntu Server|SSH|PEM" data-s="aws.01 instancia ubuntu server en ec2 ubuntu server instance on ec2 primera máquina en la nube con acceso por clave first cloud machine with key-based access aws ec2 ubuntu server ssh pem creé una instancia ec2 con ubuntu server, su disco y su par de claves. configuré el grupo de seguridad y me conecté por ssh con la clave. created an ec2 instance with ubuntu server, its disk and its key pair. configured the security group and connected over ssh with the key.">
+  <summary>
+    <span class="code">AWS.01</span>
+    <span class="ttl"><b><span data-l="es">Instancia Ubuntu Server en EC2</span><span data-l="en">Ubuntu Server instance on EC2</span></b><small><span data-l="es">Primera máquina en la nube con acceso por clave</span><span data-l="en">First cloud machine with key-based access</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Creé una instancia EC2 con Ubuntu Server, su disco y su par de claves.</li><li>Configuré el grupo de seguridad y me conecté por SSH con la clave.</li></ul><ul class="did" data-l="en"><li>Created an EC2 instance with Ubuntu Server, its disk and its key pair.</li><li>Configured the security group and connected over SSH with the key.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo se dimensiona y se paga una máquina en la nube, y que el grupo de seguridad es el primer cortafuegos.</span><span data-l="en">How a cloud machine is sized and billed, and that the security group is the first firewall.</span></p>
+    <ul class="tags"><li>AWS EC2</li><li>Ubuntu Server</li><li>SSH</li><li>PEM</li></ul>
+    <a class="perma" href="#aws-01"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="aws-02" data-tags="SSH|PEM|AWS EC2|Linux" data-s="aws.02 usuarios ssh con claves propias ssh users with their own keys cada persona entra con su usuario y su clave everyone logs in with their own user and key ssh pem aws ec2 linux creé un usuario nuevo en la instancia y generé su propio par de claves. añadí la clave pública a sus claves autorizadas y ajusté los permisos para el acceso por ssh. created a new user on the instance and generated its own key pair. added the public key to its authorised keys and set the permissions for ssh access.">
+  <summary>
+    <span class="code">AWS.02</span>
+    <span class="ttl"><b><span data-l="es">Usuarios SSH con claves propias</span><span data-l="en">SSH users with their own keys</span></b><small><span data-l="es">Cada persona entra con su usuario y su clave</span><span data-l="en">Everyone logs in with their own user and key</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Creé un usuario nuevo en la instancia y generé su propio par de claves.</li><li>Añadí la clave pública a sus claves autorizadas y ajusté los permisos para el acceso por SSH.</li></ul><ul class="did" data-l="en"><li>Created a new user on the instance and generated its own key pair.</li><li>Added the public key to its authorised keys and set the permissions for SSH access.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que compartir una sola clave entre varias personas hace imposible saber quién hizo qué.</span><span data-l="en">That sharing a single key between several people makes it impossible to know who did what.</span></p>
+    <ul class="tags"><li>SSH</li><li>PEM</li><li>AWS EC2</li><li>Linux</li></ul>
+    <a class="perma" href="#aws-02"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="aws-03" data-tags="Apache|HTTPS|Certbot|Let&#x27;s Encrypt|AWS EC2" data-s="aws.03 apache con https y let&#x27;s encrypt apache with https and let&#x27;s encrypt dominio propio con certificado real que se renueva solo own domain with a real certificate that renews itself apache https certbot let&#x27;s encrypt aws ec2 creé un nombre de dominio y lo apunté a la instancia. instalé apache y obtuve un certificado de let&#x27;s encrypt con certbot. activé la redirección automática a https y otras medidas de seguridad. created a domain name and pointed it at the instance. installed apache and obtained a let&#x27;s encrypt certificate with certbot. enabled automatic redirection to https and other security measures.">
+  <summary>
+    <span class="code">AWS.03</span>
+    <span class="ttl"><b><span data-l="es">Apache con HTTPS y Let&#x27;s Encrypt</span><span data-l="en">Apache with HTTPS and Let&#x27;s Encrypt</span></b><small><span data-l="es">Dominio propio con certificado real que se renueva solo</span><span data-l="en">Own domain with a real certificate that renews itself</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Creé un nombre de dominio y lo apunté a la instancia.</li><li>Instalé Apache y obtuve un certificado de Let&#x27;s Encrypt con Certbot.</li><li>Activé la redirección automática a HTTPS y otras medidas de seguridad.</li></ul><ul class="did" data-l="en"><li>Created a domain name and pointed it at the instance.</li><li>Installed Apache and obtained a Let&#x27;s Encrypt certificate with Certbot.</li><li>Enabled automatic redirection to HTTPS and other security measures.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo se demuestra a una autoridad certificadora que un dominio es tuyo, y por qué un certificado autofirmado no vale en internet.</span><span data-l="en">How you prove to a certificate authority that a domain is yours, and why a self-signed certificate doesn&#x27;t work on the internet.</span></p>
+    <ul class="tags"><li>Apache</li><li>HTTPS</li><li>Certbot</li><li>Let&#x27;s Encrypt</li><li>AWS EC2</li></ul>
+    <a class="perma" href="#aws-03"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="aws-04" data-tags="SFTP|SSH|FileZilla|VS Code" data-s="aws.04 sftp con autenticación por clave sftp with key authentication gestionar archivos del servidor con filezilla y vs code managing server files with filezilla and vs code sftp ssh filezilla vs code configuré un acceso sftp seguro con autenticación por clave y los permisos necesarios. administré archivos y carpetas remotos con filezilla y con visual studio code. configured secure sftp access with key authentication and the required permissions. managed remote files and folders with filezilla and visual studio code.">
+  <summary>
+    <span class="code">AWS.04</span>
+    <span class="ttl"><b><span data-l="es">SFTP con autenticación por clave</span><span data-l="en">SFTP with key authentication</span></b><small><span data-l="es">Gestionar archivos del servidor con FileZilla y VS Code</span><span data-l="en">Managing server files with FileZilla and VS Code</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Configuré un acceso SFTP seguro con autenticación por clave y los permisos necesarios.</li><li>Administré archivos y carpetas remotos con FileZilla y con Visual Studio Code.</li></ul><ul class="did" data-l="en"><li>Configured secure SFTP access with key authentication and the required permissions.</li><li>Managed remote files and folders with FileZilla and Visual Studio Code.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que SFTP reutiliza SSH y no necesita abrir ningún puerto extra.</span><span data-l="en">That SFTP reuses SSH and needs no extra ports opened.</span></p>
+    <ul class="tags"><li>SFTP</li><li>SSH</li><li>FileZilla</li><li>VS Code</li></ul>
+    <a class="perma" href="#aws-04"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="aws-05" data-tags="FTPS|vsftpd|TLS|FileZilla|AWS EC2" data-s="aws.05 servidor ftps con vsftpd ftps server with vsftpd ftp con tls en la nube, en modo pasivo ftp with tls in the cloud, in passive mode ftps vsftpd tls filezilla aws ec2 instalé vsftpd, creé un usuario ftp y generé un certificado tls. configuré el modo pasivo y abrí sus puertos en el grupo de seguridad. transferí archivos con filezilla por ftps. installed vsftpd, created an ftp user and generated a tls certificate. configured passive mode and opened its ports in the security group. transferred files with filezilla over ftps.">
+  <summary>
+    <span class="code">AWS.05</span>
+    <span class="ttl"><b><span data-l="es">Servidor FTPS con vsftpd</span><span data-l="en">FTPS server with vsftpd</span></b><small><span data-l="es">FTP con TLS en la nube, en modo pasivo</span><span data-l="en">FTP with TLS in the cloud, in passive mode</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé vsftpd, creé un usuario FTP y generé un certificado TLS.</li><li>Configuré el modo pasivo y abrí sus puertos en el grupo de seguridad.</li><li>Transferí archivos con FileZilla por FTPS.</li></ul><ul class="did" data-l="en"><li>Installed vsftpd, created an FTP user and generated a TLS certificate.</li><li>Configured passive mode and opened its ports in the security group.</li><li>Transferred files with FileZilla over FTPS.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">La diferencia entre FTPS implícito y explícito y entre modo activo y pasivo, y por qué el pasivo es el que funciona detrás de un NAT.</span><span data-l="en">The difference between implicit and explicit FTPS and between active and passive mode, and why passive is the one that works behind NAT.</span></p>
+    <ul class="tags"><li>FTPS</li><li>vsftpd</li><li>TLS</li><li>FileZilla</li><li>AWS EC2</li></ul>
+    <a class="perma" href="#aws-05"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="aws-06" data-tags="MySQL|PHP|DBeaver|MySQL Shell|AWS EC2" data-s="aws.06 mysql en la nube con php y dbeaver mysql in the cloud with php and dbeaver base de datos administrada en remoto y alimentada desde una web a remotely managed database fed from a website mysql php dbeaver mysql shell aws ec2 desplegué y aseguré un servidor mysql en la instancia con un usuario propio. lo administré desde mi equipo con mysql shell y dbeaver, instalados con winget. escribí un script en php que inserta registros y generé gráficos con los datos. deployed and secured a mysql server on the instance with a dedicated user. managed it from my pc with mysql shell and dbeaver, installed with winget. wrote a php script that inserts records and generated charts from the data.">
+  <summary>
+    <span class="code">AWS.06</span>
+    <span class="ttl"><b><span data-l="es">MySQL en la nube con PHP y DBeaver</span><span data-l="en">MySQL in the cloud with PHP and DBeaver</span></b><small><span data-l="es">Base de datos administrada en remoto y alimentada desde una web</span><span data-l="en">A remotely managed database fed from a website</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Desplegué y aseguré un servidor MySQL en la instancia con un usuario propio.</li><li>Lo administré desde mi equipo con MySQL Shell y DBeaver, instalados con winget.</li><li>Escribí un script en PHP que inserta registros y generé gráficos con los datos.</li></ul><ul class="did" data-l="en"><li>Deployed and secured a MySQL server on the instance with a dedicated user.</li><li>Managed it from my PC with MySQL Shell and DBeaver, installed with winget.</li><li>Wrote a PHP script that inserts records and generated charts from the data.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que exponer una base de datos a internet exige usuarios con permisos mínimos y acceso limitado por origen.</span><span data-l="en">That exposing a database to the internet demands least-privilege users and access limited by source.</span></p>
+    <ul class="tags"><li>MySQL</li><li>PHP</li><li>DBeaver</li><li>MySQL Shell</li><li>AWS EC2</li></ul>
+    <a class="perma" href="#aws-06"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="aws-07" data-tags="Docker|Docker Compose|Swap|AWS EC2" data-s="aws.07 docker en ec2 con memoria de intercambio docker on ec2 with swap preparar una instancia pequeña para ejecutar contenedores preparing a small instance to run containers docker docker compose swap aws ec2 instalé docker y el plugin de docker compose en la instancia y di permisos a mi usuario. creé una partición de intercambio de 2 gb para que la instancia gratuita aguante varios contenedores. installed docker and the docker compose plugin on the instance and gave my user permissions. created a 2 gb swap area so the free-tier instance can handle several containers.">
+  <summary>
+    <span class="code">AWS.07</span>
+    <span class="ttl"><b><span data-l="es">Docker en EC2 con memoria de intercambio</span><span data-l="en">Docker on EC2 with swap</span></b><small><span data-l="es">Preparar una instancia pequeña para ejecutar contenedores</span><span data-l="en">Preparing a small instance to run containers</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé Docker y el plugin de Docker Compose en la instancia y di permisos a mi usuario.</li><li>Creé una partición de intercambio de 2 GB para que la instancia gratuita aguante varios contenedores.</li></ul><ul class="did" data-l="en"><li>Installed Docker and the Docker Compose plugin on the instance and gave my user permissions.</li><li>Created a 2 GB swap area so the free-tier instance can handle several containers.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">A trabajar con los límites de la capa gratuita en vez de pelearme con ellos.</span><span data-l="en">To work with the free tier&#x27;s limits rather than fight them.</span></p>
+    <ul class="tags"><li>Docker</li><li>Docker Compose</li><li>Swap</li><li>AWS EC2</li></ul>
+    <a class="perma" href="#aws-07"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="aws-08" data-tags="WordPress|Docker|NGINX|Certbot|HTTPS" data-s="aws.08 wordpress con nginx y certbot wordpress with nginx and certbot wordpress en contenedor publicado con https containerised wordpress published over https wordpress docker nginx certbot https desplegué wordpress en contenedores. instalé nginx en la instancia como proxy inverso hacia el contenedor. habilité https con certbot. deployed wordpress in containers. installed nginx on the instance as a reverse proxy to the container. enabled https with certbot.">
+  <summary>
+    <span class="code">AWS.08</span>
+    <span class="ttl"><b><span data-l="es">WordPress con NGINX y Certbot</span><span data-l="en">WordPress with NGINX and Certbot</span></b><small><span data-l="es">WordPress en contenedor publicado con HTTPS</span><span data-l="en">Containerised WordPress published over HTTPS</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Desplegué WordPress en contenedores.</li><li>Instalé NGINX en la instancia como proxy inverso hacia el contenedor.</li><li>Habilité HTTPS con Certbot.</li></ul><ul class="did" data-l="en"><li>Deployed WordPress in containers.</li><li>Installed NGINX on the instance as a reverse proxy to the container.</li><li>Enabled HTTPS with Certbot.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo encaja un proxy inverso del sistema con servicios que viven en contenedores.</span><span data-l="en">How a host-level reverse proxy fits with services living in containers.</span></p>
+    <ul class="tags"><li>WordPress</li><li>Docker</li><li>NGINX</li><li>Certbot</li><li>HTTPS</li></ul>
+    <a class="perma" href="#aws-08"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="aws-09" data-tags="Nginx Proxy Manager|Docker|Let&#x27;s Encrypt|HTTPS|AWS EC2" data-s="aws.09 nginx proxy manager como puerta de entrada nginx proxy manager as the front door un subdominio con https por servicio, sin exponer puertos internos one https subdomain per service, with no internal ports exposed nginx proxy manager docker let&#x27;s encrypt https aws ec2 desplegué nginx proxy manager sin exponer su puerto de administración. creé una red docker propia y conecté a ella un contenedor de pruebas y el wordpress existente. di de alta un host proxy por subdominio con su certificado de let&#x27;s encrypt. deployed nginx proxy manager without exposing its admin port. created a custom docker network and attached a test container and the existing wordpress to it. added one proxy host per subdomain with its let&#x27;s encrypt certificate.">
+  <summary>
+    <span class="code">AWS.09</span>
+    <span class="ttl"><b><span data-l="es">Nginx Proxy Manager como puerta de entrada</span><span data-l="en">Nginx Proxy Manager as the front door</span></b><small><span data-l="es">Un subdominio con HTTPS por servicio, sin exponer puertos internos</span><span data-l="en">One HTTPS subdomain per service, with no internal ports exposed</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Desplegué Nginx Proxy Manager sin exponer su puerto de administración.</li><li>Creé una red Docker propia y conecté a ella un contenedor de pruebas y el WordPress existente.</li><li>Di de alta un host proxy por subdominio con su certificado de Let&#x27;s Encrypt.</li></ul><ul class="did" data-l="en"><li>Deployed Nginx Proxy Manager without exposing its admin port.</li><li>Created a custom Docker network and attached a test container and the existing WordPress to it.</li><li>Added one proxy host per subdomain with its Let&#x27;s Encrypt certificate.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que el orden importa: un único punto de entrada con TLS y una red interna donde nada más es accesible desde fuera.</span><span data-l="en">That order matters: one TLS entry point and an internal network where nothing else is reachable from outside.</span></p>
+    <ul class="tags"><li>Nginx Proxy Manager</li><li>Docker</li><li>Let&#x27;s Encrypt</li><li>HTTPS</li><li>AWS EC2</li></ul>
+    <a class="perma" href="#aws-09"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="aws-10" data-tags="Moodle|Docker|Nginx Proxy Manager|Let&#x27;s Encrypt" data-s="aws.10 moodle tras nginx proxy manager moodle behind nginx proxy manager plataforma educativa en contenedor con su subdominio y certificado a containerised learning platform with its own subdomain and certificate moodle docker nginx proxy manager let&#x27;s encrypt desplegué moodle en un contenedor dentro de la red docker del proxy. creé su host proxy con certificado y comprobé que no quedaba ningún puerto directo expuesto. deployed moodle in a container on the proxy&#x27;s docker network. created its proxy host with a certificate and checked that no direct port was left exposed.">
+  <summary>
+    <span class="code">AWS.10</span>
+    <span class="ttl"><b><span data-l="es">Moodle tras Nginx Proxy Manager</span><span data-l="en">Moodle behind Nginx Proxy Manager</span></b><small><span data-l="es">Plataforma educativa en contenedor con su subdominio y certificado</span><span data-l="en">A containerised learning platform with its own subdomain and certificate</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Desplegué Moodle en un contenedor dentro de la red Docker del proxy.</li><li>Creé su host proxy con certificado y comprobé que no quedaba ningún puerto directo expuesto.</li></ul><ul class="did" data-l="en"><li>Deployed Moodle in a container on the proxy&#x27;s Docker network.</li><li>Created its proxy host with a certificate and checked that no direct port was left exposed.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que con la base bien hecha, añadir un servicio nuevo es cuestión de minutos.</span><span data-l="en">That with the foundation done right, adding a new service takes minutes.</span></p>
+    <ul class="tags"><li>Moodle</li><li>Docker</li><li>Nginx Proxy Manager</li><li>Let&#x27;s Encrypt</li></ul>
+    <a class="perma" href="#aws-10"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="extra" data-tags="Cloudflare|Workers|Turnstile|Pages|AWS Security Groups|CSP|HSTS" data-s="extra seguridad perimetral con cloudflare (proyecto propio) perimeter security with cloudflare (personal project) dns, proxy y tls estricto delante de aws, y esta web con cabeceras a+ dns, proxy and strict tls in front of aws, and this site with a+ headers cloudflare workers turnstile pages aws security groups csp hsts migré el dns a cloudflare y decidí registro a registro qué pasa por el proxy, de forma que la ip del servidor queda oculta. activé tls full (strict) y cerré el security group de aws para que solo acepte tráfico web desde los rangos de cloudflare. programé un worker que valida turnstile y entrega el formulario de contacto: mi correo ya no aparece en la web. llevé este portfolio a cloudflare pages con csp por hashes y hsts: nota a+ en securityheaders.com. moved dns to cloudflare and decided record by record what goes through the proxy, so the server ip stays hidden. enabled tls full (strict) and locked the aws security group so it only accepts web traffic from cloudflare&#x27;s ranges. wrote a worker that validates turnstile and delivers the contact form: my email no longer appears on the site. moved this portfolio to cloudflare pages with hash-based csp and hsts: a+ on securityheaders.com.">
+  <summary>
+    <span class="code">EXTRA</span>
+    <span class="ttl"><b><span data-l="es">Seguridad perimetral con Cloudflare (proyecto propio)</span><span data-l="en">Perimeter security with Cloudflare (personal project)</span></b><small><span data-l="es">DNS, proxy y TLS estricto delante de AWS, y esta web con cabeceras A+</span><span data-l="en">DNS, proxy and strict TLS in front of AWS, and this site with A+ headers</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Migré el DNS a Cloudflare y decidí registro a registro qué pasa por el proxy, de forma que la IP del servidor queda oculta.</li><li>Activé TLS Full (strict) y cerré el Security Group de AWS para que solo acepte tráfico web desde los rangos de Cloudflare.</li><li>Programé un Worker que valida Turnstile y entrega el formulario de contacto: mi correo ya no aparece en la web.</li><li>Llevé este portfolio a Cloudflare Pages con CSP por hashes y HSTS: nota A+ en securityheaders.com.</li></ul><ul class="did" data-l="en"><li>Moved DNS to Cloudflare and decided record by record what goes through the proxy, so the server IP stays hidden.</li><li>Enabled TLS Full (strict) and locked the AWS Security Group so it only accepts web traffic from Cloudflare&#x27;s ranges.</li><li>Wrote a Worker that validates Turnstile and delivers the contact form: my email no longer appears on the site.</li><li>Moved this portfolio to Cloudflare Pages with hash-based CSP and HSTS: A+ on securityheaders.com.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Ocultar la IP no basta si el origen sigue aceptando a todo el mundo: la defensa también se cierra en el servidor, y se comprueba atacándolo uno mismo.</span><span data-l="en">Hiding the IP isn&#x27;t enough if the origin still accepts everyone: the defence has to be closed on the server too, and you check it by attacking it yourself.</span></p>
+    <ul class="tags"><li>Cloudflare</li><li>Workers</li><li>Turnstile</li><li>Pages</li><li>AWS Security Groups</li><li>CSP</li><li>HSTS</li></ul><a class="doc" href="/docs/memoria-cloudflare.pdf" target="_blank" rel="noopener"><span data-l="es">Ver la memoria completa (PDF)</span><span data-l="en">Read the full report (PDF, Spanish)</span> ↗</a>
+    <a class="perma" href="#extra"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+  </div>
+  <p class="xp"><button type="button" id="xall"><span data-l="es">Desplegar todas</span><span data-l="en">Expand all</span></button></p>
+</section>
+<nav class="others" aria-label="Otros bloques">
+  <h2><span data-l="es">Otros bloques</span><span data-l="en">Other blocks</span></h2>
+  <div><a href="/practicas/sri/" style="--c:#4FE0A6"><i></i><span data-l="es">Servicios de red</span><span data-l="en">Network services</span><small>6</small></a><a href="/practicas/samba/" style="--c:#52A5FF"><i></i><span data-l="es">Samba AD DC</span><span data-l="en">Samba AD DC</span><small>13</small></a><a href="/practicas/docker/" style="--c:#6FA8FF"><i></i><span data-l="es">Docker</span><span data-l="en">Docker</span><small>16</small></a><a href="/practicas/pfsense/" style="--c:#4FD8E0"><i></i><span data-l="es">pfSense</span><span data-l="en">pfSense</span><small>9</small></a><a href="/practicas/wazuh/" style="--c:#B48CFF"><i></i><span data-l="es">Wazuh</span><span data-l="en">Wazuh</span><small>11</small></a></div>
+</nav>
+</main>
+<footer class="foot">
+  <span>© José Antonio Sancho Selma</span>
+  <a href="/#contacto"><span data-l="es">¿Te interesa algo de esto? Escríbeme →</span><span data-l="en">Interested in any of this? Get in touch →</span></a>
+</footer>
+</body>
+</html>

@@ -59,6 +59,7 @@ def card(p, b, big=False):
     tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
     did_es = "".join(f"<li>{e(x)}</li>" for x in p["did"]["es"])
     did_en = "".join(f"<li>{e(x)}</li>" for x in p["did"]["en"])
+    doc = (f'<a class="doc" href="{e(p["doc"])}" target="_blank" rel="noopener"><span data-l="es">Ver la memoria completa (PDF)</span><span data-l="en">Read the full report (PDF, Spanish)</span> ↗</a>' if p.get("doc") else "")
     star = '<span class="star" title="Destacada">★</span>' if p["star"] else ""
     search = " ".join([p["code"], p["title"]["es"], p["title"]["en"], p["short"]["es"], p["short"]["en"], " ".join(p["tags"]),
                        " ".join(p["did"]["es"]), " ".join(p["did"]["en"])]).lower()
@@ -73,7 +74,7 @@ def card(p, b, big=False):
     <ul class="did" data-l="es">{did_es}</ul><ul class="did" data-l="en">{did_en}</ul>
     <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
     <p class="lrn">{L(p["learned"])}</p>
-    <ul class="tags">{tags}</ul>
+    <ul class="tags">{tags}</ul>{doc}
     <a class="perma" href="#{anchor}"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
   </div>
 </details>'''
@@ -95,7 +96,7 @@ def block_page(b):
                      for o in BLOCKS if o is not b)
     return h + f'''<main>
 <section class="hero">
-  <p class="kick"><i></i>{e(b['prefix'])}.01 – {e(ps[-1]['code'])} · {L(b['term'])}</p>
+  <p class="kick"><i></i>{e(b['prefix'])}.01 – {e([p['code'] for p in ps if p['code'].startswith(b['prefix'])][-1])} · {L(b['term'])}</p>
   <h1>{L(b['title'])}</h1>
   <p class="intro">{L(b['intro'])}</p>
   <dl class="stats">
