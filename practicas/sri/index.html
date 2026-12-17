@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios de red en Linux: DHCP, DNS, correo y streaming · Prácticas · José Antonio Sancho Selma</title>
+<meta name="description" content="6 prácticas del bloque Servicios de red: Los servicios que hacen funcionar una red por dentro, montados a mano sobre Ubuntu Server: direcciones y nombr…">
+<meta name="theme-color" content="#0D0E10">
+<meta name="author" content="José Antonio Sancho Selma">
+<meta property="og:title" content="Servicios de red en Linux: DHCP, DNS, correo y streaming · Prácticas · José Antonio Sancho Selma">
+<meta property="og:description" content="6 prácticas del bloque Servicios de red: Los servicios que hacen funcionar una red por dentro, montados a mano sobre Ubuntu Server: direcciones y nombr…">
+<meta property="og:url" content="https://jasancho.com/practicas/sri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jasancho.com">
+<meta property="og:image" content="https://jasancho.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jasancho.com/practicas/sri/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/practicas/p.css?v=a88a1e3b30">
+<script src="/practicas/p.js?v=a88a1e3b30"></script>
+</head>
+<body style="--c:#4FE0A6">
+<header class="top">
+  <a class="back" href="/#proyectos">← jasancho.com</a>
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/practicas/">/practicas</a><span>/sri</span></nav>
+  <button type="button" class="lang" id="lang" aria-label="Cambiar idioma / Switch language"><b data-l="es">EN</b><b data-l="en">ES</b></button>
+</header>
+<main>
+<section class="hero">
+  <p class="kick"><i></i>LP.01 – LP.06 · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></p>
+  <h1><span data-l="es">Servicios de red en Linux: DHCP, DNS, correo y streaming</span><span data-l="en">Linux network services: DHCP, DNS, mail and streaming</span></h1>
+  <p class="intro"><span data-l="es">Los servicios que hacen funcionar una red por dentro, montados a mano sobre Ubuntu Server: direcciones y nombres que se actualizan solos, una puerta de enlace con nftables, correo con webmail, mensajería instantánea y streaming de audio y vídeo.</span><span data-l="en">The services that make a network work from the inside, built by hand on Ubuntu Server: addresses and names that update themselves, an nftables gateway, mail with webmail, instant messaging and audio and video streaming.</span></p>
+  <dl class="stats">
+    <div><dt><span data-l="es">prácticas</span><span data-l="en">practicals</span></dt><dd>6</dd></div>
+    <div><dt><span data-l="es">destacadas</span><span data-l="en">highlights</span></dt><dd>3</dd></div>
+    <div><dt><span data-l="es">tecnologías</span><span data-l="en">technologies</span></dt><dd>25</dd></div>
+  </dl>
+</section>
+<section class="feat" aria-label="Destacadas">
+  <h2><span data-l="es">Las que más valor aportan</span><span data-l="en">The most valuable ones</span></h2>
+  <div class="fts"><a class="ft" href="#lp-01" data-open>
+      <span class="code">LP.01</span><b><span data-l="es">DHCP con DNS dinámico (DDNS)</span><span data-l="en">DHCP with dynamic DNS (DDNS)</span></b><small><span data-l="es">Las IP se reparten solas y los nombres se actualizan solos</span><span data-l="en">IPs are handed out and names updated automatically</span></small>
+      <span class="tg">DHCP · DDNS · DNS</span></a><a class="ft" href="#lp-02" data-open>
+      <span class="code">LP.02</span><b><span data-l="es">Puerta de enlace con nftables (SNAT)</span><span data-l="en">nftables gateway (SNAT)</span></b><small><span data-l="es">Un Ubuntu Server que da salida a internet a toda una red privada</span><span data-l="en">An Ubuntu Server giving a whole private network internet access</span></small>
+      <span class="tg">nftables · SNAT · NAT</span></a><a class="ft" href="#lp-03" data-open>
+      <span class="code">LP.03</span><b><span data-l="es">Servidor de correo con webmail</span><span data-l="en">Mail server with webmail</span></b><small><span data-l="es">Postfix, Dovecot y Roundcube, con Thunderbird como cliente</span><span data-l="en">Postfix, Dovecot and Roundcube, with Thunderbird as the client</span></small>
+      <span class="tg">Postfix · Dovecot · Roundcube</span></a></div>
+</section>
+<section class="all">
+  <div class="all-h">
+    <h2><span data-l="es">Todas las prácticas</span><span data-l="en">All practicals</span></h2>
+    <label class="srch"><span class="vh">Buscar</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="buscar: suricata, vpn, windows…" data-ph-en="search: suricata, vpn, windows…"></label>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar por tecnología"><button type="button" class="chip" data-t="Ubuntu Server">Ubuntu Server</button><button type="button" class="chip" data-t="yt-dlp">yt-dlp</button></div>
+  <p class="none" id="none" hidden><span data-l="es">Ninguna práctica coincide con ese filtro.</span><span data-l="en">No practical matches that filter.</span></p>
+  <div class="list" id="list">
+<details class="pr st" id="lp-01" data-tags="DHCP|DDNS|DNS|Ubuntu Server|Windows|Ubuntu Desktop" data-s="lp.01 dhcp con dns dinámico (ddns) dhcp with dynamic dns (ddns) las ip se reparten solas y los nombres se actualizan solos ips are handed out and names updated automatically dhcp ddns dns ubuntu server windows ubuntu desktop instalé y configuré un servidor dhcp en ubuntu server con su rango, máscara, puerta de enlace y dns. añadí dns dinámico para que el nombre del equipo ubuntu desktop se actualice solo cuando cambia su ip. comprobé que un windows y un ubuntu recibían la configuración y que la resolución de nombres funcionaba desde windows. installed and configured a dhcp server on ubuntu server with its range, mask, gateway and dns. added dynamic dns so the ubuntu desktop machine&#x27;s name updates itself when its ip changes. checked that a windows and an ubuntu client got their settings and that name resolution worked from windows.">
+  <summary>
+    <span class="code">LP.01</span>
+    <span class="ttl"><b><span data-l="es">DHCP con DNS dinámico (DDNS)</span><span data-l="en">DHCP with dynamic DNS (DDNS)</span></b><small><span data-l="es">Las IP se reparten solas y los nombres se actualizan solos</span><span data-l="en">IPs are handed out and names updated automatically</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé y configuré un servidor DHCP en Ubuntu Server con su rango, máscara, puerta de enlace y DNS.</li><li>Añadí DNS dinámico para que el nombre del equipo Ubuntu Desktop se actualice solo cuando cambia su IP.</li><li>Comprobé que un Windows y un Ubuntu recibían la configuración y que la resolución de nombres funcionaba desde Windows.</li></ul><ul class="did" data-l="en"><li>Installed and configured a DHCP server on Ubuntu Server with its range, mask, gateway and DNS.</li><li>Added dynamic DNS so the Ubuntu Desktop machine&#x27;s name updates itself when its IP changes.</li><li>Checked that a Windows and an Ubuntu client got their settings and that name resolution worked from Windows.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo DHCP y DNS se complementan: uno reparte direcciones y el otro hace que dé igual cuál te toque.</span><span data-l="en">How DHCP and DNS complement each other: one hands out addresses and the other makes it irrelevant which one you get.</span></p>
+    <ul class="tags"><li>DHCP</li><li>DDNS</li><li>DNS</li><li>Ubuntu Server</li><li>Windows</li><li>Ubuntu Desktop</li></ul>
+    <a class="perma" href="#lp-01"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="lp-02" data-tags="nftables|SNAT|NAT|Linux|Ubuntu Server" data-s="lp.02 puerta de enlace con nftables (snat) nftables gateway (snat) un ubuntu server que da salida a internet a toda una red privada an ubuntu server giving a whole private network internet access nftables snat nat linux ubuntu server convertí un ubuntu server con dos interfaces en puerta de enlace activando el reenvío de paquetes. escribí las reglas de nftables para hacer snat y que los equipos de la red privada salgan a internet. verifiqué la conectividad desde un windows y un ubuntu de la red interna. turned a dual-homed ubuntu server into a gateway by enabling packet forwarding. wrote the nftables rules to do snat so private-network machines can reach the internet. verified connectivity from a windows and an ubuntu machine on the internal network.">
+  <summary>
+    <span class="code">LP.02</span>
+    <span class="ttl"><b><span data-l="es">Puerta de enlace con nftables (SNAT)</span><span data-l="en">nftables gateway (SNAT)</span></b><small><span data-l="es">Un Ubuntu Server que da salida a internet a toda una red privada</span><span data-l="en">An Ubuntu Server giving a whole private network internet access</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Convertí un Ubuntu Server con dos interfaces en puerta de enlace activando el reenvío de paquetes.</li><li>Escribí las reglas de nftables para hacer SNAT y que los equipos de la red privada salgan a internet.</li><li>Verifiqué la conectividad desde un Windows y un Ubuntu de la red interna.</li></ul><ul class="did" data-l="en"><li>Turned a dual-homed Ubuntu Server into a gateway by enabling packet forwarding.</li><li>Wrote the nftables rules to do SNAT so private-network machines can reach the internet.</li><li>Verified connectivity from a Windows and an Ubuntu machine on the internal network.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Qué hace realmente un router por dentro y cómo se escribe un cortafuegos de Linux desde cero.</span><span data-l="en">What a router really does inside, and how to write a Linux firewall from scratch.</span></p>
+    <ul class="tags"><li>nftables</li><li>SNAT</li><li>NAT</li><li>Linux</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#lp-02"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="lp-03" data-tags="Postfix|Dovecot|Roundcube|Thunderbird|IMAP|SMTP|Ubuntu Server" data-s="lp.03 servidor de correo con webmail mail server with webmail postfix, dovecot y roundcube, con thunderbird como cliente postfix, dovecot and roundcube, with thunderbird as the client postfix dovecot roundcube thunderbird imap smtp ubuntu server monté postfix como servidor de envío (smtp) y dovecot para el acceso a los buzones por imap y pop3. instalé roundcube para leer y enviar correo desde el navegador. configuré thunderbird en un cliente y probé el envío y la recepción entre usuarios. set up postfix as the sending server (smtp) and dovecot for mailbox access over imap and pop3. installed roundcube to read and send mail from the browser. configured thunderbird on a client and tested sending and receiving between users.">
+  <summary>
+    <span class="code">LP.03</span>
+    <span class="ttl"><b><span data-l="es">Servidor de correo con webmail</span><span data-l="en">Mail server with webmail</span></b><small><span data-l="es">Postfix, Dovecot y Roundcube, con Thunderbird como cliente</span><span data-l="en">Postfix, Dovecot and Roundcube, with Thunderbird as the client</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Monté Postfix como servidor de envío (SMTP) y Dovecot para el acceso a los buzones por IMAP y POP3.</li><li>Instalé Roundcube para leer y enviar correo desde el navegador.</li><li>Configuré Thunderbird en un cliente y probé el envío y la recepción entre usuarios.</li></ul><ul class="did" data-l="en"><li>Set up Postfix as the sending server (SMTP) and Dovecot for mailbox access over IMAP and POP3.</li><li>Installed Roundcube to read and send mail from the browser.</li><li>Configured Thunderbird on a client and tested sending and receiving between users.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que el correo son varias piezas que se pasan el mensaje: quien lo envía, quien lo guarda y quien lo muestra.</span><span data-l="en">That mail is several pieces handing the message along: who sends it, who stores it and who displays it.</span></p>
+    <ul class="tags"><li>Postfix</li><li>Dovecot</li><li>Roundcube</li><li>Thunderbird</li><li>IMAP</li><li>SMTP</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#lp-03"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="lp-04" data-tags="Ejabberd|XMPP|Pidgin|Ubuntu Server" data-s="lp.04 mensajería instantánea con xmpp instant messaging with xmpp chat propio con ejabberd y clientes pidgin a self-hosted chat with ejabberd and pidgin clients ejabberd xmpp pidgin ubuntu server instalé y configuré ejabberd como servidor xmpp en ubuntu server y creé los usuarios. configuré pidgin en los equipos cliente y probé conversaciones entre ellos. installed and configured ejabberd as an xmpp server on ubuntu server and created the users. configured pidgin on the client machines and tested conversations between them.">
+  <summary>
+    <span class="code">LP.04</span>
+    <span class="ttl"><b><span data-l="es">Mensajería instantánea con XMPP</span><span data-l="en">Instant messaging with XMPP</span></b><small><span data-l="es">Chat propio con Ejabberd y clientes Pidgin</span><span data-l="en">A self-hosted chat with Ejabberd and Pidgin clients</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé y configuré Ejabberd como servidor XMPP en Ubuntu Server y creé los usuarios.</li><li>Configuré Pidgin en los equipos cliente y probé conversaciones entre ellos.</li></ul><ul class="did" data-l="en"><li>Installed and configured Ejabberd as an XMPP server on Ubuntu Server and created the users.</li><li>Configured Pidgin on the client machines and tested conversations between them.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que un servicio de chat interno no tiene por qué depender de una empresa externa.</span><span data-l="en">That an internal chat service doesn&#x27;t have to depend on an outside company.</span></p>
+    <ul class="tags"><li>Ejabberd</li><li>XMPP</li><li>Pidgin</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#lp-04"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="lp-05" data-tags="Icecast2|yt-dlp|Ogg|Ubuntu Server" data-s="lp.05 streaming de audio con icecast audio streaming with icecast una radio propia emitiendo en la red local my own radio station broadcasting on the local network icecast2 yt-dlp ogg ubuntu server instalé y configuré icecast2 como servidor de audio en streaming. preparé el audio en formato ogg con yt-dlp y lo emití a través del servidor. lo reproduje desde otros equipos de la red. installed and configured icecast2 as an audio streaming server. prepared the audio in ogg format with yt-dlp and broadcast it through the server. played it from other machines on the network.">
+  <summary>
+    <span class="code">LP.05</span>
+    <span class="ttl"><b><span data-l="es">Streaming de audio con Icecast</span><span data-l="en">Audio streaming with Icecast</span></b><small><span data-l="es">Una radio propia emitiendo en la red local</span><span data-l="en">My own radio station broadcasting on the local network</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé y configuré Icecast2 como servidor de audio en streaming.</li><li>Preparé el audio en formato Ogg con yt-dlp y lo emití a través del servidor.</li><li>Lo reproduje desde otros equipos de la red.</li></ul><ul class="did" data-l="en"><li>Installed and configured Icecast2 as an audio streaming server.</li><li>Prepared the audio in Ogg format with yt-dlp and broadcast it through the server.</li><li>Played it from other machines on the network.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo funciona una emisión en directo: una fuente, un servidor que reparte y muchos oyentes.</span><span data-l="en">How a live broadcast works: one source, a server that distributes it and many listeners.</span></p>
+    <ul class="tags"><li>Icecast2</li><li>yt-dlp</li><li>Ogg</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#lp-05"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="lp-06" data-tags="NGINX|RTMP|FFmpeg|yt-dlp|Ubuntu Server" data-s="lp.06 streaming de vídeo con nginx-rtmp video streaming with nginx-rtmp emitir vídeo con ffmpeg a un servidor rtmp propio streaming video with ffmpeg to my own rtmp server nginx rtmp ffmpeg yt-dlp ubuntu server compilé y configuré nginx con el módulo rtmp. emití un vídeo con ffmpeg hacia el servidor y lo reproduje desde los clientes. built and configured nginx with the rtmp module. streamed a video to the server with ffmpeg and played it from the clients.">
+  <summary>
+    <span class="code">LP.06</span>
+    <span class="ttl"><b><span data-l="es">Streaming de vídeo con NGINX-RTMP</span><span data-l="en">Video streaming with NGINX-RTMP</span></b><small><span data-l="es">Emitir vídeo con FFmpeg a un servidor RTMP propio</span><span data-l="en">Streaming video with FFmpeg to my own RTMP server</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Compilé y configuré NGINX con el módulo RTMP.</li><li>Emití un vídeo con FFmpeg hacia el servidor y lo reproduje desde los clientes.</li></ul><ul class="did" data-l="en"><li>Built and configured NGINX with the RTMP module.</li><li>Streamed a video to the server with FFmpeg and played it from the clients.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">La diferencia entre servir un archivo y emitir un flujo continuo, y el papel de FFmpeg en todo lo que es vídeo.</span><span data-l="en">The difference between serving a file and pushing a continuous stream, and FFmpeg&#x27;s role in anything video.</span></p>
+    <ul class="tags"><li>NGINX</li><li>RTMP</li><li>FFmpeg</li><li>yt-dlp</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#lp-06"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+  </div>
+  <p class="xp"><button type="button" id="xall"><span data-l="es">Desplegar todas</span><span data-l="en">Expand all</span></button></p>
+</section>
+<nav class="others" aria-label="Otros bloques">
+  <h2><span data-l="es">Otros bloques</span><span data-l="en">Other blocks</span></h2>
+  <div><a href="/practicas/samba/" style="--c:#52A5FF"><i></i><span data-l="es">Samba AD DC</span><span data-l="en">Samba AD DC</span><small>13</small></a><a href="/practicas/docker/" style="--c:#6FA8FF"><i></i><span data-l="es">Docker</span><span data-l="en">Docker</span><small>16</small></a><a href="/practicas/aws/" style="--c:#FFA94D"><i></i><span data-l="es">AWS</span><span data-l="en">AWS</span><small>11</small></a><a href="/practicas/pfsense/" style="--c:#4FD8E0"><i></i><span data-l="es">pfSense</span><span data-l="en">pfSense</span><small>9</small></a><a href="/practicas/wazuh/" style="--c:#B48CFF"><i></i><span data-l="es">Wazuh</span><span data-l="en">Wazuh</span><small>11</small></a></div>
+</nav>
+</main>
+<footer class="foot">
+  <span>© José Antonio Sancho Selma</span>
+  <a href="/#contacto"><span data-l="es">¿Te interesa algo de esto? Escríbeme →</span><span data-l="en">Interested in any of this? Get in touch →</span></a>
+</footer>
+</body>
+</html>

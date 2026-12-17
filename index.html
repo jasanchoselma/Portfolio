@@ -40,7 +40,7 @@
 <link rel="canonical" href="https://jasancho.com/">
 <link rel="author" href="/humans.txt">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="/vendor/lab3d.js?v=2a76d6aef5">
+<link rel="modulepreload" href="/vendor/lab3d.js?v=d041bcd112">
 <link rel="preload" href="/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -118,6 +118,13 @@
   }
   @media (prefers-reduced-motion:reduce){ .bay em,.srv-leds .act{animation:none;opacity:.8} .rack{transform:none} }
 
+  #pr-panel .scp-act{flex-wrap:wrap}
+  #pr-panel .scp-all{order:9;flex:1 0 100%;justify-content:center;text-align:center;white-space:nowrap}
+  .rk3-mods div span{white-space:normal!important;overflow:visible!important;line-height:1.3}
+  a.pj-all{display:block;text-decoration:none;color:inherit;border-color:color-mix(in srgb,var(--vio) 45%,var(--line));transition:border-color .2s,transform .2s}
+  a.pj-all:hover{border-color:var(--vio);transform:translateY(-2px)}
+  a.pj-all b{display:block;font-size:17px;color:var(--text);margin:2px 0 4px}
+  a.pj-all span{font:400 11.5px var(--mono);color:var(--dim)}
 </style>
 <style>
   :root{
@@ -2220,7 +2227,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
         <div>
           <p class="path">~/proyectos</p>
           <h2 class="title" id="p-title" data-scramble>Proyectos</h2>
-          <p class="lead">Cada servicio lo he desplegado desde cero. Abre uno para ver el problema que resuelve, cómo lo monté y su arquitectura.</p>
+          <p class="lead">Cada rack es un bloque de prácticas del curso, montado desde cero. Abre uno para ver lo más importante, o entra en su página para ver todas las prácticas.</p>
         </div>
         <div class="filters" role="group" aria-label="Filtrar proyectos" id="filters"></div>
       </div>
@@ -2415,143 +2422,120 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
-<script type="module" src="/vendor/lab3d.js?v=2a76d6aef5"></script>
+<script type="module" src="/vendor/lab3d.js?v=d041bcd112"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 
 /* =================== DATOS: edita aquí =================== */
 const PROJECTS = [
-  { id:"teleport", host:"bastion01", title:"Bastión SSH con Teleport",
-    short:"Acceso SSH centralizado, con doble factor y sesiones auditadas",
-    cats:["Seguridad","Docker"], area:"Seguridad", status:"ok",
-    stack:["Teleport","Docker Compose","Ubuntu Server","MFA OTP"],
-    problem:"El acceso por SSH dependía de claves sueltas repartidas entre personas y del puerto 22 abierto en cada servidor. Si alguien se va, nadie sabe qué claves quedan vivas ni quién entró a qué.",
-    did:["Desplegué Teleport con Docker Compose como bastión: autoridad certificadora, proxy y punto único de acceso.","Uní un segundo Ubuntu Server como nodo con un agente que conecta hacia fuera, así que ese servidor no expone ningún puerto.","Creé usuarios nominales con segundo factor por OTP y dejé registrada cada sesión."],
-    learned:"La diferencia entre claves SSH estáticas y certificados de vida corta, que caducan solos y hacen que retirar un acceso sea inmediato.",
-    flow:[["Administrador","web / tsh + OTP"],["Teleport","bastión en Docker"],["Servidor prod.","agente · 0 puertos"]], dir:[1,-1] },
-  { id:"minio", host:"s3-backup", title:"Copias inmutables contra ransomware",
-    short:"Almacenamiento S3 propio con Object Lock y restauración probada",
-    cats:["Seguridad","Docker","Sistemas"], area:"Seguridad", status:"ok",
-    stack:["MinIO","Kopia","Nginx","OpenSSL","systemd"],
-    problem:"El ransomware busca primero las copias de seguridad, y si el agente de copia puede borrar en el destino, el atacante también. Una copia solo sirve si sobrevive al ataque.",
-    did:["Monté un almacenamiento de objetos compatible con S3 con MinIO y Docker Compose, servido por HTTPS tras un proxy Nginx.","Creé un depósito con Object Lock en modo Compliance: nada se puede modificar ni borrar hasta que vence la retención, ni siquiera el administrador.","Programé copias con Kopia en un Ubuntu Server (systemd) y un Windows 11 (Programador de tareas).","Simulé un ataque de ransomware completo y restauré los datos."],
-    learned:"Una copia no está hecha hasta que has probado a restaurarla, y la inmutabilidad es la única defensa que no depende de que el cliente siga limpio.",
-    flow:[["Ubuntu + Win 11","Kopia cifrado"],["Nginx","HTTPS"],["MinIO","Object Lock"]], dir:[1,1] },
-  { id:"glpi", host:"helpdesk", title:"Inventario y mesa de ayuda con GLPI",
-    short:"Equipos que se inventarían solos y tickets ligados a cada activo",
-    cats:["Sistemas","Docker"], area:"Soporte", status:"ok",
-    stack:["GLPI","MariaDB","Nginx","GLPI-Agent","Docker Compose"],
-    problem:"Sin un departamento de IT organizado, nadie sabe cuántos equipos hay, qué llevan instalado ni qué incidencias han dado. La información vive en una hoja de cálculo vieja y en el correo.",
-    did:["Desplegué GLPI y MariaDB con Docker Compose, con credenciales aisladas en un archivo .env.","Puse Nginx delante como único punto de entrada con HTTPS, para el navegador y para los agentes.","Instalé GLPI-Agent en un equipo Ubuntu y otro Windows, resolviendo la validación del certificado, para que envíen su inventario solos."],
-    learned:"Cómo enlazar inventario y soporte: cuando entra un ticket, ya sabes qué equipo es y qué tiene.",
-    flow:[["Equipos","GLPI-Agent"],["Nginx","HTTPS"],["GLPI + MariaDB","Docker"]], dir:[1,1] },
-  { id:"samba", host:"dc01", title:"Dominio corporativo con Samba AD DC",
-    short:"Controlador de dominio Linux con clientes Windows y Ubuntu",
+  { id:"sri", host:"srv01", page:"/practicas/sri/", n:6, title:"Servicios de red en Linux",
+    short:"DHCP con DNS dinámico, puerta de enlace con nftables, correo, chat y streaming",
+    cats:["Redes","Sistemas"], area:"Redes", status:"ok",
+    stack:["DHCP · DDNS","nftables","Postfix · Dovecot","Ejabberd","Icecast · RTMP"],
+    problem:"Una red necesita servicios que nadie ve pero que todos usan: direcciones, nombres, salida a internet, correo y comunicación interna. Aquí los monté a mano, uno a uno, sobre Ubuntu Server.",
+    did:["LP.01 · DHCP con DNS dinámico: las IP se reparten solas y los nombres se actualizan solos.","LP.02 · Puerta de enlace con nftables: un Ubuntu Server da salida a internet a toda la red privada.","LP.03 · Correo completo con Postfix, Dovecot y el webmail Roundcube.","LP.04 – LP.06 · Mensajería instantánea XMPP y streaming de audio y vídeo propios."],
+    learned:"Qué hay debajo de cada servicio que normalmente se da por hecho, y cómo dependen unos de otros: sin DHCP y DNS bien montados, nada de lo demás funciona.",
+    flow:[["Clientes","Windows · Ubuntu"],["srv01","DHCP · DNS · NAT"],["Servicios","correo · chat · streaming"]], dir:[1,1] },
+  { id:"samba", host:"dc01", page:"/practicas/samba/", n:13, title:"Dominio Samba AD DC y sistemas",
+    short:"Active Directory en Linux, clientes Windows y Ubuntu, VLAN, RAID 1 y copias cifradas",
     cats:["Sistemas","Redes"], area:"Sistemas", status:"ok",
-    stack:["Samba 4","Windows","Ubuntu Desktop","RSAT","DHCP"],
-    problem:"Una red con equipos Windows y Linux necesita usuarios y permisos centralizados, sin pagar licencias de Windows Server.",
-    did:["Configuré Samba 4 como controlador de dominio de Active Directory.","Uní al dominio clientes Windows y Ubuntu Desktop.","Administré usuarios y grupos desde Windows con RSAT.","Monté un servidor DHCP que reparte direcciones en dos VLAN."],
-    learned:"Cómo funciona un dominio por dentro (DNS, Kerberos, unión de equipos) y que Linux puede sustituir a Windows Server en este papel.",
-    flow:[["Clientes","Windows · Ubuntu"],["Samba AD DC","DNS + Kerberos"],["Admin","RSAT"]], dir:[1,-1] },
-  { id:"vault", host:"vault", title:"Gestor de contraseñas autoalojado",
-    short:"Vaultwarden en un único contenedor, con HTTPS y registro cerrado",
-    cats:["Seguridad","Docker"], area:"Seguridad", status:"ok",
-    stack:["Vaultwarden","Docker","OpenSSL","Argon2"],
-    problem:"Las credenciales de un equipo no deberían vivir en la nube de un tercero.",
-    did:["Desplegué Vaultwarden en un único contenedor, compatible con los clientes oficiales de Bitwarden.","Generé un certificado y lo serví por HTTPS desde el propio contenedor.","Protegí el panel de administración con un token cifrado con Argon2 en vez de texto plano.","Creé la primera cuenta y cerré el registro público."],
-    learned:"Que la seguridad de un servicio depende tanto de su configuración inicial como del software: un panel con la contraseña en texto plano lo tira todo.",
-    flow:[["Apps Bitwarden","navegador · móvil"],["Vaultwarden","HTTPS · Docker"]], dir:[1] },
-  { id:"aws", host:"ec2-web", title:"Servidor en la nube con AWS",
-    short:"Instancia EC2 con SSH por usuarios, web HTTPS, SFTP, FTPS, MySQL, y WordPress y Moodle en Docker",
-    cats:["Cloud","Docker"], area:"Cloud", status:"ok",
-    stack:["AWS EC2","Ubuntu Server","Apache","MySQL","Docker","Nginx Proxy Manager"],
-    problem:"Llevar a una nube pública lo aprendido en local: un servidor accesible desde internet tiene que estar bien cerrado desde el primer minuto.",
-    did:["Creé una instancia EC2 con Ubuntu Server y acceso SSH con usuarios propios.","Configuré Apache con HTTPS, SFTP, FTPS y MySQL.","Instalé Docker en la misma instancia y publiqué WordPress y Moodle detrás de Nginx Proxy Manager, cada uno en su subdominio con HTTPS."],
-    learned:"Grupos de seguridad, límites de la capa gratuita y la diferencia entre probar en una VM y exponer algo a internet.",
-    flow:[["Internet","HTTPS · SSH"],["Security Group","AWS"],["EC2 Ubuntu","Apache · Docker"]], dir:[1,1] },
-  { id:"cloudflare", host:"cloudflare", title:"Seguridad perimetral con Cloudflare",
-    short:"DNS, proxy y TLS estricto delante de AWS, formulario sin exponer el correo y cabeceras A+",
-    cats:["Cloud","Seguridad"], area:"Seguridad", status:"ok", doc:"/docs/memoria-cloudflare.pdf", docMeta:{es:"22 páginas · 5,1 MB · versión pública",en:"22 pages · 5.1 MB · public version"},
-    stack:["Cloudflare","Workers","Turnstile","Pages","AWS Security Groups"],
-    problem:"Los servicios del laboratorio en AWS se publicaban con la IP del servidor a la vista y abiertos a todo internet. El portfolio mostraba mi correo y, en GitHub Pages, no podía fijar cabeceras de seguridad.",
-    did:["Migré el DNS de IONOS a Cloudflare y decidí registro a registro qué pasa por el proxy, de forma que la IP del servidor queda oculta.","Activé TLS Full (strict) y cerré el Security Group de AWS para que solo acepte tráfico web desde los rangos de Cloudflare.","Programé un Worker en api.jasancho.com que valida Turnstile y entrega el formulario por Email Routing: mi correo ya no aparece en la web.","Llevé el portfolio a Cloudflare Pages con CSP por hashes y HSTS: nota A+ en securityheaders.com y 12/12 en la auditoría."],
+    stack:["Samba 4","RSAT · GPO","DHCP en 2 VLAN","RAID 1","Duplicity"],
+    problem:"Una red con equipos Windows y Linux necesita usuarios y permisos centralizados, sin pagar licencias de Windows Server, y todo lo que rodea a un dominio: red segmentada, archivos compartidos, discos redundantes y copias.",
+    did:["SAD.01 – SAD.03 · Controlador de dominio con Samba 4, clientes Windows 11 y Ubuntu unidos y administración con RSAT y GPO.","SAD.04 · Un Ubuntu Server como puerta de enlace, DHCP y NAT para dos VLAN.","SAD.08 · Debian sobre RAID 1: rompí un disco a propósito y reconstruí el RAID sin perder datos.","SAD.11 – SAD.13 · Imágenes de disco con Clonezilla, correo corporativo con Carbonio y copias cifradas con Duplicity."],
+    learned:"Cómo funciona un dominio por dentro (DNS, Kerberos, unión de equipos) y que Linux puede sustituir a Windows Server en ese papel.",
+    flow:[["Clientes","Windows · Ubuntu"],["Samba AD DC","DNS + Kerberos"],["Admin","RSAT · GPO"]], dir:[1,-1] },
+  { id:"docker", host:"docker01", page:"/practicas/docker/", n:16, title:"Servicios de empresa en Docker",
+    short:"Bastión SSH, copias inmutables, inventario, ERP, nube privada y correo en contenedores",
+    cats:["Docker","Seguridad","Sistemas"], area:"Docker", status:"ok",
+    stack:["Docker Compose","Teleport","MinIO · Kopia","GLPI","Nextcloud"],
+    problem:"Una empresa pequeña necesita muchos servicios (archivos, ofimática, correo, ERP, inventario, contraseñas, acceso remoto, copias) y no puede tener un servidor para cada uno ni reinstalarlos a mano cada vez.",
+    did:["DKR.12 · Bastión SSH con Teleport: doble factor, certificados de vida corta y sesiones grabadas.","DKR.16 · Copias inmutables con MinIO Object Lock y Kopia: simulé un ransomware y restauré los datos.","DKR.15 · Inventario y mesa de ayuda con GLPI y agentes en Ubuntu y Windows.","DKR.09 – DKR.14 · Mailcow, Nextcloud con OnlyOffice, Vaultwarden y Odoo, cada uno detrás de un proxy con HTTPS."],
+    learned:"Que describir la infraestructura en archivos la hace repetible, y que un único punto de entrada con TLS ordena todo lo demás.",
+    flow:[["Usuarios","HTTPS"],["Proxy inverso","NGINX · TLS"],["docker01","16 servicios"]], dir:[1,1] },
+  { id:"aws", host:"ec2-web", page:"/practicas/aws/", n:11, title:"Servidor en la nube con AWS y Cloudflare",
+    short:"EC2 con SSH por usuarios, HTTPS, SFTP, FTPS, MySQL y contenedores, protegida con Cloudflare",
+    cats:["Cloud","Docker","Seguridad"], area:"Cloud", status:"ok", doc:"/docs/memoria-cloudflare.pdf", docMeta:{es:"22 páginas · 5,1 MB · versión pública",en:"22 pages · 5.1 MB · public version"},
+    stack:["AWS EC2","Apache · Certbot","Nginx Proxy Manager","Docker","Cloudflare"],
+    problem:"Llevar a una nube pública lo aprendido en local: un servidor accesible desde internet tiene que estar bien cerrado desde el primer minuto, y su IP no debería estar a la vista de todos.",
+    did:["AWS.01 – AWS.06 · Instancia EC2 con usuarios SSH propios, Apache con Let's Encrypt, SFTP, FTPS y MySQL.","AWS.07 – AWS.10 · Docker en la instancia y WordPress y Moodle publicados tras Nginx Proxy Manager, cada uno en su subdominio con HTTPS.","Proyecto propio · Cloudflare delante: IP del servidor oculta, TLS estricto y Security Group cerrado a todo lo que no venga de Cloudflare.","Este portfolio en Cloudflare Pages con CSP por hashes y HSTS: nota A+ en securityheaders.com."],
     learned:"Ocultar la IP no basta si el origen sigue aceptando a todo el mundo: la defensa también se cierra en el servidor, y se comprueba atacándolo uno mismo.",
-    flow:[["Visitante","HTTPS · HTTP/3"],["Cloudflare","proxy · TLS · Worker"],["EC2 + Pages","origen cerrado"]], dir:[1,1] },
-  { id:"nft", host:"fw01", title:"Cortafuegos con nftables y DMZ",
-    short:"Filtrado y DNAT para publicar servicios desde una DMZ",
+    flow:[["Visitante","HTTPS · HTTP/3"],["Cloudflare","proxy · TLS"],["EC2","NPM · Docker"]], dir:[1,1] },
+  { id:"pfsense", host:"fw01", page:"/practicas/pfsense/", n:9, title:"Cortafuegos perimetral con pfSense",
+    short:"Zonas LAN y DMZ, proxy con inspección HTTPS, VPN con RADIUS y WireGuard, e IDS Suricata",
     cats:["Redes","Seguridad"], area:"Redes", status:"ok",
-    stack:["nftables","Linux","DNAT"],
-    problem:"Publicar servicios a internet sin exponer la red interna.",
-    did:["Escribí reglas de filtrado con nftables.","Configuré DNAT para redirigir el tráfico entrante a servidores situados en una DMZ."],
-    learned:"Cómo segmentar una red para que, si cae un servicio público, el atacante no llegue a la red interna.",
-    flow:[["Internet",""],["fw01","nftables · DNAT"],["DMZ","servicios"]], dir:[1,1] }
+    stack:["pfSense","Squid · SSL Bump","OpenVPN · RADIUS","WireGuard","Suricata"],
+    problem:"Publicar servicios y dar acceso remoto sin exponer la red interna, controlar qué se navega y enterarse cuando alguien intenta colarse.",
+    did:["IPS.02 – IPS.03 · Red segmentada en WAN, LAN y DMZ con SNAT, DNAT y reglas por dirección.","IPS.04 – IPS.05 · Proxy transparente Squid con SSL Bump, CA propia y filtrado por categorías con SquidGuard.","IPS.06 – IPS.07 · OpenVPN autenticando contra el dominio por RADIUS (NPS): solo entra el grupo autorizado.","IPS.08 – IPS.09 · Suricata vigilando WAN→DMZ y LAN→DMZ, y WireGuard hacia la red del SIEM."],
+    learned:"A pensar las reglas por dirección y por identidad: quién inicia la conexión y quién es el usuario importan tanto como el puerto.",
+    flow:[["Internet","VPN · HTTPS"],["fw01","pfSense · Suricata"],["LAN · DMZ","zonas separadas"]], dir:[1,1] },
+  { id:"wazuh", host:"siem01", page:"/practicas/wazuh/", n:11, title:"SIEM y respuesta automática con Wazuh",
+    short:"Agentes en Linux y Windows, IDS, YARA, VirusTotal, alertas y respuestas automáticas",
+    cats:["Seguridad"], area:"Seguridad", status:"ok",
+    stack:["Wazuh","Suricata","FIM · YARA","VirusTotal","Active Response"],
+    problem:"Detectar un ataque no sirve de nada si nadie mira las alertas a tiempo. Hace falta un sitio donde se junten los eventos de todos los equipos y que, ante lo evidente, reaccione solo.",
+    did:["WZ.01 – WZ.05 · SIEM Wazuh (Manager, Indexer y Dashboard) con agentes en Ubuntu y Windows 11.","WZ.03 – WZ.07 · Suricata en cada equipo y vigilancia de archivos con YARA (Valhalla) y VirusTotal.","WZ.10 · Una fuerza bruta por SSH termina con la IP del atacante bloqueada en iptables, sin intervención.","WZ.11 · Un archivo malicioso descargado va solo a cuarentena y genera una alerta crítica."],
+    learned:"El salto de detectar a responder: encadenar piezas sueltas en un flujo que actúa en segundos, sin esperar a que alguien lea el correo.",
+    flow:[["Agentes","Linux · Windows"],["siem01","Wazuh · reglas"],["Respuesta","bloqueo · cuarentena"]], dir:[1,1] }
 ];
 
-// Traducciones al inglés de cada proyecto (mismo id)
+// Traducciones al inglés de cada bloque (mismo id)
 const PROJECTS_EN = {
-  teleport:{ title:"SSH bastion with Teleport", short:"Centralized SSH access with two-factor auth and audited sessions", area:"Security",
-    problem:"SSH access depended on loose keys shared between people and port 22 open on every server. When someone leaves, nobody knows which keys are still alive or who accessed what.",
-    did:["Deployed Teleport with Docker Compose as a bastion: internal certificate authority, proxy and single point of access.","Joined a second Ubuntu Server as a node through an agent that connects outbound, so that server exposes no ports at all.","Created named users with OTP second factor and recorded every session."],
-    learned:"The difference between static SSH keys and short-lived certificates, which expire on their own and make revoking access instant.",
-    flow:[["Administrator","web / tsh + OTP"],["Teleport","bastion in Docker"],["Prod server","agent · 0 ports"]] },
-  minio:{ title:"Immutable backups against ransomware", short:"Self-hosted S3 storage with Object Lock and tested restores", area:"Security",
-    problem:"Ransomware goes after backups first, and if the backup agent can delete at the destination, so can the attacker. A backup only counts if it survives the attack.",
-    did:["Built S3-compatible object storage with MinIO and Docker Compose, served over HTTPS behind an Nginx proxy.","Created a bucket with Object Lock in Compliance mode: nothing can be changed or deleted until retention expires, not even by the admin.","Scheduled Kopia backups on an Ubuntu Server (systemd) and a Windows 11 PC (Task Scheduler).","Simulated a full ransomware attack and restored the data."],
-    learned:"A backup isn't done until you've restored it, and immutability is the only defence that doesn't rely on the client staying clean.",
-    flow:[["Ubuntu + Win 11","Kopia encrypted"],["Nginx","HTTPS"],["MinIO","Object Lock"]] },
-  glpi:{ title:"Asset inventory and help desk with GLPI", short:"Machines that inventory themselves and tickets linked to each asset", area:"Support",
-    problem:"Without an organised IT department, nobody knows how many machines there are, what they run or which incidents they've had. The info lives in an old spreadsheet and in email.",
-    did:["Deployed GLPI and MariaDB with Docker Compose, with credentials isolated in an .env file.","Put Nginx in front as the single HTTPS entry point, for browsers and agents alike.","Installed GLPI-Agent on an Ubuntu and a Windows machine, solving certificate validation, so they report their inventory on their own."],
-    learned:"How to tie inventory and support together: when a ticket comes in, you already know which machine it is and what it runs.",
-    flow:[["Machines","GLPI-Agent"],["Nginx","HTTPS"],["GLPI + MariaDB","Docker"]] },
-  samba:{ title:"Corporate domain with Samba AD DC", short:"Linux domain controller with Windows and Ubuntu clients", area:"Systems",
-    problem:"A network with Windows and Linux machines needs centralised users and permissions, without paying for Windows Server licences.",
-    did:["Configured Samba 4 as an Active Directory domain controller.","Joined Windows and Ubuntu Desktop clients to the domain.","Managed users and groups from Windows with RSAT.","Set up a DHCP server handing out addresses on two VLANs."],
+  sri:{ title:"Linux network services", short:"DHCP with dynamic DNS, an nftables gateway, mail, chat and streaming", area:"Networking",
+    problem:"A network needs services nobody sees but everyone uses: addresses, names, internet access, mail and internal communication. Here I built them by hand, one by one, on Ubuntu Server.",
+    did:["LP.01 · DHCP with dynamic DNS: IPs are handed out and names updated automatically.","LP.02 · nftables gateway: an Ubuntu Server gives the whole private network internet access.","LP.03 · Full mail service with Postfix, Dovecot and the Roundcube webmail.","LP.04 – LP.06 · Self-hosted XMPP instant messaging and audio and video streaming."],
+    learned:"What sits under each service people take for granted, and how they depend on each other: without solid DHCP and DNS, nothing else works.",
+    flow:[["Clients","Windows · Ubuntu"],["srv01","DHCP · DNS · NAT"],["Services","mail · chat · streaming"]] },
+  samba:{ title:"Samba AD DC domain and systems", short:"Active Directory on Linux, Windows and Ubuntu clients, VLANs, RAID 1 and encrypted backups", area:"Systems",
+    problem:"A network with Windows and Linux machines needs centralised users and permissions without paying for Windows Server licences, plus everything around a domain: a segmented network, shared files, redundant disks and backups.",
+    did:["SAD.01 – SAD.03 · Domain controller with Samba 4, Windows 11 and Ubuntu clients joined, managed with RSAT and GPOs.","SAD.04 · An Ubuntu Server as gateway, DHCP and NAT for two VLANs.","SAD.08 · Debian on RAID 1: I broke a disk on purpose and rebuilt the array without data loss.","SAD.11 – SAD.13 · Disk images with Clonezilla, corporate mail with Carbonio and encrypted backups with Duplicity."],
     learned:"How a domain works under the hood (DNS, Kerberos, joining machines) and that Linux can replace Windows Server in this role.",
-    flow:[["Clients","Windows · Ubuntu"],["Samba AD DC","DNS + Kerberos"],["Admin","RSAT"]] },
-  vault:{ title:"Self-hosted password manager", short:"Vaultwarden in a single container, with HTTPS and closed sign-ups", area:"Security",
-    problem:"A team's credentials shouldn't live in a third party's cloud.",
-    did:["Deployed Vaultwarden in a single container, compatible with the official Bitwarden clients.","Generated a certificate and served HTTPS straight from the container.","Protected the admin panel with an Argon2-hashed token instead of plain text.","Created the first account and closed public registration."],
-    learned:"That a service's security depends as much on its initial configuration as on the software: one plain-text admin password undoes everything.",
-    flow:[["Bitwarden apps","browser · mobile"],["Vaultwarden","HTTPS · Docker"]] },
-  aws:{ title:"Cloud server on AWS", short:"EC2 instance with per-user SSH, HTTPS web, SFTP, FTPS, MySQL, and WordPress and Moodle on Docker", area:"Cloud",
-    problem:"Taking what I learned locally to a public cloud: a server reachable from the internet has to be locked down from minute one.",
-    did:["Created an EC2 instance with Ubuntu Server and SSH access with dedicated users.","Configured Apache with HTTPS, SFTP, FTPS and MySQL.","Installed Docker on the same instance and published WordPress and Moodle behind Nginx Proxy Manager, each on its own HTTPS subdomain."],
-    learned:"Security groups, free-tier limits and the difference between testing in a VM and exposing something to the internet.",
-    flow:[["Internet","HTTPS · SSH"],["Security Group","AWS"],["EC2 Ubuntu","Apache · Docker"]] },
-  cloudflare:{ title:"Perimeter security with Cloudflare", short:"DNS, proxy and strict TLS in front of AWS, a contact form that hides my email, and A+ headers", area:"Security",
-    problem:"The lab services on AWS were published with the server IP in plain sight and open to the whole internet. The portfolio showed my email and, on GitHub Pages, couldn't set security headers.",
-    did:["Moved DNS from IONOS to Cloudflare and decided record by record what goes through the proxy, so the server IP stays hidden.","Enabled TLS Full (strict) and locked the AWS Security Group so it only accepts web traffic from Cloudflare's ranges.","Wrote a Worker on api.jasancho.com that validates Turnstile and delivers the form through Email Routing: my email no longer appears on the site.","Moved the portfolio to Cloudflare Pages with hash-based CSP and HSTS: A+ on securityheaders.com and 12/12 in the audit."],
+    flow:[["Clients","Windows · Ubuntu"],["Samba AD DC","DNS + Kerberos"],["Admin","RSAT · GPO"]] },
+  docker:{ title:"Business services on Docker", short:"SSH bastion, immutable backups, inventory, ERP, private cloud and mail in containers", area:"Docker",
+    problem:"A small company needs many services (files, office suite, mail, ERP, inventory, passwords, remote access, backups) and can't afford one server per service or reinstalling them by hand every time.",
+    did:["DKR.12 · SSH bastion with Teleport: two-factor auth, short-lived certificates and recorded sessions.","DKR.16 · Immutable backups with MinIO Object Lock and Kopia: I simulated ransomware and restored the data.","DKR.15 · Asset inventory and help desk with GLPI and agents on Ubuntu and Windows.","DKR.09 – DKR.14 · Mailcow, Nextcloud with OnlyOffice, Vaultwarden and Odoo, each behind an HTTPS proxy."],
+    learned:"That describing infrastructure in files makes it repeatable, and that a single TLS entry point keeps everything else in order.",
+    flow:[["Users","HTTPS"],["Reverse proxy","NGINX · TLS"],["docker01","16 services"]] },
+  aws:{ title:"Cloud server on AWS and Cloudflare", short:"EC2 with per-user SSH, HTTPS, SFTP, FTPS, MySQL and containers, protected by Cloudflare", area:"Cloud",
+    problem:"Taking what I learned locally to a public cloud: a server reachable from the internet has to be locked down from minute one, and its IP shouldn't be in plain sight.",
+    did:["AWS.01 – AWS.06 · EC2 instance with dedicated SSH users, Apache with Let's Encrypt, SFTP, FTPS and MySQL.","AWS.07 – AWS.10 · Docker on the instance with WordPress and Moodle published behind Nginx Proxy Manager, each on its own HTTPS subdomain.","Personal project · Cloudflare in front: server IP hidden, strict TLS and the Security Group closed to anything not coming from Cloudflare.","This portfolio on Cloudflare Pages with hash-based CSP and HSTS: A+ on securityheaders.com."],
     learned:"Hiding the IP isn't enough if the origin still accepts everyone: the defence has to be closed on the server too, and you check it by attacking it yourself.",
-    flow:[["Visitor","HTTPS · HTTP/3"],["Cloudflare","proxy · TLS · Worker"],["EC2 + Pages","origin locked"]] },
-  nft:{ title:"Firewall with nftables and a DMZ", short:"Filtering and DNAT to publish services from a DMZ", area:"Networking",
-    problem:"Publishing services to the internet without exposing the internal network.",
-    did:["Wrote filtering rules with nftables.","Configured DNAT to forward incoming traffic to servers placed in a DMZ."],
-    learned:"How to segment a network so that if a public service falls, the attacker can't reach the internal network.",
-    flow:[["Internet",""],["fw01","nftables · DNAT"],["DMZ","services"]] }
+    flow:[["Visitor","HTTPS · HTTP/3"],["Cloudflare","proxy · TLS"],["EC2","NPM · Docker"]] },
+  pfsense:{ title:"Perimeter firewall with pfSense", short:"LAN and DMZ zones, an HTTPS-inspecting proxy, VPN with RADIUS and WireGuard, and a Suricata IDS", area:"Networking",
+    problem:"Publishing services and giving remote access without exposing the internal network, controlling what gets browsed and finding out when someone tries to sneak in.",
+    did:["IPS.02 – IPS.03 · Network split into WAN, LAN and DMZ with SNAT, DNAT and direction-aware rules.","IPS.04 – IPS.05 · Transparent Squid proxy with SSL Bump, my own CA and category filtering with SquidGuard.","IPS.06 – IPS.07 · OpenVPN authenticating against the domain via RADIUS (NPS): only the authorised group gets in.","IPS.08 – IPS.09 · Suricata watching WAN→DMZ and LAN→DMZ, and WireGuard into the SIEM network."],
+    learned:"To think about rules by direction and identity: who starts the connection and who the user is matter as much as the port.",
+    flow:[["Internet","VPN · HTTPS"],["fw01","pfSense · Suricata"],["LAN · DMZ","separate zones"]] },
+  wazuh:{ title:"SIEM and automated response with Wazuh", short:"Agents on Linux and Windows, IDS, YARA, VirusTotal, alerts and automatic responses", area:"Security",
+    problem:"Detecting an attack is useless if nobody reads the alerts in time. You need one place where every machine's events come together and that reacts on its own to the obvious cases.",
+    did:["WZ.01 – WZ.05 · Wazuh SIEM (Manager, Indexer and Dashboard) with agents on Ubuntu and Windows 11.","WZ.03 – WZ.07 · Suricata on every machine and file monitoring with YARA (Valhalla) and VirusTotal.","WZ.10 · An SSH brute-force attempt ends with the attacker's IP blocked in iptables, with no one stepping in.","WZ.11 · A malicious download goes straight to quarantine and raises a critical alert."],
+    learned:"The jump from detecting to responding: chaining separate pieces into a flow that acts in seconds, without waiting for someone to read the email.",
+    flow:[["Agents","Linux · Windows"],["siem01","Wazuh · rules"],["Response","block · quarantine"]] }
 };
 const CAT_EN = {Seguridad:"security",Docker:"docker",Sistemas:"systems",Redes:"networking",Cloud:"cloud",Todos:"all"};
 
 const NODES = [
   {k:"inet", x:350, y:42,  t:"internet", s:"WAN", cloud:true},
-  {k:"cloudflare", x:470, y:42, p:"cloudflare"},
+  {k:"cloudflare", x:470, y:42, t:"cloudflare", s:"proxy · TLS"},
   {k:"aws",  x:590, y:42,  p:"aws"},
-  {k:"nft",  x:350, y:140, p:"nft"},
+  {k:"nft",  x:350, y:140, p:"pfsense"},
+  {k:"srv",  x:170, y:200, p:"sri"},
   {k:"sw",   x:350, y:240, t:"core-sw", s:"VLAN 10 · 20"},
   {k:"samba",x:140, y:330, p:"samba"},
   {k:"cli",  x:140, y:432, t:"clientes", s:"win11 · ubuntu", t_en:"clients"},
-  {k:"dock", x:470, y:330, t:"docker01", s:"Compose host"},
-  {k:"teleport",x:620,y:240,p:"teleport"},
-  {k:"minio",x:350, y:432, p:"minio"},
-  {k:"glpi", x:470, y:432, p:"glpi"},
-  {k:"vault",x:590, y:432, p:"vault"}
+  {k:"dock", x:470, y:330, p:"docker"},
+  {k:"siem", x:620, y:220, p:"wazuh"},
+  {k:"minio",x:350, y:432, t:"s3-backup", s:"MinIO · Kopia"},
+  {k:"glpi", x:470, y:432, t:"helpdesk", s:"GLPI"},
+  {k:"vault",x:590, y:432, t:"vault", s:"Vaultwarden"}
 ];
-const LINKS = [["inet","nft",1],["inet","cloudflare",1],["cloudflare","aws",1],["nft","sw"],["sw","samba"],["samba","cli"],["sw","dock"],["sw","teleport"],["teleport","dock"],["dock","minio"],["dock","glpi"],["dock","vault"]];
+const LINKS = [["inet","nft",1],["inet","cloudflare",1],["cloudflare","aws",1],["nft","sw"],["nft","siem"],["sw","srv"],["sw","samba"],["samba","cli"],["sw","dock"],["dock","minio"],["dock","glpi"],["dock","vault"]];
 const COURSE = { start:"2026-09-07", end:"2027-07-02", blocks:[
   {name:"Servicios", en:"Services", weeks:[["2026-09-07",2],["2026-09-14",4]]},
   {name:"Samba AD", en:"Samba AD", weeks:[["2026-09-21",5],["2026-09-28",5],["2026-10-05",3]]},
-  {name:"Docker", en:"Docker", weeks:[["2026-10-12",6],["2026-10-19",5],["2026-10-26",6]]},
+  {name:"Docker", en:"Docker", weeks:[["2026-10-12",6],["2026-10-19",5],["2026-10-26",5]]},
   {name:"AWS", en:"AWS", weeks:[["2026-11-02",6],["2026-11-09",4]]},
+  {name:"pfSense", en:"pfSense", weeks:[["2026-11-16",5],["2026-11-23",4]]},
+  {name:"Wazuh", en:"Wazuh", weeks:[["2026-11-30",4],["2026-12-07",4],["2026-12-14",3]]},
   {name:"FCT", en:"Internship", fct:["2027-03-01","2027-07-02"]}
 ]};
 const ASIR_START = new Date("2025-09-15T08:00:00");
@@ -2597,7 +2581,7 @@ const STATIC = [
  ["#map-cap b","soc · laboratorio · simulación","soc · lab · simulated"],["#kl-ev","eventos/min","events/min"],["#kl-bl","ataques bloqueados","attacks blocked"],["#kl-up","disponibilidad","availability"],["#kl-mt","MTTR medio","mean MTTR"],
  [".map-foot .lg",'<span><i style="background:var(--ok)"></i>activo</span><span><i style="background:var(--warn)"></i>en curso</span><span><i style="background:var(--alert)"></i>incidente</span>','<span><i style="background:var(--ok)"></i>up</span><span><i style="background:var(--warn)"></i>in progress</span><span><i style="background:var(--alert)"></i>incident</span>',1],
  ["#proyectos .path","~/proyectos","~/projects"],["#p-title","Proyectos","Projects"],
- ["#proyectos .lead","Cada servicio lo he desplegado desde cero. Abre uno para ver el problema que resuelve, cómo lo monté y su arquitectura.","I deployed every service from scratch. Open one to see the problem it solves, how I built it and its architecture."],
+ ["#proyectos .lead","Cada rack es un bloque de prácticas del curso, montado desde cero. Abre uno para ver lo más importante, o entra en su página para ver todas las prácticas.","Each rack is one block of practicals from the course, built from scratch. Open one to see the highlights, or go to its page to see every practical."],
  [".svc-head","<span>Servicio</span><span>Stack</span><span>Área</span><span>Estado</span>","<span>Service</span><span>Stack</span><span>Area</span><span>Status</span>",1],
  ['nav.main a[href="#auditoria"]',"Auditoría","Audit"],["#auditoria .path","~/auditoria","~/audit"],["#a-title","Auditoría de esta web","Auditing this site"],
  ["#auditoria .lead","Detalles que no se ven a simple vista, pero que cualquier técnico revisaría. Cada uno tiene su porqué.","Details you don't notice at first glance but any engineer would check. Each one has a reason."],
@@ -2810,12 +2794,14 @@ const SYSLOG=[];
     box.appendChild(d); while(box.children.length>6) box.firstChild.remove(); if(window.termTail) window.termTail(ts,host,msg,cls); };
   window.sysAdd=add;
   const EVENTS=[
-    ()=>["fw01",`nftables: DROP IN=eth0 SRC=${ip()} DPT=${pick([22,23,3389,445,5900])} PROTO=TCP`],
-    ()=>["fw01",`nftables: DNAT ${ip()}:443 -> 10.0.20.${pick([11,12,13])}:443`],
-    ()=>["bastion01",`teleport: session.start user=jasancho mfa=otp node=prod01`],
-    ()=>["bastion01",`teleport: auth.failure user=admin src=${ip()} reason=no_certificate`,"wrn"],
+    ()=>["fw01",`pf: block in on WAN from ${ip()} port ${pick([22,23,3389,445,5900])} proto tcp`],
+    ()=>["fw01",`suricata: ET SCAN Nmap -sS from ${ip()} → DMZ`,"wrn"],
+    ()=>["fw01",`openvpn: ${pick(["alumno01","jasancho"])} authenticated via RADIUS (VPNUsers)`],
+    ()=>["siem01",`wazuh: rule 5712 SSH brute force from ${ip()} → firewall-drop`,"wrn"],
+    ()=>["siem01",`wazuh: FIM new file in ~/Descargas · VirusTotal 0/70`,"okk"],
+    ()=>["docker01",`teleport: session.start user=jasancho mfa=otp node=prod01`],
+    ()=>["srv01",`dhcpd: DHCPACK 10.0.10.${50+Math.floor(Math.random()*90)} · ddns update ok`],
     ()=>["dc01",`samba: kerberos TGT issued to ${pick(["alumno01","profe","jasancho"])}@LAB.LOCAL`],
-    ()=>["dc01",`dhcpd: DHCPACK 10.0.${pick([10,20])}.${50+Math.floor(Math.random()*90)} vlan=${pick([10,20])}`],
     ()=>["s3-backup",`kopia: snapshot ok host=${pick(["ubuntu-srv","win11-pc"])} retention=compliance`,"okk"],
     ()=>["helpdesk",`glpi-agent: inventory received from ${pick(["PC-AULA-07","UBU-LAB-02","WIN11-03"])}`],
     ()=>["vault",`vaultwarden: login ok user=jasancho 2fa=true`],
@@ -3172,7 +3158,7 @@ function drawAudit(){
   window.heroStats=()=>heroStats();
   function heroStats(){
     const pass=AUDIT.filter(c=>auditStatus(c)[1]!=="info").length;
-    const items=[[practiceCount,"",LANG==="en"?"labs this year":"prácticas este curso"],[PROJECTS.length,"",LANG==="en"?"services deployed":"servicios desplegados"],[pass,"/"+AUDIT.length,LANG==="en"?"audit checks passed":"checks de auditoría"]];
+    const items=[[practiceCount,"",LANG==="en"?"labs this year":"prácticas este curso"],[PROJECTS.length,"",LANG==="en"?"practical blocks":"bloques de prácticas"],[pass,"/"+AUDIT.length,LANG==="en"?"audit checks passed":"checks de auditoría"]];
     $("#stats").innerHTML=items.map(([v,suf,l])=>`<div><b data-v="${v}" data-s="${suf}">${statsDone?v+suf:"0"+suf}</b><span>${l}</span></div>`).join("");
   }
   function countUp(){ if(statsDone) return; statsDone=true;
@@ -3183,10 +3169,9 @@ function drawAudit(){
   else new MutationObserver((m,o)=>{ if(bootEl.classList.contains("off")){ o.disconnect(); setTimeout(countUp,450); } }).observe(bootEl,{attributes:true});
 
   /* ---- stack en bento: "usado en" ---- */
-  const STACK_USE=[["samba","glpi"],["nft","samba"],["minio","glpi","vault","teleport"],["aws","glpi"],["teleport","minio","vault","cloudflare"],["aws","cloudflare"]];
   function stackMore(){ document.querySelectorAll("#stackgrid > div").forEach((d,i)=>{
     let m=d.querySelector(".more"); if(!m){ m=document.createElement("div"); m.className="more"; d.appendChild(m); }
-    m.innerHTML=`<span>${LANG==="en"?"used in":"usado en"} →</span>`+STACK_USE[i].map(id=>`<button type="button" data-p="${id}">${esc(P(id).host)}</button>`).join("");
+    m.innerHTML=`<span>${LANG==="en"?"used in":"usado en"} →</span>`+((STACK[i]||{}).use||[]).map(id=>`<button type="button" data-p="${id}">${esc(P(id).host)}</button>`).join("");
     m.querySelectorAll("button").forEach(b=>b.onclick=()=>openProject(P(b.dataset.p)));
     const sm=d.querySelector("h3 small"); if(sm) d.dataset.wm="/"+sm.textContent.split("/").pop(); }); }
 
@@ -3248,17 +3233,15 @@ function curtain(label,action){
 }
 
 /* ---- datos de proyectos: IP, zona y comandos clave ---- */
-const PIP={teleport:"10.0.20.5",minio:"10.0.20.11",glpi:"10.0.20.12",samba:"10.0.10.10",vault:"10.0.20.13",aws:"172.31.24.10",nft:"10.0.0.1",cloudflare:"anycast"};
-const PZONE={teleport:"DMZ",minio:"DMZ",glpi:"DMZ",vault:"DMZ",samba:"LAN",aws:"Cloud · AWS",nft:{es:"Perímetro",en:"Perimeter"},cloudflare:{es:"Borde · Cloudflare",en:"Edge · Cloudflare"}};
+const PIP={sri:"10.0.10.2",samba:"10.0.10.10",docker:"10.0.20.10",aws:"172.31.24.10",pfsense:"10.0.0.1",wazuh:"10.0.30.5"};
+const PZONE={sri:"LAN",samba:"LAN",docker:"DMZ",aws:"Cloud · AWS",pfsense:{es:"Perímetro",en:"Perimeter"},wazuh:{es:"Red SIEM",en:"SIEM network"}};
 const PCMD={
- teleport:["docker compose up -d","tctl users add jasancho --roles=editor,access --logins=root,ubuntu","tctl tokens add --type=node","tsh login --proxy=teleport.lab.local --user=jasancho","tsh ssh ubuntu@prod01"],
- minio:["docker compose up -d","mc alias set lab https://s3.lab.local admin ********","mc mb --with-lock lab/backups","mc retention set --default COMPLIANCE 30d lab/backups","kopia snapshot create /srv/datos"],
- glpi:["docker compose up -d","openssl req -x509 -newkey rsa:4096 -nodes -days 365 -keyout glpi.key -out glpi.crt","glpi-agent --server https://glpi.lab.local --force"],
- samba:["samba-tool domain provision --use-rfc2307 --interactive","samba-tool user add alumno01","realm join lab.local -U administrator","kinit administrator@LAB.LOCAL"],
- vault:["docker run -d --name vaultwarden -v /vw-data:/data vaultwarden/server","docker exec -it vaultwarden /vaultwarden hash","SIGNUPS_ALLOWED=false"],
- aws:["ssh -i lab.pem ubuntu@ec2-web","sudo adduser jasancho","sudo a2enmod ssl && sudo systemctl reload apache2","sudo apt install mysql-server vsftpd"],
- cloudflare:["nslookup -type=ns jasancho.com 1.1.1.1","curl -sI --http3 https://jasancho.com | grep -iE 'server|strict|content-security'","curl -m 10 https://<ip-origen>   # timeout: el Security Group descarta el paquete","openssl s_client -connect docker.jasancho.com:443 -servername docker.jasancho.com","python3 headers.py && git push origin main   # hashes CSP → _headers → Pages"],
- nft:["nft add table inet filter","nft add chain inet filter input '{ type filter hook input priority 0; policy drop; }'","nft add rule ip nat prerouting iifname eth0 tcp dport 443 dnat to 10.0.20.11","nft list ruleset"]
+ sri:["sudo apt install isc-dhcp-server bind9","sudo nsupdate -k /etc/bind/ddns.key","sudo sysctl -w net.ipv4.ip_forward=1","sudo nft add rule ip nat postrouting oifname enp0s3 masquerade","sudo systemctl restart postfix dovecot"],
+ samba:["samba-tool domain provision --use-rfc2307 --interactive","samba-tool user add alumno01","realm join lab.local -U administrator","mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sda1 /dev/sdb1","duplicity /srv sftp://backup@srv02//backups"],
+ docker:["docker compose up -d","tctl users add jasancho --roles=editor,access","mc retention set --default COMPLIANCE 30d lab/backups","kopia snapshot create /srv/datos","glpi-agent --server https://glpi.lab.local --force"],
+ aws:["ssh -i jasancho.pem jasancho@ec2-web","sudo certbot --apache -d web.example.com","docker network create proxy","docker compose up -d   # NPM · WordPress · Moodle","curl -m 10 https://<ip-origen>   # timeout: solo entra Cloudflare"],
+ pfsense:["pfctl -sr | head","squid -k parse","nmap -sS -p- dmz-host   # salta Suricata","wg show","tail -f /var/log/suricata/*/alerts.log"],
+ wazuh:["sudo bash wazuh-install.sh -a","sudo /var/ossec/bin/agent_control -l","sudo /var/ossec/bin/wazuh-logtest","sudo tail -f /var/ossec/logs/alerts/alerts.json","curl -sO https://secure.eicar.org/eicar.com   # → cuarentena"]
 };
 
 /* ---- diagrama de arquitectura (ficha) ---- */
@@ -3308,6 +3291,7 @@ function fillProject(p){
       </div>
       <aside class="pj-side">
         <div class="pj-card pj-plate"><h4>${en?"SPEC SHEET":"FICHA TÉCNICA"}<span>MODEL ${esc(p.host.toUpperCase())}</span></h4><dl class="pj-dl"><dt>host</dt><dd>${esc(p.host)}</dd><dt>ip</dt><dd>${PIP[p.id]}</dd><dt>${en?"zone":"zona"}</dt><dd>${esc(tx(PZONE[p.id]))}</dd><dt>${en?"area":"área"}</dt><dd>${esc(lp.area)}</dd><dt>${en?"status":"estado"}</dt><dd>${pill(p.status)}</dd></dl></div>
+        ${p.page?`<a class="pj-card pj-all" href="${p.page}"><h4>// ${en?"full block":"bloque completo"}</h4><b>${en?`See all ${p.n} practicals`:`Ver las ${p.n} prácticas`} →</b><span>jasancho.com${p.page}</span></a>`:""}
         <div class="pj-card pj-quote"><h4>${t("learned")}</h4><p>${esc(lp.learned)}</p></div>
         ${p.doc?`<div class="pj-card pj-doc"><h4>// ${en?"documentation":"documentación"}</h4><p>${en?"Full project report: phases, screenshots, tests and incidents. Public version, sensitive data hidden.":"Memoria completa del proyecto: fases, capturas, pruebas e incidencias. Versión pública, con los datos sensibles ocultos."}</p><a class="pj-file" href="${p.doc}" target="_blank" rel="noopener" aria-label="${en?"View documentation (PDF, opens in a new tab)":"Ver documentación (PDF, se abre en otra pestaña)"}"><span class="pj-file-ic" aria-hidden="true"><i></i><b>PDF</b></span><span class="pj-file-tx"><b>${esc(p.doc.split("/").pop())}</b><small>${esc(tx(p.docMeta||""))}</small></span><span class="pj-file-go" aria-hidden="true">${en?"Open":"Abrir"} ↗</span></a></div>`:""}
         <div class="pj-card pj-keys"><h4>${t("tech")}</h4><div class="tags">${p.stack.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
@@ -3497,12 +3481,13 @@ $("#viewer").addEventListener("click",e=>{ if(e.target===$("#viewer")) $("#viewe
 
 /* ---- stack ---- */
 const STACK=[
- {k:"sys",icon:"server",color:"#52A5FF",path:"/etc",name:{es:"Sistemas y directorio",en:"Systems and directory"},items:["Ubuntu Server","Debian","Windows","Samba 4 AD DC","RSAT","RAID 1","NAS","Clonezilla"],use:["samba","glpi"]},
- {k:"net",icon:"network",color:"#5EC8F2",path:"/net",name:{es:"Redes",en:"Networking"},items:["DHCP + DDNS",{es:"DHCP en 2 VLAN",en:"DHCP on 2 VLANs"},"nftables",{es:"DNAT y DMZ",en:"DNAT and DMZ"},{es:"Proxy inverso Nginx",en:"Nginx reverse proxy"}],use:["nft","samba"]},
- {k:"ctr",icon:"box",color:"#52A5FF",path:"/var/lib/docker",name:{es:"Contenedores",en:"Containers"},items:["Docker","Docker Compose","Nextcloud","OnlyOffice","Odoo","WordPress","LAMP","Moodle"],use:["minio","glpi","vault","teleport"]},
- {k:"srv",icon:"globe",color:"#4FE0A6",path:"/srv",name:{es:"Servicios de red",en:"Network services"},items:[{es:"Apache con HTTPS",en:"Apache with HTTPS"},{es:"Nginx con HTTPS",en:"Nginx with HTTPS"},"Mailcow","Carbonio","SFTP","FTPS","Streaming"],use:["aws","glpi"]},
- {k:"sec",icon:"shield",color:"#FF5C7A",path:"/sec",name:{es:"Seguridad",en:"Security"},items:["Teleport","Vaultwarden","MinIO Object Lock","Kopia","Duplicity","TLS","MFA","Cloudflare Turnstile","CSP · HSTS"],use:["teleport","minio","vault","cloudflare"]},
- {k:"cld",icon:"cloud",color:"#FFC56B",path:"/cloud",name:{es:"Cloud y datos",en:"Cloud and data"},items:["AWS EC2","Ubuntu Server","MySQL","PostgreSQL","MariaDB",{es:"GLPI (inventario)",en:"GLPI (inventory)"},"Cloudflare DNS · Pages · Workers"],use:["aws","cloudflare"]}
+ {k:"sys",icon:"server",color:"#52A5FF",path:"/etc",name:{es:"Sistemas y directorio",en:"Systems and directory"},items:["Ubuntu Server","Debian","Windows Server 2025","Windows 11","Samba 4 AD DC","Active Directory · GPO","RSAT","NPS (RADIUS)","RAID 1 · mdadm","Clonezilla"],use:["samba","pfsense"]},
+ {k:"net",icon:"network",color:"#5EC8F2",path:"/net",name:{es:"Redes y perímetro",en:"Networking and perimeter"},items:["pfSense",{es:"Zonas WAN · LAN · DMZ",en:"WAN · LAN · DMZ zones"},"SNAT · DNAT","nftables",{es:"DHCP + DDNS",en:"DHCP + DDNS"},{es:"DHCP en 2 VLAN",en:"DHCP on 2 VLANs"},{es:"Squid · proxy transparente",en:"Squid · transparent proxy"},"SquidGuard",{es:"Proxy inverso Nginx",en:"Nginx reverse proxy"}],use:["pfsense","sri","samba"]},
+ {k:"ctr",icon:"box",color:"#6FA8FF",path:"/var/lib/docker",name:{es:"Contenedores",en:"Containers"},items:["Docker","Docker Compose","Nginx Proxy Manager","Nextcloud","OnlyOffice","Odoo","Mailcow","WordPress","Moodle","LAMP"],use:["docker","aws"]},
+ {k:"srv",icon:"globe",color:"#4FE0A6",path:"/srv",name:{es:"Servicios de red",en:"Network services"},items:[{es:"Apache con HTTPS",en:"Apache with HTTPS"},{es:"Nginx con HTTPS",en:"Nginx with HTTPS"},"Let's Encrypt · Certbot","Postfix · Dovecot","Carbonio","Ejabberd (XMPP)","SFTP · FTPS",{es:"Streaming Icecast · RTMP",en:"Icecast · RTMP streaming"}],use:["sri","aws","samba"]},
+ {k:"sec",icon:"shield",color:"#FF5C7A",path:"/sec",name:{es:"Seguridad y accesos",en:"Security and access"},items:["OpenVPN + RADIUS","WireGuard",{es:"PKI propia · SSL Bump",en:"Own PKI · SSL Bump"},"Teleport · MFA","Vaultwarden","MinIO Object Lock","Kopia · Duplicity","Cloudflare Turnstile","CSP · HSTS"],use:["pfsense","docker","aws"]},
+ {k:"soc",icon:"alert",color:"#B48CFF",path:"/var/ossec",name:{es:"SIEM y detección",en:"SIEM and detection"},items:[{es:"Wazuh (SIEM)",en:"Wazuh (SIEM)"},{es:"Agentes Linux y Windows",en:"Linux and Windows agents"},"Suricata IDS",{es:"Reglas Snort · Emerging Threats",en:"Snort · Emerging Threats rules"},{es:"Integridad de archivos (FIM)",en:"File integrity (FIM)"},"YARA · Valhalla","VirusTotal API",{es:"Respuesta activa · iptables",en:"Active response · iptables"},"Nmap"],use:["wazuh","pfsense"]},
+ {k:"cld",icon:"cloud",color:"#FFC56B",path:"/cloud",name:{es:"Cloud y datos",en:"Cloud and data"},items:["AWS EC2","Security Groups","Cloudflare DNS · Pages · Workers","MySQL","PostgreSQL","MariaDB","DBeaver · pgAdmin",{es:"GLPI (inventario)",en:"GLPI (inventory)"}],use:["aws","docker"]}
 ];
 function renderStack(){
   const box=$("#stk"); if(!box) return; const en=LANG==="en";
@@ -3567,11 +3552,12 @@ function printCV_legacy(){
 /* =================== stack como rack de servidores =================== */
 const STACK_DESC={
  sys:{es:"Instalo y administro servidores Linux y Windows, y centralizo usuarios y equipos en un dominio.",en:"I install and manage Linux and Windows servers, and centralise users and machines in a domain."},
- net:{es:"Diseño la red: direccionamiento, VLAN, DHCP y un cortafuegos que solo deja pasar lo necesario.",en:"I design the network: addressing, VLANs, DHCP and a firewall that only lets through what's needed."},
+ net:{es:"Diseño la red y su perímetro: zonas separadas, VLAN, DHCP, NAT y un cortafuegos que solo deja pasar lo necesario y controla lo que se navega.",en:"I design the network and its perimeter: separate zones, VLANs, DHCP, NAT and a firewall that only lets through what's needed and controls what gets browsed."},
  ctr:{es:"Despliego servicios en contenedores con Docker Compose: reproducibles y fáciles de mover.",en:"I deploy services in containers with Docker Compose: reproducible and easy to move."},
  srv:{es:"Publico servicios web, de correo y de ficheros, siempre cifrados con TLS.",en:"I publish web, mail and file services, always encrypted with TLS."},
- sec:{es:"Protejo accesos y datos: bastión con doble factor, contraseñas centralizadas y copias inmutables.",en:"I protect access and data: an MFA bastion, centralised passwords and immutable backups."},
- cld:{es:"Llevo servicios a AWS y gestiono sus bases de datos.",en:"I take services to AWS and manage their databases."}
+ sec:{es:"Protejo accesos y datos: VPN autenticadas contra el dominio, bastión con doble factor, contraseñas centralizadas y copias inmutables.",en:"I protect access and data: VPNs authenticated against the domain, an MFA bastion, centralised passwords and immutable backups."},
+ soc:{es:"Vigilo y respondo: junto los eventos de todos los equipos en un SIEM, detecto intrusiones y malware, y dejo que lo evidente se bloquee solo.",en:"I watch and respond: I gather every machine's events in a SIEM, detect intrusions and malware, and let the obvious cases get blocked automatically."},
+ cld:{es:"Llevo servicios a AWS, los protejo con Cloudflare y gestiono sus bases de datos.",en:"I take services to AWS, protect them with Cloudflare and manage their databases."}
 };
 let rkSel=0, rkAuto=null, rkUser=false, rkIdle=null;
 function renderStack(){
@@ -4109,7 +4095,7 @@ function prShow(i, fly = true, hoverOnly = false){
     <div class="scp-top"><span class="scp-ico">${ICON(AU_ICON_P[p.area] || "server")}</span><div class="scp-plate"><small><b>RACK-0${i + 1}</b> · ${esc(p.host)}</small><small>${esc(PIP[p.id] || "")} · ${esc(tx(PZONE[p.id] || ""))}</small></div>${pill(p.status)}</div>
     <h3>${esc(lp.title)}</h3><p>${esc(lp.short)}.</p><p class="scp-sub">${esc(lp.problem)}</p>
     <div class="scp-chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
-    <div class="scp-act"><button type="button" class="btn primary" id="pr-open">${en ? "Open file" : "Abrir ficha"} →</button>${p.doc ? `<a class="btn scp-doc" href="${p.doc}" target="_blank" rel="noopener" title="${en ? "Documentation (PDF)" : "Documentación (PDF)"}" aria-label="${en ? "Documentation (PDF)" : "Documentación (PDF)"}">${ICON("file")}</a>` : ""}
+    <div class="scp-act"><button type="button" class="btn primary" id="pr-open">${en ? "Open file" : "Abrir ficha"} →</button>${p.page ? `<a class="btn scp-all" href="${p.page}">${en ? `All ${p.n}` : `Las ${p.n}`} ${en ? "practicals" : "prácticas"} ↗</a>` : ""}${p.doc ? `<a class="btn scp-doc" href="${p.doc}" target="_blank" rel="noopener" title="${en ? "Documentation (PDF)" : "Documentación (PDF)"}" aria-label="${en ? "Documentation (PDF)" : "Documentación (PDF)"}">${ICON("file")}</a>` : ""}
       <span class="scp-n"><b>${String(i + 1).padStart(2, "0")}</b>/${String(PROJECTS.length).padStart(2, "0")}</span>
       <button type="button" class="scp-nav" id="pr-prev" aria-label="${en ? "Previous" : "Anterior"}">${ARW_L}</button><button type="button" class="scp-nav" id="pr-next" aria-label="${en ? "Next" : "Siguiente"}">${ARW_R}</button></div>
     <div class="scp-face" aria-hidden="true"><i class="led"></i><i class="led a"></i><span class="scp-vent"></span><span class="scp-badge">JASANCHO · ${esc(p.area || "")}</span></div></div>`;
@@ -4338,9 +4324,9 @@ window.labReady = k => {
 function stageCaps(){
   const en = LANG === "en";
   const C = {
-    "pr-stage":[en ? "room-01 · 7 racks" : "sala-01 · 7 racks", en ? "all online" : "todo en línea", en ? "click a rack to open it" : "pulsa un rack para abrirlo"],
+    "pr-stage":[en ? `room-01 · ${PROJECTS.length} racks` : `sala-01 · ${PROJECTS.length} racks`, en ? "all online" : "todo en línea", en ? "click a rack to open it" : "pulsa un rack para abrirlo"],
     "au-stage":[en ? "audit room · 12 checks" : "sala de auditoría · 12 checks", en ? "live" : "en directo", en ? "every object is a check · click it" : "cada objeto es una comprobación · púlsalo"],
-    "rk-stage":[en ? "rack-01 · 6 servers" : "rack-01 · 6 servidores", "online", en ? "click a server to pull it out" : "pulsa un servidor para sacarlo"],
+    "rk-stage":[en ? `rack-01 · ${STACK.length} servers` : `rack-01 · ${STACK.length} servidores`, "online", en ? "click a server to pull it out" : "pulsa un servidor para sacarlo"],
     "tl-stage":window.TL_MODE === "board" ? [en ? "motherboard · 6 chips" : "placa base · 6 chips", en ? "signal on" : "señal activa", en ? "click a chip to read it" : "pulsa un chip para leerlo"] : [en ? `archive · ${TIMELINE.length} drawers` : `archivo · ${TIMELINE.length} cajones`, en ? "indexing" : "indexando", en ? "click a drawer to open it" : "pulsa un cajón para abrirlo"],
     "dp-stage":[en ? "request path · 4 hops" : "ruta de la petición · 4 saltos", "HTTPS", en ? "live from your browser" : "en directo desde tu navegador"]
   };
@@ -4361,7 +4347,7 @@ function setLang(l, save){ setTimeout(()=>window.footStamp&&footStamp(),0);
 }
 $("#btn-lang").addEventListener("click",()=>{ setLang(LANG==="es"?"en":"es",true); if(window.termLang) window.termLang(); });
 setLang(LANG,false);
-const fromHash=P(location.hash.slice(1)); if(fromHash) setTimeout(()=>openProject(fromHash),50);
+const OLD_IDS={teleport:"docker",minio:"docker",glpi:"docker",vault:"docker",nft:"sri",cloudflare:"aws"}, hId=location.hash.slice(1), fromHash=P(OLD_IDS[hId]||hId); if(fromHash) setTimeout(()=>openProject(fromHash),50);
 
 /* =================== terminal =================== */
 (function terminal(){
@@ -4386,7 +4372,7 @@ const fromHash=P(location.hash.slice(1)); if(fromHash) setTimeout(()=>openProjec
     secret:()=>tr("¿Buscando archivos ocultos? Así me gusta.\nPista: prueba 'sudo hire jasancho'.","Looking for hidden files? Good instinct.\nHint: try 'sudo hire jasancho'."),
     cv:()=>tr("cat: cv.pdf: es un archivo binario. Usa 'cv' para descargarlo.","cat: cv.pdf: binary file. Use 'cv' to download it.")
   };
-  const projMD=p=>{ const lp=L(p); return `# ${lp.title}\n${tr("estado","status")}: ${p.status==="ok"?t("active"):t("wip")} · host: ${p.host}\n\n## ${tr("Problema","Problem")}\n${lp.problem}\n\n## ${tr("Qué hice","What I did")}\n${lp.did.map(x=>"- "+x).join("\n")}\n\n## ${tr("Qué aprendí","What I learned")}\n${lp.learned}\n\n## Stack\n${p.stack.join(" · ")}${p.doc?"\n\n## "+tr("Documentación","Documentation")+"\nhttps://jasancho.com"+p.doc:""}\n\n${tr("→ 'open "+p.id+"' para ver el diagrama","→ 'open "+p.id+"' to see the diagram")}`; };
+  const projMD=p=>{ const lp=L(p); return `# ${lp.title}\n${tr("estado","status")}: ${p.status==="ok"?t("active"):t("wip")} · host: ${p.host}\n\n## ${tr("Problema","Problem")}\n${lp.problem}\n\n## ${tr("Qué hice","What I did")}\n${lp.did.map(x=>"- "+x).join("\n")}\n\n## ${tr("Qué aprendí","What I learned")}\n${lp.learned}\n\n## Stack\n${p.stack.join(" · ")}${p.page?"\n\n## "+tr("Todas las prácticas","All practicals")+"\nhttps://jasancho.com"+p.page:""}${p.doc?"\n\n## "+tr("Documentación","Documentation")+"\nhttps://jasancho.com"+p.doc:""}\n\n${tr("→ 'open "+p.id+"' para ver el diagrama","→ 'open "+p.id+"' to see the diagram")}`; };
   const resolve=a=>{ if(!a||a==="~"||a==="/"||a==="~/") return "~"; if(a===".."||a==="../") return "~"; const n=a.replace(/^~\//,"").replace(/\/$/,""); if(n===dirName()) return "~/"+dirName(); if(cwd!=="~"&&n===".") return cwd; return null; };
   function fastfetch(){
     const logo=["     _____ ","    / ___ \\ ","   / /  / / ","  / /__/ /  "," /_____/    ","  jasancho  "];

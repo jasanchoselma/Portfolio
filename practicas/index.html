@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prácticas de ASIR · José Antonio Sancho Selma</title>
-<meta name="description" content="Todas mis prácticas de ASIR, agrupadas por bloque: pfSense, Wazuh.">
+<meta name="description" content="Todas mis prácticas de ASIR, agrupadas por bloque: Servicios de red, Samba AD DC, Docker, AWS, pfSense, Wazuh.">
 <meta name="theme-color" content="#0D0E10">
 <meta name="author" content="José Antonio Sancho Selma">
 <meta property="og:title" content="Prácticas de ASIR · José Antonio Sancho Selma">
-<meta property="og:description" content="Todas mis prácticas de ASIR, agrupadas por bloque: pfSense, Wazuh.">
+<meta property="og:description" content="Todas mis prácticas de ASIR, agrupadas por bloque: Servicios de red, Samba AD DC, Docker, AWS, pfSense, Wazuh.">
 <meta property="og:url" content="https://jasancho.com/practicas/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jasancho.com">
@@ -17,8 +17,8 @@
 <link rel="canonical" href="https://jasancho.com/practicas/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/practicas/p.css?v=79df411cda">
-<script src="/practicas/p.js?v=79df411cda"></script>
+<link rel="stylesheet" href="/practicas/p.css?v=a88a1e3b30">
+<script src="/practicas/p.js?v=a88a1e3b30"></script>
 </head>
 <body style="--c:#52A5FF">
 <header class="top">
@@ -28,11 +28,23 @@
 </header>
 <main>
 <section class="hero">
-  <p class="kick"><i></i>20 <span data-l="es">prácticas</span><span data-l="en">practicals</span> · 2 <span data-l="es">bloques</span><span data-l="en">blocks</span></p>
+  <p class="kick"><i></i>66 <span data-l="es">prácticas</span><span data-l="en">practicals</span> · 6 <span data-l="es">bloques</span><span data-l="en">blocks</span></p>
   <h1><span data-l="es">Todas mis prácticas de ASIR</span><span data-l="en">All my ASIR practicals</span></h1>
   <p class="intro"><span data-l="es">En la portada enseño solo lo más importante. Aquí está todo, bloque a bloque, para que puedas ir directo a lo que te interesa.</span><span data-l="en">The home page shows only the highlights. Everything is here, block by block, so you can go straight to what you care about.</span></p>
 </section>
-<section class="blks"><a class="blk" href="/practicas/pfsense/" style="--c:#4FD8E0">
+<section class="blks"><a class="blk" href="/practicas/sri/" style="--c:#4FE0A6">
+      <span class="code">LP · 6 <span data-l="es">prácticas</span><span data-l="en">practicals</span></span>
+      <b><span data-l="es">Servicios de red en Linux: DHCP, DNS, correo y streaming</span><span data-l="en">Linux network services: DHCP, DNS, mail and streaming</span></b><small><span data-l="es">Los servicios que hacen funcionar una red por dentro, montados a mano sobre Ubuntu Server: direcciones y nombres que se actualizan solos, una puerta de enlace con nftables, correo con webmail, mensajería instantánea y streaming de audio y vídeo.</span><span data-l="en">The services that make a network work from the inside, built by hand on Ubuntu Server: addresses and names that update themselves, an nftables gateway, mail with webmail, instant messaging and audio and video streaming.</span></small>
+      <span class="tg">DDNS · DHCP · Dovecot · Postfix · SNAT · nftables</span></a><a class="blk" href="/practicas/samba/" style="--c:#52A5FF">
+      <span class="code">SAD · 13 <span data-l="es">prácticas</span><span data-l="en">practicals</span></span>
+      <b><span data-l="es">Dominio con Samba AD DC y administración de sistemas</span><span data-l="en">Samba AD DC domain and systems administration</span></b><small><span data-l="es">Un dominio de Active Directory montado con Samba en Linux y, a su alrededor, todo lo que necesita una red de empresa: clientes Windows y Ubuntu unidos, directivas de grupo, VLAN, recursos compartidos, servidores web, RAID, imágenes de disco, correo corporativo y copias cifradas.</span><span data-l="en">An Active Directory domain built with Samba on Linux and, around it, everything a company network needs: joined Windows and Ubuntu clients, group policies, VLANs, shared folders, web servers, RAID, disk images, corporate mail and encrypted backups.</span></small>
+      <span class="tg">Active Directory · DHCP · Debian · RAID 1 · Samba 4 · VLAN</span></a><a class="blk" href="/practicas/docker/" style="--c:#6FA8FF">
+      <span class="code">DKR · 16 <span data-l="es">prácticas</span><span data-l="en">practicals</span></span>
+      <b><span data-l="es">Servicios en contenedores con Docker</span><span data-l="en">Containerised services with Docker</span></b><small><span data-l="es">Empecé instalando Docker y acabé desplegando servicios de empresa reales con Docker Compose, cada uno detrás de un proxy con HTTPS: nube privada, ofimática, correo, ERP, inventario, gestor de contraseñas, bastión SSH y copias inmutables contra ransomware.</span><span data-l="en">I started by installing Docker and ended up deploying real business services with Docker Compose, each behind an HTTPS proxy: private cloud, office suite, mail, ERP, inventory, password manager, SSH bastion and ransomware-proof immutable backups.</span></small>
+      <span class="tg">Docker Compose · GLPI · Kopia · MariaDB · MinIO · Teleport</span></a><a class="blk" href="/practicas/aws/" style="--c:#FFA94D">
+      <span class="code">AWS · 11 <span data-l="es">prácticas</span><span data-l="en">practicals</span></span>
+      <b><span data-l="es">Servidor en la nube con AWS EC2</span><span data-l="en">Cloud server on AWS EC2</span></b><small><span data-l="es">Lo aprendido en local, llevado a una nube pública: una instancia EC2 que fui ampliando práctica a práctica con usuarios SSH, web HTTPS, transferencia de archivos cifrada, base de datos y contenedores detrás de Nginx Proxy Manager. Al final la protegí con Cloudflare por mi cuenta.</span><span data-l="en">What I learned locally, taken to a public cloud: an EC2 instance I grew practical by practical with SSH users, HTTPS web, encrypted file transfer, a database and containers behind Nginx Proxy Manager. In the end I protected it with Cloudflare on my own initiative.</span></small>
+      <span class="tg">Apache · Cloudflare · Docker · HTTPS · Nginx Proxy Manager · Workers</span></a><a class="blk" href="/practicas/pfsense/" style="--c:#4FD8E0">
       <span class="code">IPS · 9 <span data-l="es">prácticas</span><span data-l="en">practicals</span></span>
       <b><span data-l="es">Cortafuegos perimetral, proxy y VPN con pfSense</span><span data-l="en">Perimeter firewall, proxy and VPN with pfSense</span></b><small><span data-l="es">Un bloque entero alrededor de un mismo cortafuegos: empecé instalándolo y acabé con una red segmentada en zonas, un proxy que inspecciona HTTPS, dos VPN con autenticación contra el dominio y un IDS vigilando el tráfico.</span><span data-l="en">A whole block built around one firewall: I started by installing it and ended up with a network split into zones, a proxy that inspects HTTPS, two VPNs authenticating against the domain and an IDS watching the traffic.</span></small>
       <span class="tg">IDS · OpenVPN · RADIUS · SSL Bump · Squid · Suricata</span></a><a class="blk" href="/practicas/wazuh/" style="--c:#B48CFF">

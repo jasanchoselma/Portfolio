@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominio con Samba AD DC y administración de sistemas · Prácticas · José Antonio Sancho Selma</title>
+<meta name="description" content="13 prácticas del bloque Samba AD DC: Un dominio de Active Directory montado con Samba en Linux y, a su alrededor, todo lo que necesita una red de e…">
+<meta name="theme-color" content="#0D0E10">
+<meta name="author" content="José Antonio Sancho Selma">
+<meta property="og:title" content="Dominio con Samba AD DC y administración de sistemas · Prácticas · José Antonio Sancho Selma">
+<meta property="og:description" content="13 prácticas del bloque Samba AD DC: Un dominio de Active Directory montado con Samba en Linux y, a su alrededor, todo lo que necesita una red de e…">
+<meta property="og:url" content="https://jasancho.com/practicas/samba/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jasancho.com">
+<meta property="og:image" content="https://jasancho.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jasancho.com/practicas/samba/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/practicas/p.css?v=a88a1e3b30">
+<script src="/practicas/p.js?v=a88a1e3b30"></script>
+</head>
+<body style="--c:#52A5FF">
+<header class="top">
+  <a class="back" href="/#proyectos">← jasancho.com</a>
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/practicas/">/practicas</a><span>/samba</span></nav>
+  <button type="button" class="lang" id="lang" aria-label="Cambiar idioma / Switch language"><b data-l="es">EN</b><b data-l="en">ES</b></button>
+</header>
+<main>
+<section class="hero">
+  <p class="kick"><i></i>SAD.01 – SAD.13 · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></p>
+  <h1><span data-l="es">Dominio con Samba AD DC y administración de sistemas</span><span data-l="en">Samba AD DC domain and systems administration</span></h1>
+  <p class="intro"><span data-l="es">Un dominio de Active Directory montado con Samba en Linux y, a su alrededor, todo lo que necesita una red de empresa: clientes Windows y Ubuntu unidos, directivas de grupo, VLAN, recursos compartidos, servidores web, RAID, imágenes de disco, correo corporativo y copias cifradas.</span><span data-l="en">An Active Directory domain built with Samba on Linux and, around it, everything a company network needs: joined Windows and Ubuntu clients, group policies, VLANs, shared folders, web servers, RAID, disk images, corporate mail and encrypted backups.</span></p>
+  <dl class="stats">
+    <div><dt><span data-l="es">prácticas</span><span data-l="en">practicals</span></dt><dd>13</dd></div>
+    <div><dt><span data-l="es">destacadas</span><span data-l="en">highlights</span></dt><dd>3</dd></div>
+    <div><dt><span data-l="es">tecnologías</span><span data-l="en">technologies</span></dt><dd>40</dd></div>
+  </dl>
+</section>
+<section class="feat" aria-label="Destacadas">
+  <h2><span data-l="es">Las que más valor aportan</span><span data-l="en">The most valuable ones</span></h2>
+  <div class="fts"><a class="ft" href="#sad-01" data-open>
+      <span class="code">SAD.01</span><b><span data-l="es">Controlador de dominio Samba AD DC</span><span data-l="en">Samba AD domain controller</span></b><small><span data-l="es">Active Directory en Ubuntu Server con un Windows 11 unido</span><span data-l="en">Active Directory on Ubuntu Server with a Windows 11 client joined</span></small>
+      <span class="tg">Samba 4 · Active Directory · Kerberos</span></a><a class="ft" href="#sad-04" data-open>
+      <span class="code">SAD.04</span><b><span data-l="es">DHCP en dos VLAN con NAT</span><span data-l="en">DHCP on two VLANs with NAT</span></b><small><span data-l="es">Un Ubuntu Server como puerta de enlace, DHCP y cortafuegos para dos redes</span><span data-l="en">An Ubuntu Server as gateway, DHCP and firewall for two networks</span></small>
+      <span class="tg">DHCP · VLAN · nftables</span></a><a class="ft" href="#sad-08" data-open>
+      <span class="code">SAD.08</span><b><span data-l="es">Debian con RAID 1 por software</span><span data-l="en">Debian with software RAID 1</span></b><small><span data-l="es">Simulé la rotura de un disco y reconstruí el RAID sin perder datos</span><span data-l="en">Simulated a disk failure and rebuilt the RAID without data loss</span></small>
+      <span class="tg">Debian · RAID 1 · mdadm</span></a></div>
+</section>
+<section class="all">
+  <div class="all-h">
+    <h2><span data-l="es">Todas las prácticas</span><span data-l="en">All practicals</span></h2>
+    <label class="srch"><span class="vh">Buscar</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="buscar: suricata, vpn, windows…" data-ph-en="search: suricata, vpn, windows…"></label>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar por tecnología"><button type="button" class="chip" data-t="Ubuntu Server">Ubuntu Server</button><button type="button" class="chip" data-t="DNS">DNS</button><button type="button" class="chip" data-t="Linux">Linux</button><button type="button" class="chip" data-t="Active Directory">Active Directory</button><button type="button" class="chip" data-t="Samba 4">Samba 4</button><button type="button" class="chip" data-t="Apache">Apache</button><button type="button" class="chip" data-t="Debian">Debian</button><button type="button" class="chip" data-t="GPO">GPO</button><button type="button" class="chip" data-t="Kerberos">Kerberos</button><button type="button" class="chip" data-t="NGINX">NGINX</button><button type="button" class="chip" data-t="RSAT">RSAT</button><button type="button" class="chip" data-t="SSH">SSH</button><button type="button" class="chip" data-t="VLAN">VLAN</button><button type="button" class="chip" data-t="Windows">Windows</button></div>
+  <p class="none" id="none" hidden><span data-l="es">Ninguna práctica coincide con ese filtro.</span><span data-l="en">No practical matches that filter.</span></p>
+  <div class="list" id="list">
+<details class="pr st" id="sad-01" data-tags="Samba 4|Active Directory|Kerberos|DNS|Ubuntu Server|Windows 11" data-s="sad.01 controlador de dominio samba ad dc samba ad domain controller active directory en ubuntu server con un windows 11 unido active directory on ubuntu server with a windows 11 client joined samba 4 active directory kerberos dns ubuntu server windows 11 instalé samba y lo aprovisioné como controlador de dominio con su propio dns. verifiqué la resolución dns, kerberos y el nivel funcional del dominio. uní un windows 11 al dominio y creé usuarios y grupos. installed samba and provisioned it as a domain controller with its own dns. verified dns resolution, kerberos and the domain functional level. joined a windows 11 machine to the domain and created users and groups.">
+  <summary>
+    <span class="code">SAD.01</span>
+    <span class="ttl"><b><span data-l="es">Controlador de dominio Samba AD DC</span><span data-l="en">Samba AD domain controller</span></b><small><span data-l="es">Active Directory en Ubuntu Server con un Windows 11 unido</span><span data-l="en">Active Directory on Ubuntu Server with a Windows 11 client joined</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé Samba y lo aprovisioné como controlador de dominio con su propio DNS.</li><li>Verifiqué la resolución DNS, Kerberos y el nivel funcional del dominio.</li><li>Uní un Windows 11 al dominio y creé usuarios y grupos.</li></ul><ul class="did" data-l="en"><li>Installed Samba and provisioned it as a domain controller with its own DNS.</li><li>Verified DNS resolution, Kerberos and the domain functional level.</li><li>Joined a Windows 11 machine to the domain and created users and groups.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que Linux puede hacer de controlador de dominio para Windows, y que casi todo en un dominio depende de que el DNS esté bien.</span><span data-l="en">That Linux can be a domain controller for Windows, and that almost everything in a domain depends on DNS being right.</span></p>
+    <ul class="tags"><li>Samba 4</li><li>Active Directory</li><li>Kerberos</li><li>DNS</li><li>Ubuntu Server</li><li>Windows 11</li></ul>
+    <a class="perma" href="#sad-01"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-02" data-tags="Samba 4|Kerberos|SSSD|Ubuntu Desktop|NTP" data-s="sad.02 ubuntu desktop unido al dominio ubuntu desktop joined to the domain los usuarios del dominio inician sesión también en linux domain users can also log in on linux samba 4 kerberos sssd ubuntu desktop ntp preparé el equipo: nombre, red, ssh y sincronización horaria (imprescindible para kerberos). instalé los paquetes de integración y uní el ubuntu desktop al dominio samba. inicié sesión con usuarios del dominio. prepared the machine: hostname, network, ssh and time sync (essential for kerberos). installed the integration packages and joined the ubuntu desktop to the samba domain. logged in with domain users.">
+  <summary>
+    <span class="code">SAD.02</span>
+    <span class="ttl"><b><span data-l="es">Ubuntu Desktop unido al dominio</span><span data-l="en">Ubuntu Desktop joined to the domain</span></b><small><span data-l="es">Los usuarios del dominio inician sesión también en Linux</span><span data-l="en">Domain users can also log in on Linux</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Preparé el equipo: nombre, red, SSH y sincronización horaria (imprescindible para Kerberos).</li><li>Instalé los paquetes de integración y uní el Ubuntu Desktop al dominio Samba.</li><li>Inicié sesión con usuarios del dominio.</li></ul><ul class="did" data-l="en"><li>Prepared the machine: hostname, network, SSH and time sync (essential for Kerberos).</li><li>Installed the integration packages and joined the Ubuntu Desktop to the Samba domain.</li><li>Logged in with domain users.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que la hora importa: con unos minutos de diferencia, Kerberos rechaza la autenticación.</span><span data-l="en">That time matters: a few minutes of drift and Kerberos refuses to authenticate.</span></p>
+    <ul class="tags"><li>Samba 4</li><li>Kerberos</li><li>SSSD</li><li>Ubuntu Desktop</li><li>NTP</li></ul>
+    <a class="perma" href="#sad-02"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-03" data-tags="RSAT|GPO|Active Directory|DNS|Windows" data-s="sad.03 administración del dominio con rsat managing the domain with rsat usuarios, dns y gpo desde windows sobre un servidor linux users, dns and gpos from windows on a linux server rsat gpo active directory dns windows instalé rsat en windows y administré usuarios y equipos del dominio samba. gestioné el dns interno de samba desde la consola de windows. creé y apliqué directivas de grupo (gpo). installed rsat on windows and managed the samba domain&#x27;s users and computers. managed samba&#x27;s internal dns from the windows console. created and applied group policies (gpos).">
+  <summary>
+    <span class="code">SAD.03</span>
+    <span class="ttl"><b><span data-l="es">Administración del dominio con RSAT</span><span data-l="en">Managing the domain with RSAT</span></b><small><span data-l="es">Usuarios, DNS y GPO desde Windows sobre un servidor Linux</span><span data-l="en">Users, DNS and GPOs from Windows on a Linux server</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé RSAT en Windows y administré usuarios y equipos del dominio Samba.</li><li>Gestioné el DNS interno de Samba desde la consola de Windows.</li><li>Creé y apliqué directivas de grupo (GPO).</li></ul><ul class="did" data-l="en"><li>Installed RSAT on Windows and managed the Samba domain&#x27;s users and computers.</li><li>Managed Samba&#x27;s internal DNS from the Windows console.</li><li>Created and applied group policies (GPOs).</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que un administrador de Windows puede gestionar un dominio Samba con sus herramientas de siempre.</span><span data-l="en">That a Windows admin can manage a Samba domain with their usual tools.</span></p>
+    <ul class="tags"><li>RSAT</li><li>GPO</li><li>Active Directory</li><li>DNS</li><li>Windows</li></ul>
+    <a class="perma" href="#sad-03"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="sad-04" data-tags="DHCP|VLAN|nftables|NAT|Netplan|Chrony|RSAT" data-s="sad.04 dhcp en dos vlan con nat dhcp on two vlans with nat un ubuntu server como puerta de enlace, dhcp y cortafuegos para dos redes an ubuntu server as gateway, dhcp and firewall for two networks dhcp vlan nftables nat netplan chrony rsat configuré la red con netplan y la hora con chrony. monté un servidor dhcp (isc) que reparte direcciones en dos vlan distintas. escribí las reglas de nat con nftables y di de alta los registros en el dns del dominio con rsat. configured networking with netplan and time with chrony. set up an isc dhcp server handing out addresses on two different vlans. wrote the nat rules with nftables and added the records to the domain dns with rsat.">
+  <summary>
+    <span class="code">SAD.04</span>
+    <span class="ttl"><b><span data-l="es">DHCP en dos VLAN con NAT</span><span data-l="en">DHCP on two VLANs with NAT</span></b><small><span data-l="es">Un Ubuntu Server como puerta de enlace, DHCP y cortafuegos para dos redes</span><span data-l="en">An Ubuntu Server as gateway, DHCP and firewall for two networks</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Configuré la red con Netplan y la hora con Chrony.</li><li>Monté un servidor DHCP (ISC) que reparte direcciones en dos VLAN distintas.</li><li>Escribí las reglas de NAT con nftables y di de alta los registros en el DNS del dominio con RSAT.</li></ul><ul class="did" data-l="en"><li>Configured networking with Netplan and time with Chrony.</li><li>Set up an ISC DHCP server handing out addresses on two different VLANs.</li><li>Wrote the NAT rules with nftables and added the records to the domain DNS with RSAT.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Por qué se segmenta una red en VLAN: seguridad, orden y poder aplicar políticas distintas a cada grupo.</span><span data-l="en">Why you split a network into VLANs: security, order and being able to apply different policies to each group.</span></p>
+    <ul class="tags"><li>DHCP</li><li>VLAN</li><li>nftables</li><li>NAT</li><li>Netplan</li><li>Chrony</li><li>RSAT</li></ul>
+    <a class="perma" href="#sad-04"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-05" data-tags="samba-tool|Winbind|Active Directory|Linux" data-s="sad.05 administración de samba con samba-tool managing samba with samba-tool usuarios, grupos y políticas de contraseñas desde la terminal users, groups and password policies from the terminal samba-tool winbind active directory linux gestioné usuarios, grupos y políticas de contraseñas con samba-tool. integré winbind para que el sistema linux reconozca a los usuarios del dominio. managed users, groups and password policies with samba-tool. integrated winbind so the linux system recognises domain users.">
+  <summary>
+    <span class="code">SAD.05</span>
+    <span class="ttl"><b><span data-l="es">Administración de Samba con samba-tool</span><span data-l="en">Managing Samba with samba-tool</span></b><small><span data-l="es">Usuarios, grupos y políticas de contraseñas desde la terminal</span><span data-l="en">Users, groups and password policies from the terminal</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Gestioné usuarios, grupos y políticas de contraseñas con samba-tool.</li><li>Integré Winbind para que el sistema Linux reconozca a los usuarios del dominio.</li></ul><ul class="did" data-l="en"><li>Managed users, groups and password policies with samba-tool.</li><li>Integrated Winbind so the Linux system recognises domain users.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que todo lo que hace la consola gráfica se puede hacer, y automatizar, desde la terminal.</span><span data-l="en">That everything the GUI does can be done, and automated, from the terminal.</span></p>
+    <ul class="tags"><li>samba-tool</li><li>Winbind</li><li>Active Directory</li><li>Linux</li></ul>
+    <a class="perma" href="#sad-05"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-06" data-tags="Samba 4|SMB|GPO|Windows|Linux" data-s="sad.06 recursos compartidos en el dominio (nas) domain file shares (nas) carpetas con permisos por grupo, montadas solas por gpo folders with group permissions, mapped automatically by gpo samba 4 smb gpo windows linux creé un recurso compartido en el controlador de dominio con permisos por usuarios y grupos. lo publiqué en los clientes mediante una gpo y comprobé el acceso desde windows y linux. created a share on the domain controller with user and group permissions. published it to the clients through a gpo and checked access from windows and linux.">
+  <summary>
+    <span class="code">SAD.06</span>
+    <span class="ttl"><b><span data-l="es">Recursos compartidos en el dominio (NAS)</span><span data-l="en">Domain file shares (NAS)</span></b><small><span data-l="es">Carpetas con permisos por grupo, montadas solas por GPO</span><span data-l="en">Folders with group permissions, mapped automatically by GPO</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Creé un recurso compartido en el controlador de dominio con permisos por usuarios y grupos.</li><li>Lo publiqué en los clientes mediante una GPO y comprobé el acceso desde Windows y Linux.</li></ul><ul class="did" data-l="en"><li>Created a share on the domain controller with user and group permissions.</li><li>Published it to the clients through a GPO and checked access from Windows and Linux.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que los permisos se piensan por grupos, no por personas, o se vuelven imposibles de mantener.</span><span data-l="en">That permissions should be designed per group, not per person, or they become impossible to maintain.</span></p>
+    <ul class="tags"><li>Samba 4</li><li>SMB</li><li>GPO</li><li>Windows</li><li>Linux</li></ul>
+    <a class="perma" href="#sad-06"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-07" data-tags="Apache|Virtual hosts|DNS|VLAN|Ubuntu Server" data-s="sad.07 varios sitios web con apache y acceso por vlan multiple apache sites with per-vlan access hosts virtuales y restricción de acceso según la red de origen virtual hosts and access restricted by source network apache virtual hosts dns vlan ubuntu server configuré varios dominios en un mismo apache con hosts virtuales y sus registros dns. restringí el acceso a cada sitio según la vlan desde la que se conecta el usuario. configured several domains on one apache server with virtual hosts and their dns records. restricted access to each site depending on the vlan the user connects from.">
+  <summary>
+    <span class="code">SAD.07</span>
+    <span class="ttl"><b><span data-l="es">Varios sitios web con Apache y acceso por VLAN</span><span data-l="en">Multiple Apache sites with per-VLAN access</span></b><small><span data-l="es">Hosts virtuales y restricción de acceso según la red de origen</span><span data-l="en">Virtual hosts and access restricted by source network</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Configuré varios dominios en un mismo Apache con hosts virtuales y sus registros DNS.</li><li>Restringí el acceso a cada sitio según la VLAN desde la que se conecta el usuario.</li></ul><ul class="did" data-l="en"><li>Configured several domains on one Apache server with virtual hosts and their DNS records.</li><li>Restricted access to each site depending on the VLAN the user connects from.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Cómo un solo servidor puede atender muchos sitios y cómo combinar red y servicio para controlar quién ve qué.</span><span data-l="en">How one server can serve many sites, and how to combine network and service to control who sees what.</span></p>
+    <ul class="tags"><li>Apache</li><li>Virtual hosts</li><li>DNS</li><li>VLAN</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#sad-07"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr st" id="sad-08" data-tags="Debian|RAID 1|mdadm|GRUB|Linux" data-s="sad.08 debian con raid 1 por software debian with software raid 1 simulé la rotura de un disco y reconstruí el raid sin perder datos simulated a disk failure and rebuilt the raid without data loss debian raid 1 mdadm grub linux instalé debian sobre un raid 1 con mdadm y una partición de intercambio. instalé grub en todos los discos para que el sistema arranque aunque falle uno. corrompí un disco a propósito, añadí uno nuevo y reconstruí el raid. installed debian on a raid 1 array with mdadm and a swap volume. installed grub on every disk so the system boots even if one fails. deliberately corrupted a disk, added a new one and rebuilt the array.">
+  <summary>
+    <span class="code">SAD.08</span>
+    <span class="ttl"><b><span data-l="es">Debian con RAID 1 por software</span><span data-l="en">Debian with software RAID 1</span></b><small><span data-l="es">Simulé la rotura de un disco y reconstruí el RAID sin perder datos</span><span data-l="en">Simulated a disk failure and rebuilt the RAID without data loss</span></small></span>
+    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé Debian sobre un RAID 1 con mdadm y una partición de intercambio.</li><li>Instalé GRUB en todos los discos para que el sistema arranque aunque falle uno.</li><li>Corrompí un disco a propósito, añadí uno nuevo y reconstruí el RAID.</li></ul><ul class="did" data-l="en"><li>Installed Debian on a RAID 1 array with mdadm and a swap volume.</li><li>Installed GRUB on every disk so the system boots even if one fails.</li><li>Deliberately corrupted a disk, added a new one and rebuilt the array.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que RAID no es una copia de seguridad: protege contra un disco roto, no contra un borrado.</span><span data-l="en">That RAID is not a backup: it protects against a broken disk, not against a deletion.</span></p>
+    <ul class="tags"><li>Debian</li><li>RAID 1</li><li>mdadm</li><li>GRUB</li><li>Linux</li></ul>
+    <a class="perma" href="#sad-08"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-09" data-tags="NGINX|Apache|Debian|SNAT|Proxy inverso" data-s="sad.09 proxy inverso con nginx reverse proxy with nginx nginx en debian delante de un apache interno nginx on debian in front of an internal apache nginx apache debian snat proxy inverso monté un apache con su host virtual en un servidor interno. puse nginx en un debian como proxy inverso delante de él y activé snat. comprobé el acceso desde un cliente. set up an apache virtual host on an internal server. put nginx on a debian box as a reverse proxy in front of it and enabled snat. checked access from a client.">
+  <summary>
+    <span class="code">SAD.09</span>
+    <span class="ttl"><b><span data-l="es">Proxy inverso con NGINX</span><span data-l="en">Reverse proxy with NGINX</span></b><small><span data-l="es">NGINX en Debian delante de un Apache interno</span><span data-l="en">NGINX on Debian in front of an internal Apache</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Monté un Apache con su host virtual en un servidor interno.</li><li>Puse NGINX en un Debian como proxy inverso delante de él y activé SNAT.</li><li>Comprobé el acceso desde un cliente.</li></ul><ul class="did" data-l="en"><li>Set up an Apache virtual host on an internal server.</li><li>Put NGINX on a Debian box as a reverse proxy in front of it and enabled SNAT.</li><li>Checked access from a client.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que el proxy inverso es una sola puerta de entrada: centraliza el cifrado y esconde los servidores de detrás.</span><span data-l="en">That a reverse proxy is a single front door: it centralises encryption and hides the servers behind it.</span></p>
+    <ul class="tags"><li>NGINX</li><li>Apache</li><li>Debian</li><li>SNAT</li><li>Proxy inverso</li></ul>
+    <a class="perma" href="#sad-09"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-10" data-tags="NGINX|HTTPS|TLS|DNS|Ubuntu Server" data-s="sad.10 servidor web https con nginx https web server with nginx sitio propio con certificado y resolución de nombres own site with a certificate and name resolution nginx https tls dns ubuntu server instalé nginx, creé el directorio del dominio con sus permisos y un bloque de servidor. lo serví por https y resolví el nombre tanto con el archivo hosts como con dns. installed nginx, created the domain directory with its permissions and a server block. served it over https and resolved the name both via the hosts file and via dns.">
+  <summary>
+    <span class="code">SAD.10</span>
+    <span class="ttl"><b><span data-l="es">Servidor web HTTPS con NGINX</span><span data-l="en">HTTPS web server with NGINX</span></b><small><span data-l="es">Sitio propio con certificado y resolución de nombres</span><span data-l="en">Own site with a certificate and name resolution</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Instalé NGINX, creé el directorio del dominio con sus permisos y un bloque de servidor.</li><li>Lo serví por HTTPS y resolví el nombre tanto con el archivo hosts como con DNS.</li></ul><ul class="did" data-l="en"><li>Installed NGINX, created the domain directory with its permissions and a server block.</li><li>Served it over HTTPS and resolved the name both via the hosts file and via DNS.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">La estructura de NGINX (sitios disponibles y habilitados) y cómo comprobar la configuración antes de recargar.</span><span data-l="en">NGINX&#x27;s layout (available and enabled sites) and how to test the configuration before reloading.</span></p>
+    <ul class="tags"><li>NGINX</li><li>HTTPS</li><li>TLS</li><li>DNS</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#sad-10"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-11" data-tags="Clonezilla|SSH|Linux" data-s="sad.11 imágenes de disco con clonezilla disk images with clonezilla clonar un equipo en remoto por ssh y restaurarlo cloning a machine remotely over ssh and restoring it clonezilla ssh linux creé una imagen de disco con clonezilla de un equipo remoto conectado por ssh. hice un cambio en el disco original y restauré la imagen para comprobar que volvía a su estado. created a disk image with clonezilla of a remote machine over ssh. made a change on the original disk and restored the image to check it went back to its state.">
+  <summary>
+    <span class="code">SAD.11</span>
+    <span class="ttl"><b><span data-l="es">Imágenes de disco con Clonezilla</span><span data-l="en">Disk images with Clonezilla</span></b><small><span data-l="es">Clonar un equipo en remoto por SSH y restaurarlo</span><span data-l="en">Cloning a machine remotely over SSH and restoring it</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Creé una imagen de disco con Clonezilla de un equipo remoto conectado por SSH.</li><li>Hice un cambio en el disco original y restauré la imagen para comprobar que volvía a su estado.</li></ul><ul class="did" data-l="en"><li>Created a disk image with Clonezilla of a remote machine over SSH.</li><li>Made a change on the original disk and restored the image to check it went back to its state.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que una imagen de disco permite rehacer un equipo entero en minutos, algo clave para desplegar aulas u oficinas.</span><span data-l="en">That a disk image lets you rebuild a whole machine in minutes, which is key for rolling out classrooms or offices.</span></p>
+    <ul class="tags"><li>Clonezilla</li><li>SSH</li><li>Linux</li></ul>
+    <a class="perma" href="#sad-11"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-12" data-tags="Carbonio|PostgreSQL|dnsmasq|Ubuntu Server" data-s="sad.12 correo y colaboración con zextras carbonio mail and collaboration with zextras carbonio correo, contactos, tareas, chat y videollamadas en un servidor propio mail, contacts, tasks, chat and video calls on my own server carbonio postgresql dnsmasq ubuntu server preparé el entorno con dnsmasq para el dns local y postgresql como base de datos. instalé carbonio ce con correo, tareas, contactos, chat y videollamadas. gestioné dominios, usuarios y preferencias de cada servicio. prepared the environment with dnsmasq for local dns and postgresql as the database. installed carbonio ce with mail, tasks, contacts, chat and video calls. managed domains, users and per-service preferences.">
+  <summary>
+    <span class="code">SAD.12</span>
+    <span class="ttl"><b><span data-l="es">Correo y colaboración con Zextras Carbonio</span><span data-l="en">Mail and collaboration with Zextras Carbonio</span></b><small><span data-l="es">Correo, contactos, tareas, chat y videollamadas en un servidor propio</span><span data-l="en">Mail, contacts, tasks, chat and video calls on my own server</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Preparé el entorno con dnsmasq para el DNS local y PostgreSQL como base de datos.</li><li>Instalé Carbonio CE con correo, tareas, contactos, chat y videollamadas.</li><li>Gestioné dominios, usuarios y preferencias de cada servicio.</li></ul><ul class="did" data-l="en"><li>Prepared the environment with dnsmasq for local DNS and PostgreSQL as the database.</li><li>Installed Carbonio CE with mail, tasks, contacts, chat and video calls.</li><li>Managed domains, users and per-service preferences.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Lo que hay detrás de una suite de colaboración completa y los requisitos de DNS que exige el correo.</span><span data-l="en">What&#x27;s behind a full collaboration suite, and the DNS requirements mail imposes.</span></p>
+    <ul class="tags"><li>Carbonio</li><li>PostgreSQL</li><li>dnsmasq</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#sad-12"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+<details class="pr" id="sad-13" data-tags="Duplicity|GnuPG|SSH|Ubuntu Server" data-s="sad.13 copias cifradas con duplicity encrypted backups with duplicity backups firmados con gnupg y enviados por ssh a otro servidor gnupg-signed backups sent over ssh to another server duplicity gnupg ssh ubuntu server configuré autenticación por clave ssh entre el servidor de origen y el de destino. hice copias completas e incrementales con duplicity, cifradas y firmadas con gnupg. restauré los datos desde el servidor remoto. set up ssh key authentication between the source and destination servers. ran full and incremental backups with duplicity, encrypted and signed with gnupg. restored the data from the remote server.">
+  <summary>
+    <span class="code">SAD.13</span>
+    <span class="ttl"><b><span data-l="es">Copias cifradas con Duplicity</span><span data-l="en">Encrypted backups with Duplicity</span></b><small><span data-l="es">Backups firmados con GnuPG y enviados por SSH a otro servidor</span><span data-l="en">GnuPG-signed backups sent over SSH to another server</span></small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
+    <ul class="did" data-l="es"><li>Configuré autenticación por clave SSH entre el servidor de origen y el de destino.</li><li>Hice copias completas e incrementales con Duplicity, cifradas y firmadas con GnuPG.</li><li>Restauré los datos desde el servidor remoto.</li></ul><ul class="did" data-l="en"><li>Set up SSH key authentication between the source and destination servers.</li><li>Ran full and incremental backups with Duplicity, encrypted and signed with GnuPG.</li><li>Restored the data from the remote server.</li></ul>
+    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
+    <p class="lrn"><span data-l="es">Que una copia fuera del equipo y cifrada es la mínima: si está en el mismo servidor o en claro, no protege.</span><span data-l="en">That an off-machine, encrypted copy is the bare minimum: on the same server or in plain text, it doesn&#x27;t protect anything.</span></p>
+    <ul class="tags"><li>Duplicity</li><li>GnuPG</li><li>SSH</li><li>Ubuntu Server</li></ul>
+    <a class="perma" href="#sad-13"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  </div>
+</details>
+  </div>
+  <p class="xp"><button type="button" id="xall"><span data-l="es">Desplegar todas</span><span data-l="en">Expand all</span></button></p>
+</section>
+<nav class="others" aria-label="Otros bloques">
+  <h2><span data-l="es">Otros bloques</span><span data-l="en">Other blocks</span></h2>
+  <div><a href="/practicas/sri/" style="--c:#4FE0A6"><i></i><span data-l="es">Servicios de red</span><span data-l="en">Network services</span><small>6</small></a><a href="/practicas/docker/" style="--c:#6FA8FF"><i></i><span data-l="es">Docker</span><span data-l="en">Docker</span><small>16</small></a><a href="/practicas/aws/" style="--c:#FFA94D"><i></i><span data-l="es">AWS</span><span data-l="en">AWS</span><small>11</small></a><a href="/practicas/pfsense/" style="--c:#4FD8E0"><i></i><span data-l="es">pfSense</span><span data-l="en">pfSense</span><small>9</small></a><a href="/practicas/wazuh/" style="--c:#B48CFF"><i></i><span data-l="es">Wazuh</span><span data-l="en">Wazuh</span><small>11</small></a></div>
+</nav>
+</main>
+<footer class="foot">
+  <span>© José Antonio Sancho Selma</span>
+  <a href="/#contacto"><span data-l="es">¿Te interesa algo de esto? Escríbeme →</span><span data-l="en">Interested in any of this? Get in touch →</span></a>
+</footer>
+</body>
+</html>
