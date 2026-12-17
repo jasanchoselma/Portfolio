@@ -40,7 +40,7 @@
 <link rel="canonical" href="https://jasancho.com/">
 <link rel="author" href="/humans.txt">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="/vendor/lab3d.js?v=8eeb104d8f">
+<link rel="modulepreload" href="/vendor/lab3d.js?v=847706eb29">
 <link rel="preload" href="/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -2414,7 +2414,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
-<script type="module" src="/vendor/lab3d.js?v=8eeb104d8f"></script>
+<script type="module" src="/vendor/lab3d.js?v=847706eb29"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 
@@ -4337,7 +4337,7 @@ function stageCaps(){
     "pr-stage":[en ? "room-01 · 7 racks" : "sala-01 · 7 racks", en ? "all online" : "todo en línea", en ? "click a rack to open it" : "pulsa un rack para abrirlo"],
     "au-stage":[en ? "audit room · 12 checks" : "sala de auditoría · 12 checks", en ? "live" : "en directo", en ? "every object is a check · click it" : "cada objeto es una comprobación · púlsalo"],
     "rk-stage":[en ? "rack-01 · 6 servers" : "rack-01 · 6 servidores", "online", en ? "click a server to pull it out" : "pulsa un servidor para sacarlo"],
-    "tl-stage":window.TL_MODE === "board" ? [en ? "motherboard · 6 chips" : "placa base · 6 chips", en ? "signal on" : "señal activa", en ? "click a chip to read it" : "pulsa un chip para leerlo"] : [en ? "archive · 6 drawers" : "archivo · 6 cajones", en ? "indexing" : "indexando", en ? "click a drawer to open it" : "pulsa un cajón para abrirlo"],
+    "tl-stage":window.TL_MODE === "board" ? [en ? "motherboard · 6 chips" : "placa base · 6 chips", en ? "signal on" : "señal activa", en ? "click a chip to read it" : "pulsa un chip para leerlo"] : [en ? `archive · ${TIMELINE.length} drawers` : `archivo · ${TIMELINE.length} cajones`, en ? "indexing" : "indexando", en ? "click a drawer to open it" : "pulsa un cajón para abrirlo"],
     "dp-stage":[en ? "request path · 4 hops" : "ruta de la petición · 4 saltos", "HTTPS", en ? "live from your browser" : "en directo desde tu navegador"]
   };
   Object.entries(C).forEach(([id, [a, b, c]]) => { const el = document.getElementById(id); if(!el) return; let cap = el.querySelector(".stage-cap");
