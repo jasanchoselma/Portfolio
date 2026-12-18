@@ -64,7 +64,11 @@ ICONS = {
  "alert": '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',
  "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
 }
-BICON = {"sri": "network", "samba": "server", "docker": "box", "aws": "cloud", "pfsense": "shield", "wazuh": "alert"}
+import hashlib as _h
+LOGO_V = _h.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "logos.svg"), "rb").read()).hexdigest()[:10]
+BLOGO = {"sri": "ubuntu", "samba": "samba", "docker": "docker", "aws": "aws", "pfsense": "pfsense", "wazuh": "wazuh"}
+def logo(n): return f'<svg class="ico logo" aria-hidden="true"><use href="/vendor/logos.svg?v={LOGO_V}#{n}"/></svg>'
+
 def ico(n): return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
 def S(es, en): return f'<span data-l="es">{es}</span><span data-l="en">{en}</span>'
 
@@ -80,10 +84,17 @@ NICON = {
  "ct": '<rect x="4" y="6" width="16" height="12" rx="1.5"/><path d="M8 6v12M12 6v12M16 6v12"/>',
 }
 def LS(x): return S(e(x[0]), e(x[1])) if isinstance(x, tuple) else e(x)
+NLOGO = [("Nginx Proxy", "nginxproxymanager"), ("WordPress", "wordpress"), ("Moodle", "moodle"), ("Wazuh", "wazuh"), ("pfSense", "pfsense"),
+         ("EC2", "amazonec2"), ("Cloudflare", "cloudflare"), ("Docker", "docker"), ("Ubuntu", "ubuntu"), ("Debian", "debian"), ("Windows", "windows")]
+def node_logo(k, lab):
+    t = lab if isinstance(lab, str) else lab[0]
+    return next((l for key, l in NLOGO if key in t), None)
 def node(n):
     k, lab, svc = n
     sv = f"<small>{LS(svc)}</small>" if svc else ""
-    return f'<div class="nn k-{k}"><span class="nn-i"><svg viewBox="0 0 24 24" aria-hidden="true">{NICON[k]}</svg></span><b>{LS(lab)}</b>{sv}</div>'
+    lg = node_logo(k, lab)
+    ic = logo(lg) if lg else f'<svg viewBox="0 0 24 24" aria-hidden="true">{NICON[k]}</svg>'
+    return f'<div class="nn k-{k}"><span class="nn-i">{ic}</span><b>{LS(lab)}</b>{sv}</div>'
 NOTE = {"pdf": ("Basado en el esquema de red del enunciado de la práctica.", "Based on the network diagram in the assignment."),
         "simple": ("Esquema simplificado del entorno de la práctica.", "Simplified diagram of the lab environment."),
         "own": ("Esquema de mi propio despliegue.", "Diagram of my own deployment.")}
@@ -121,7 +132,7 @@ def card(p, b, k):
   <a class="pc-hit" href="#{anchor}"><span class="vh">{S("Abrir la ficha de", "Open the file for")} {e(p["code"])}</span></a>
   <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>{anchor}.md</span><i class="led"></i></div>
   <div class="pc-in">
-    <div class="pc-top"><span class="pc-ico">{ico(BICON.get(b["slug"], "server"))}</span><span class="code">{e(p["code"])}</span>{star}</div>
+    <div class="pc-top"><span class="pc-ico">{logo(BLOGO[b["slug"]])}</span><span class="code">{e(p["code"])}</span>{star}</div>
     <h3>{L(p["title"])}</h3>
     <p>{L(p["short"])}</p>
     <ul class="kc">{keys}</ul>
@@ -137,7 +148,7 @@ def card(p, b, k):
       </div>
       <aside class="fx-side">
         <div class="fx-plate"><h4>{S("FICHA TÉCNICA", "SPEC SHEET")}<span>MODEL {e(p["code"])}</span></h4>
-          <dl><dt>{S("código", "code")}</dt><dd>{e(p["code"])}</dd><dt>{S("bloque", "block")}</dt><dd>{L(b["name"])}</dd><dt>{S("periodo", "term")}</dt><dd>{L(b["term"])}</dd><dt>{S("pasos", "steps")}</dt><dd>{n}</dd><dt>{S("estado", "status")}</dt><dd><span class="pill">{S("completada", "completed")}</span></dd></dl></div>
+          <dl><dt>{S("código", "code")}</dt><dd>{e(p["code"])}</dd><dt>{S("bloque", "block")}</dt><dd>{L(b["name"])}</dd><dt>{S("estado", "status")}</dt><dd><span class="pill">{S("completada", "completed")}</span></dd></dl></div>
         <div class="fx-card fx-quote"><h4>// {S("qué aprendí", "what I learned")}</h4><p>{L(p["learned"])}</p></div>
         {doc}
         <div class="fx-card"><h4>// {S("tecnologías", "technologies")}</h4><ul class="kc">{alltags}</ul></div>
@@ -189,7 +200,7 @@ def block_page(b):
 </section>
 <dialog class="fx" id="fx" aria-labelledby="fx-t">
   <div class="fx-head">
-    <div class="fx-id"><span class="fx-ico">{ico(BICON.get(b["slug"], "server"))}</span><div><p class="fx-path" id="fx-path"></p><div class="fx-st"><span class="pill">{S("completada", "completed")}</span><span class="dmeta" id="fx-meta"></span></div><h3 id="fx-t"></h3></div></div>
+    <div class="fx-id"><span class="fx-ico">{logo(BLOGO[b["slug"]])}</span><div><p class="fx-path" id="fx-path"></p><div class="fx-st"><span class="pill">{S("completada", "completed")}</span><span class="dmeta" id="fx-meta"></span></div><h3 id="fx-t"></h3></div></div>
     <button type="button" class="fx-close" id="fx-close">{S("Cerrar", "Close")}</button>
   </div>
   <div class="fx-body" id="fx-body"></div>

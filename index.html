@@ -516,6 +516,7 @@
 
   /* ================= v6 ================= */
   .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+  .ico.logo,svg .ico.logo{fill:currentColor!important;stroke:none!important}
   .act2{font:400 12px var(--mono);color:var(--vio-2);background:rgba(82,165,255,.06);border:1px solid var(--line-2);border-radius:8px;padding:8px 13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:border-color .2s,color .2s,transform .2s ease-out}
   .act2 .ico{width:15px;height:15px}
   .act2:hover{border-color:var(--vio);color:var(--text)}
@@ -2263,13 +2264,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   .pd-k div:nth-child(2)::before{animation-delay:-2.3s} .pd-k div:nth-child(3)::before{animation-delay:-4.6s}
   .pd-k b{min-width:26px;color:#FFB547;font:600 18px/1.1 var(--mono);text-shadow:0 0 8px rgba(255,181,71,.55)}
   .pd-k span{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8E929A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pd-iso{position:relative;border-radius:12px;padding:9px 10px 4px;background:#0B0D10;background-image:radial-gradient(rgba(90,176,255,.10) 1px,transparent 1.3px);background-size:14px 14px;
     box-shadow:0 0 0 5px #26282C,0 0 0 6px rgba(255,255,255,.07),inset 0 0 30px rgba(0,0,0,.9);margin:5px 6px 4px}
-  .pd-iso::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),radial-gradient(130% 120% at 30% 0%,rgba(255,255,255,.05),transparent 40%)}
-  .pd-iso h5{display:flex;justify-content:space-between;gap:8px;margin:0;font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7D828C}
-  .pd-iso h5 small{letter-spacing:0;text-transform:none;opacity:.7;font-weight:400}
-  .pd-iso .sdi{max-height:150px} .pd-iso .sbar:not(.off){cursor:pointer} .pd-iso .sbar:not(.off):hover{filter:brightness(1.25)}
-  .pd-iso .sdi .il{font-size:13px} .pd-iso .sdi .iv{font-size:16px}
   .sdi .sbar:not(.off){cursor:pointer} .sdi .sbar:not(.off):hover{filter:brightness(1.2)}
 
   /* ---------- STACK: el dashboard con la estética de la web (Mac clásico + Apple) ---------- */
@@ -2328,6 +2323,53 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   .sd-face span:last-child{font:600 9px var(--mono);letter-spacing:.16em;color:#6E727A;text-transform:uppercase;white-space:nowrap}
   @media (max-width:700px){ .sd-face{margin:20px -16px -24px;padding:11px 16px} #dlg .sd-isow{margin:8px 8px 28px} #dlg .sd-desc{padding-left:40px} }
   @media (prefers-reduced-motion:reduce){ .sd-face .led,.pd-k div::before{animation:none} }
+  /* ---------- STACK v2: logos, jaulas de capacidad, actividad del curso, enlaces y destacadas ---------- */
+  .sdi .cage polygon{fill:color-mix(in srgb,var(--bc) 5%,transparent);stroke:color-mix(in srgb,var(--bc) 55%,transparent);stroke-width:1;stroke-dasharray:3 3}
+  .sdi .ic{font:600 11px var(--mono);fill:color-mix(in srgb,var(--bc) 70%,#fff);opacity:.7;text-anchor:middle;dominant-baseline:central}
+  .sdi .dec{fill:var(--bc);opacity:.6}
+  .sdi .sbar.off .dec{opacity:.25}
+  .sd-isow h4 small{display:block;margin:4px 0 0;font-size:10px;opacity:.75}
+  #dlg .sd-gauge .rng{display:inline-block;width:max-content;margin-top:4px;font:600 10.5px var(--mono);color:#2A2B2F;background:rgba(0,0,0,.08);border-radius:4px;padding:2px 7px;box-shadow:inset 0 1px 1px rgba(0,0,0,.2)}
+  .sd .ml{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;color:color-mix(in srgb,var(--bc,var(--c)) 80%,#fff);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bc,var(--c)) 22%,#1B1C1F),color-mix(in srgb,var(--bc,var(--c)) 10%,#111214));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 2px rgba(0,0,0,.6)}
+  .sd .ml .ico{width:16px;height:16px}
+  .sd .ml.mono{font:700 10px var(--mono);letter-spacing:.02em;color:#2B2A26;background:linear-gradient(180deg,#E9E3D2,#CFC6AE);box-shadow:inset 0 -2px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(0,0,0,.5)}
+  #dlg .sd-mod header .ml{width:22px;height:22px;border-radius:6px} #dlg .sd-mod header .ml .ico{width:14px;height:14px}
+  .sd-mi{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 12px 0;font:500 10.5px var(--mono);color:#8E929A}
+  .sd-mi a{color:#FFB547;text-decoration:none;text-shadow:0 0 6px rgba(255,181,71,.45)} .sd-mi a:hover{text-decoration:underline}
+  .sd-mi .bl{display:flex;gap:4px}
+  .sd-mi .bl i{display:grid;place-items:center;width:19px;height:19px;border-radius:5px;color:var(--bc);background:color-mix(in srgb,var(--bc) 16%,#111214);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bc) 35%,transparent)}
+  .sd-mi .bl .ico{width:12px;height:12px}
+  /* actividad: matriz de LEDs con las 65 prácticas */
+  .sd-tl{display:flex;gap:10px;padding:14px;border-radius:14px;background:#131417;box-shadow:inset 0 1px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.05)}
+  .sd-tl .g{flex:var(--n) 1 0;min-width:0}
+  .sd-tl .cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;padding:5px;border-radius:6px;background:#0A0B0D;box-shadow:inset 0 1px 2px rgba(0,0,0,.9)}
+  .sd-tl .cells a{position:relative;display:block;height:22px;border-radius:2px;background:rgba(255,255,255,.055);transition:transform .15s}
+  .sd-tl .cells a.on{background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 85%,#fff),var(--bc));box-shadow:0 0 7px color-mix(in srgb,var(--bc) 70%,transparent);animation:skPop .45s both;animation-delay:calc(.3s + var(--k)*25ms)}
+  .sd-tl .cells a.st::after{content:"";position:absolute;left:50%;top:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#FFB547;box-shadow:0 0 4px #FFB547}
+  .sd-tl .cells a:hover,.sd-tl .cells a:focus-visible{transform:scaleY(1.2);outline:1px solid #fff;outline-offset:1px}
+  .sd-tl .gl{display:flex;align-items:center;gap:5px;margin-top:7px;font:500 10.5px var(--mono);color:#C7C9CE;min-width:0}
+  .sd-tl .gl .ico{width:13px;height:13px;color:var(--bc);flex:none} .sd-tl .gl b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sd-tl .gl em{margin-left:auto;font-style:normal;color:#FFB547}
+  .sd-tl .g.z .gl{opacity:.45} .sd-tl .g.z .gl em{color:#6E727A}
+  /* destacadas y enlaces */
+  .sd-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 18px}
+  .sd-his,.sd-lks{display:grid;gap:8px}
+  .sd-hi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;text-decoration:none;color:#E6E7EA;
+    background:linear-gradient(180deg,#202226,#1A1B1E);border-left:3px solid var(--bc);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px -14px rgba(0,0,0,.9);transition:transform .15s,box-shadow .2s}
+  .sd-hi:hover,.sd-hi:focus-visible{transform:translateX(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px color-mix(in srgb,var(--bc) 50%,transparent)}
+  .sd-hi .k{font:600 10.5px var(--mono);color:#2B2A26;padding:3px 7px 5px;border-radius:5px;background:linear-gradient(180deg,#F3E2B4,#DCC48A);box-shadow:inset 0 -2px 0 #B89F5E,inset 0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(0,0,0,.5)}
+  .sd-hi b{font:500 13.5px/1.35 var(--sans)} .sd-hi .lg .ico{width:16px;height:16px;color:var(--bc)}
+  .sd-lk{display:grid;grid-template-columns:auto minmax(0,1fr) 72px auto;align-items:center;gap:11px;padding:9px 12px;border:0;border-radius:10px;cursor:pointer;text-align:left;color:#E6E7EA;font:inherit;--c:var(--bc);
+    background:linear-gradient(180deg,#26282C,#1C1D20);box-shadow:inset 0 -3px 0 #111214,inset 0 1px 0 rgba(255,255,255,.08),0 4px 10px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+  .sd-lk:hover{box-shadow:inset 0 -3px 0 #111214,inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px color-mix(in srgb,var(--bc) 60%,transparent)} .sd-lk:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #111214}
+  .sd-lk b{display:grid;font:500 13.5px/1.3 var(--sans);min-width:0} .sd-lk b small{font:400 10px var(--mono);color:#7D828C}
+  #dlg .sd-lk .tube{margin:0}
+  .sd-lk .n{font:600 12px var(--mono);color:#FFB547;background:#0D0B07;padding:2px 7px;border-radius:4px;text-shadow:0 0 6px rgba(255,181,71,.6);box-shadow:inset 0 1px 2px rgba(0,0,0,.9)}
+  .sd-bl .h{align-items:center!important} .sd-bl .h .ml{width:24px;height:24px} .sd-bl .h b{flex:1;min-width:0}
+  .sd-bl .a{align-items:center} .sd-bl .a small{margin-left:auto;font:500 10.5px var(--mono);color:#7D828C}
+  @media (max-width:700px){ .sd-tl{flex-wrap:wrap;padding:10px} .sd-tl .g{flex:1 1 100%} .sd-tl .cells a{height:18px} .sd-two{grid-template-columns:minmax(0,1fr)} .sd-lk{grid-template-columns:auto minmax(0,1fr) 44px auto;gap:8px} }
+  @media (prefers-reduced-motion:reduce){ .sd-tl .cells a.on{animation:none} }
 </style>
 </head>
 <body>
@@ -3051,7 +3093,7 @@ const dlg=$("#dlg"); let curProj=null;
 function fillProject(p){ const lp=L(p);
   $("#dlg-path").textContent=t("projPath")+p.id;
   $("#dlg-status").innerHTML=pill(p.status);
-  $("#dlg-title").textContent=lp.title; { const ic=$("#dlg-ico"); if(ic){ ic.innerHTML=ICON(AU_ICON_P[p.area]||"server"); ic.style.setProperty("--c",prColor(p)); } }
+  $("#dlg-title").textContent=lp.title; { const ic=$("#dlg-ico"); if(ic){ ic.innerHTML=ICON(PLOGO[p.id]||AU_ICON_P[p.area]||"server"); ic.style.setProperty("--c",prColor(p)); } }
   $("#dlg-body").innerHTML=`<div class="diagram" id="dg"></div>
     <div class="dlg-grid">
       <div><h4>${t("problem")}</h4><p>${esc(lp.problem)}</p><h4>${t("did")}</h4><ul>${lp.did.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
@@ -3394,7 +3436,11 @@ const ICONS={
  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
 };
-const ICON=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
+/* logotipos reales: sprite externo /vendor/logos.svg (Simple Icons CC0 + Wazuh y Samba oficiales) */
+const LOGO_V="bac0fe1607", LOGOSET=new Set(["amazonec2", "apache", "aws", "cloudflare", "cloudflarepages", "dbeaver", "debian", "docker", "dovecot", "ffmpeg", "filezilla", "github", "letsencrypt", "linux", "mariadb", "microsoft", "minio", "moodle", "mysql", "nextcloud", "nginx", "nginxproxymanager", "odoo", "onlyoffice", "openssl", "openvpn", "pfsense", "php", "postgresql", "samba", "snort", "ubuntu", "vaultwarden", "virustotal", "wazuh", "windows", "wireguard", "wordpress", "xmpp"]);
+const LOGO=(n,cls="")=>`<svg class="ico logo${cls?" "+cls:""}" aria-hidden="true"><use href="/vendor/logos.svg?v=${LOGO_V}#${n}"/></svg>`;
+const PLOGO={sri:"ubuntu",samba:"samba",docker:"docker",aws:"aws",pfsense:"pfsense",wazuh:"wazuh"};
+const ICON=n=>LOGOSET.has(n)?LOGO(n):`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const tx=o=>typeof o==="string"?o:o[LANG];
 
 /* ---- cortinilla de transición ---- */
@@ -3455,7 +3501,7 @@ function fillProject(p){
   const lp=L(p), i=PROJECTS.indexOf(p), prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length], en=LANG==="en";
   $("#dlg-path").textContent=t("projPath")+p.id+".md"; document.querySelector("#dlg .dlg-head").dataset.file=p.id+".md";
   $("#dlg-status").innerHTML=pill(p.status)+`<span class="dmeta">${esc(p.host)} · ${PIP[p.id]} · ${esc(tx(PZONE[p.id]))}</span>`;
-  $("#dlg-title").textContent=lp.title; { const ic=$("#dlg-ico"); if(ic){ ic.innerHTML=ICON(AU_ICON_P[p.area]||"server"); ic.style.setProperty("--c",prColor(p)); } }
+  $("#dlg-title").textContent=lp.title; { const ic=$("#dlg-ico"); if(ic){ ic.innerHTML=ICON(PLOGO[p.id]||AU_ICON_P[p.area]||"server"); ic.style.setProperty("--c",prColor(p)); } }
   const cmds=(PCMD[p.id]||[]).map(c=>`<span class="pp">$</span> ${esc(c)}`).join("\n");
   $("#dlg-body").innerHTML=`<div class="diagram pj-diagram" id="dg"></div>
     <div class="pj-grid">
@@ -3528,9 +3574,9 @@ function drawPipe(){
   const commit=LIVE.commit?`${LIVE.commit.sha}`:(en?"main":"main");
   const st=[
     {ico:"browser",t:en?"Your browser":"Tu navegador",l1:"GET https://jasancho.com",l2:`TLS · ${httpVer()}`,hop:"t = 0"},
-    {ico:"dns",t:"DNS · Cloudflare",l1:"CNAME → jasancho.pages.dev",l2:"anycast · IPv4 + IPv6",hop:T?`DNS ${ms(T.dns)}`:"DNS"},
-    {ico:"globe",t:"Cloudflare Pages",l1:en?"edge CDN · TLS 1.3":"CDN en el borde · TLS 1.3",l2:en?"security headers A+":"cabeceras de seguridad A+",hop:T?`${en?"wait":"espera"} ${ms(T.ttfb)}`:"TLS"},
-    {ico:"git",t:en?"Repository":"Repositorio",l1:"jasanchoselma/Portfolio",l2:`git push → ${commit}`,hop:"200 OK"}
+    {ico:"cloudflare",t:"DNS · Cloudflare",l1:"CNAME → jasancho.pages.dev",l2:"anycast · IPv4 + IPv6",hop:T?`DNS ${ms(T.dns)}`:"DNS"},
+    {ico:"cloudflarepages",t:"Cloudflare Pages",l1:en?"edge CDN · TLS 1.3":"CDN en el borde · TLS 1.3",l2:en?"security headers A+":"cabeceras de seguridad A+",hop:T?`${en?"wait":"espera"} ${ms(T.ttfb)}`:"TLS"},
+    {ico:"github",t:en?"Repository":"Repositorio",l1:"jasanchoselma/Portfolio",l2:`git push → ${commit}`,hop:"200 OK"}
   ];
   J.innerHTML=`<div class="dj-head"><span>${en?"your request's journey":"ruta de tu petición"}</span><span class="dj-state" id="dj-state">GET / · HTTPS</span></div>
     <div class="dj-track"><div class="dj-line"><i class="dj-pkt" id="dj-pkt"></i></div>${st.map((s,i)=>`<div class="dj-st" data-i="${i}"><div class="dj-ico">${ICON(s.ico)}</div><b>${esc(s.t)}</b><span>${esc(s.l1)}</span><span class="dim">${esc(s.l2)}</span><em class="dj-hop">${esc(s.hop)}</em></div>`).join("")}</div>
@@ -3656,13 +3702,13 @@ $("#viewer").addEventListener("click",e=>{ if(e.target===$("#viewer")) $("#viewe
 
 /* ---- stack ---- */
 const STACK=[
- {k:"sys",icon:"server",color:"#52A5FF",path:"/etc",name:{es:"Sistemas y directorio",en:"Systems and directory"},items:["Ubuntu Server","Debian","Windows Server 2025","Windows 11","Samba 4 AD DC","Active Directory · GPO","RSAT","NPS (RADIUS)","RAID 1 · mdadm","Clonezilla"],use:["samba","pfsense"]},
- {k:"net",icon:"network",color:"#5EC8F2",path:"/net",name:{es:"Redes y perímetro",en:"Networking and perimeter"},items:["pfSense",{es:"Zonas WAN · LAN · DMZ",en:"WAN · LAN · DMZ zones"},"SNAT · DNAT","nftables",{es:"DHCP + DDNS",en:"DHCP + DDNS"},{es:"DHCP en 2 VLAN",en:"DHCP on 2 VLANs"},{es:"Squid · proxy transparente",en:"Squid · transparent proxy"},"SquidGuard",{es:"Proxy inverso Nginx",en:"Nginx reverse proxy"}],use:["pfsense","sri","samba"]},
- {k:"ctr",icon:"box",color:"#6FA8FF",path:"/var/lib/docker",name:{es:"Contenedores",en:"Containers"},items:["Docker","Docker Compose","Nginx Proxy Manager","Nextcloud","OnlyOffice","Odoo","Mailcow","WordPress","Moodle","LAMP"],use:["docker","aws"]},
- {k:"srv",icon:"globe",color:"#4FE0A6",path:"/srv",name:{es:"Servicios de red",en:"Network services"},items:[{es:"Apache con HTTPS",en:"Apache with HTTPS"},{es:"Nginx con HTTPS",en:"Nginx with HTTPS"},"Let's Encrypt · Certbot","Postfix · Dovecot","Carbonio","Ejabberd (XMPP)","SFTP · FTPS",{es:"Streaming Icecast · RTMP",en:"Icecast · RTMP streaming"}],use:["sri","aws","samba"]},
- {k:"sec",icon:"shield",color:"#FF5C7A",path:"/sec",name:{es:"Seguridad y accesos",en:"Security and access"},items:["OpenVPN + RADIUS","WireGuard",{es:"PKI propia · SSL Bump",en:"Own PKI · SSL Bump"},"Teleport · MFA","Vaultwarden","MinIO Object Lock","Kopia · Duplicity","Cloudflare Turnstile","CSP · HSTS"],use:["pfsense","docker","aws"]},
- {k:"soc",icon:"alert",color:"#B48CFF",path:"/var/ossec",name:{es:"SIEM y detección",en:"SIEM and detection"},items:[{es:"Wazuh (SIEM)",en:"Wazuh (SIEM)"},{es:"Agentes Linux y Windows",en:"Linux and Windows agents"},"Suricata IDS",{es:"Reglas Snort · Emerging Threats",en:"Snort · Emerging Threats rules"},{es:"Integridad de archivos (FIM)",en:"File integrity (FIM)"},"YARA · Valhalla","VirusTotal API",{es:"Respuesta activa · iptables",en:"Active response · iptables"},"Nmap"],use:["wazuh","pfsense"]},
- {k:"cld",icon:"cloud",color:"#FFC56B",path:"/cloud",name:{es:"Cloud y datos",en:"Cloud and data"},items:["AWS EC2","Security Groups","Cloudflare DNS · Pages · Workers","MySQL","PostgreSQL","MariaDB","DBeaver · pgAdmin",{es:"GLPI (inventario)",en:"GLPI (inventory)"}],use:["aws","docker"]}
+ {k:"sys",icon:"linux",color:"#52A5FF",path:"/etc",name:{es:"Sistemas y directorio",en:"Systems and directory"},items:["Ubuntu Server","Debian","Windows Server 2025","Windows 11","Samba 4 AD DC","Active Directory · GPO","RSAT","NPS (RADIUS)","RAID 1 · mdadm","Clonezilla"],use:["samba","pfsense"]},
+ {k:"net",icon:"pfsense",color:"#5EC8F2",path:"/net",name:{es:"Redes y perímetro",en:"Networking and perimeter"},items:["pfSense",{es:"Zonas WAN · LAN · DMZ",en:"WAN · LAN · DMZ zones"},"SNAT · DNAT","nftables",{es:"DHCP + DDNS",en:"DHCP + DDNS"},{es:"DHCP en 2 VLAN",en:"DHCP on 2 VLANs"},{es:"Squid · proxy transparente",en:"Squid · transparent proxy"},"SquidGuard",{es:"Proxy inverso Nginx",en:"Nginx reverse proxy"}],use:["pfsense","sri","samba"]},
+ {k:"ctr",icon:"docker",color:"#6FA8FF",path:"/var/lib/docker",name:{es:"Contenedores",en:"Containers"},items:["Docker","Docker Compose","Nginx Proxy Manager","Nextcloud","OnlyOffice","Odoo","Mailcow","WordPress","Moodle","LAMP"],use:["docker","aws"]},
+ {k:"srv",icon:"nginx",color:"#4FE0A6",path:"/srv",name:{es:"Servicios de red",en:"Network services"},items:[{es:"Apache con HTTPS",en:"Apache with HTTPS"},{es:"Nginx con HTTPS",en:"Nginx with HTTPS"},"Let's Encrypt · Certbot","Postfix · Dovecot","Carbonio","Ejabberd (XMPP)","SFTP · FTPS",{es:"Streaming Icecast · RTMP",en:"Icecast · RTMP streaming"}],use:["sri","aws","samba"]},
+ {k:"sec",icon:"openvpn",color:"#FF5C7A",path:"/sec",name:{es:"Seguridad y accesos",en:"Security and access"},items:["OpenVPN + RADIUS","WireGuard",{es:"PKI propia · SSL Bump",en:"Own PKI · SSL Bump"},"Teleport · MFA","Vaultwarden","MinIO Object Lock","Kopia · Duplicity","Cloudflare Turnstile","CSP · HSTS"],use:["pfsense","docker","aws"]},
+ {k:"soc",icon:"wazuh",color:"#B48CFF",path:"/var/ossec",name:{es:"SIEM y detección",en:"SIEM and detection"},items:[{es:"Wazuh (SIEM)",en:"Wazuh (SIEM)"},{es:"Agentes Linux y Windows",en:"Linux and Windows agents"},"Suricata IDS",{es:"Reglas Snort · Emerging Threats",en:"Snort · Emerging Threats rules"},{es:"Integridad de archivos (FIM)",en:"File integrity (FIM)"},"YARA · Valhalla","VirusTotal API",{es:"Respuesta activa · iptables",en:"Active response · iptables"},"Nmap"],use:["wazuh","pfsense"]},
+ {k:"cld",icon:"aws",color:"#FFC56B",path:"/cloud",name:{es:"Cloud y datos",en:"Cloud and data"},items:["AWS EC2","Security Groups","Cloudflare DNS · Pages · Workers","MySQL","PostgreSQL","MariaDB","DBeaver · pgAdmin",{es:"GLPI (inventario)",en:"GLPI (inventory)"}],use:["aws","docker"]}
 ];
 function renderStack(){
   const box=$("#stk"); if(!box) return; const en=LANG==="en";
@@ -4021,7 +4067,7 @@ function prShow(i,force){
   document.querySelectorAll("#pr-iso .floor-svg path").forEach(n=>n.classList.toggle("on",+n.dataset.i===i));
   panel.style.setProperty("--c",c);
   panel.innerHTML=`<div class="scp">
-    <div class="scp-top"><span class="scp-ico">${ICON(AU_ICON_P[p.area]||"server")}</span><div><small>rack-0${i+1} · ${esc(p.host)}</small><small>${esc(PIP[p.id]||"")} · ${esc(tx(PZONE[p.id]||""))}</small></div>${pill(p.status)}</div>
+    <div class="scp-top"><span class="scp-ico">${ICON(PLOGO[p.id]||AU_ICON_P[p.area]||"server")}</span><div><small>rack-0${i+1} · ${esc(p.host)}</small><small>${esc(PIP[p.id]||"")} · ${esc(tx(PZONE[p.id]||""))}</small></div>${pill(p.status)}</div>
     <h3>${esc(lp.title)}</h3>
     <p>${esc(lp.short)}.</p>
     <p style="color:var(--muted);font-size:13.5px">${esc(lp.problem)}</p>
@@ -4280,25 +4326,23 @@ function blkStats(p){
 }
 function blkDash(p){
   const B = blkStats(p), en = LANG === "en", tot = B.n;
-  const rows = B.used.map(r => ({ ...r, tip: `${r.name}: ${r.n}/${tot} ${en ? "practicals" : "prácticas"}` }));
   return `<div class="pd"><div class="pd-row">${liquidGauge(B.n, PRAC_N, "lq-p")}
       <div class="pd-k"><div><b>${B.n}</b><span>${en ? "practicals" : "prácticas"}</span></div><div><b>${B.stars}</b><span>${en ? "highlights" : "destacadas"}</span></div><div><b>${B.mods}</b><span>${en ? "modules" : "módulos"}</span></div></div></div>
-    <div class="pd-iso"><h5>// ${en ? "stack it runs on" : "stack que usa"}<small>${en ? "tap a bar" : "pulsa una barra"}</small></h5>${isoBars(rows, en ? "Stack servers used" : "Servidores del stack que usa", "s", 1.25)}</div></div>`;
+    </div>`;
 }
 function prShow(i, fly = true, hoverOnly = false){
   prSel = i; const p = PROJECTS[i]; if(!p) return; const lp = L(p), c = prColor(p), en = LANG === "en", panel = $("#pr-panel"); if(!panel) return;
   panel.style.setProperty("--c", c);
   panel.innerHTML = `<div class="scp">
-    <div class="scp-top"><span class="scp-ico">${ICON(AU_ICON_P[p.area] || "server")}</span><div class="scp-plate"><small><b>RACK-0${i + 1}</b> · ${esc(p.host)}</small><small>${esc(PIP[p.id] || "")} · ${esc(tx(PZONE[p.id] || ""))}</small></div>${pill(p.status)}</div>
+    <div class="scp-top"><span class="scp-ico">${ICON(PLOGO[p.id] || AU_ICON_P[p.area] || "server")}</span><div class="scp-plate"><small><b>RACK-0${i + 1}</b> · ${esc(p.host)}</small><small>${esc(PIP[p.id] || "")} · ${esc(tx(PZONE[p.id] || ""))}</small></div>${pill(p.status)}</div>
     <h3>${esc(lp.title)}</h3><p>${esc(lp.short)}.</p>
-    ${p.page ? blkDash(p) : `<p class="scp-sub">${esc(lp.problem)}</p>`}
+    <p class="scp-sub">${esc(lp.problem)}</p>${p.page ? blkDash(p) : ""}
     <div class="scp-chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
     <div class="scp-act"><button type="button" class="btn primary" id="pr-open">${en ? "Open file" : "Abrir ficha"} →</button>${p.page ? `<a class="btn scp-all" href="${p.page}">${en ? `All ${p.n}` : `Las ${p.n}`} ${en ? "practicals" : "prácticas"} ↗</a>` : ""}${p.doc ? `<a class="btn scp-doc" href="${p.doc}" target="_blank" rel="noopener" title="${en ? "Documentation (PDF)" : "Documentación (PDF)"}" aria-label="${en ? "Documentation (PDF)" : "Documentación (PDF)"}">${ICON("file")}</a>` : ""}
       <span class="scp-n"><b>${String(i + 1).padStart(2, "0")}</b>/${String(PROJECTS.length).padStart(2, "0")}</span>
       <button type="button" class="scp-nav" id="pr-prev" aria-label="${en ? "Previous" : "Anterior"}">${ARW_L}</button><button type="button" class="scp-nav" id="pr-next" aria-label="${en ? "Next" : "Siguiente"}">${ARW_R}</button></div>
     <div class="scp-face" aria-hidden="true"><i class="led"></i><i class="led a"></i><span class="scp-vent"></span><span class="scp-badge">JASANCHO · ${esc(p.area || "")}</span></div></div>`;
   $("#pr-open").onclick = () => openProject(p);
-  panel.querySelectorAll(".pd-iso .sbar").forEach(g => g.onclick = () => openStack(+g.dataset.s));
   $("#pr-prev").onclick = () => prShow((i - 1 + PROJECTS.length) % PROJECTS.length);
   $("#pr-next").onclick = () => prShow((i + 1) % PROJECTS.length);
   const lab = LABX(); if(lab && lab.pr && !hoverOnly) lab.pr.select(i, fly);
@@ -4420,22 +4464,22 @@ let curStk = null, stkFocus = false;
 const ISO = (x, y, z, u) => [(x - y) * .866 * u, (x + y) * .5 * u - z * u];
 const pts = a => a.map(q => q.map(v => v.toFixed(1)).join(",")).join(" ");
 function isoChart(S){ const en = LANG === "en";
-  return isoBars(S.per.map(({ p, n, tot }) => ({ id: p.id, lab: p.host, col: prColor(p), n, tip: `${L(p).title}: ${n}/${tot} ${en ? "practicals" : "prácticas"}` })), en ? "Practicals per block" : "Prácticas por bloque", "b"); }
+  return isoBars(S.per.map(({ p, n, tot }) => ({ id: p.id, lab: p.host, col: prColor(p), n, cap: tot, logo: PLOGO[p.id], tip: `${L(p).title}: ${n}/${tot} ${en ? "practicals" : "prácticas"}` })), en ? "Practicals per block, out of each block's total" : "Prácticas por bloque, sobre el total de cada bloque", "b"); }
+/* barras isométricas: sólida = prácticas donde aparece; jaula de alambre = total del bloque; logo calcado en el suelo */
 function isoBars(rows, aria, key, hm = 2.6){
-  const u = 34, gap = 1.55, max = Math.max(1, ...rows.map(x => x.n));
-  const P2 = (x, y, z) => ISO(x, y, z, u);
+  const u = 34, gap = 1.55, max = Math.max(1, ...rows.map(x => Math.max(x.n, x.cap || 0)));
+  const P2 = (x, y, z) => ISO(x, y, z, u), F = q => q.map(v => v.toFixed(1)).join(",");
   let all = [];
-  const bars = rows.map(({ id, lab, col, n, tip }, k) => {
-    const x = k * gap, h = n ? .35 + n / max * hm : 0;
-    const top = [P2(x, 0, h), P2(x + 1, 0, h), P2(x + 1, 1, h), P2(x, 1, h)];
-    const left = [P2(x, 1, 0), P2(x + 1, 1, 0), P2(x + 1, 1, h), P2(x, 1, h)];
-    const right = [P2(x + 1, 0, 0), P2(x + 1, 1, 0), P2(x + 1, 1, h), P2(x + 1, 0, h)];
-    all.push(...top, ...left, ...right, P2(x + .5, 3.1, 0));
-    const c = P2(x + .5, .5, h), tm = `matrix(.866,.5,-.866,.5,${c[0].toFixed(1)},${c[1].toFixed(1)})`;
-    const lb = P2(x + .5, 3.05, 0), lm = `matrix(.866,-.5,.866,.5,${lb[0].toFixed(1)},${lb[1].toFixed(1)})`;
-    return n
-      ? `<g class="sbar" data-${key}="${id}" style="--bc:${col};--d:${k}"><title>${esc(tip)}</title><polygon class="l" points="${pts(left)}"/><polygon class="r" points="${pts(right)}"/><polygon class="t" points="${pts(top)}"/><text transform="${tm}" class="iv">${n}</text><text transform="${lm}" class="il">${esc(lab)}</text></g>`
-      : `<g class="sbar off" data-${key}="${id}" style="--bc:${col};--d:${k}"><title>${esc(tip)}</title><polygon class="t" points="${pts(top)}"/><text transform="${lm}" class="il">${esc(lab)}</text></g>`;
+  const box = (x, h) => ({ top: [P2(x, 0, h), P2(x + 1, 0, h), P2(x + 1, 1, h), P2(x, 1, h)], left: [P2(x, 1, 0), P2(x + 1, 1, 0), P2(x + 1, 1, h), P2(x, 1, h)], right: [P2(x + 1, 0, 0), P2(x + 1, 1, 0), P2(x + 1, 1, h), P2(x + 1, 0, h)] });
+  const bars = rows.map(({ id, lab, col, n, cap, logo, tip }, k) => {
+    const x = k * gap, h = n ? .3 + n / max * hm : 0, ch = cap ? .3 + cap / max * hm : 0, b = box(x, h), cb = box(x, ch);
+    all.push(...b.top, ...cb.top, ...b.left, ...b.right, P2(x + .5, 3.1, 0));
+    const c = P2(x + .5, .5, h), tm = `matrix(.866,.5,-.866,.5,${F(c)})`;
+    const lb = P2(x + .5, 3.05, 0), lm = `matrix(.866,-.5,.866,.5,${F(lb)})`;
+    const lg = P2(x + .5, 1.95, 0), lgm = `matrix(.866,.5,-.866,.5,${F(lg)})`;
+    const cage = cap && cap > n ? `<g class="cage"><polygon points="${pts(cb.left)}"/><polygon points="${pts(cb.right)}"/><polygon points="${pts(cb.top)}"/></g><text transform="matrix(.866,.5,-.866,.5,${F(P2(x + .5, .5, ch))})" class="ic">${cap}</text>` : "";
+    const decal = logo ? `<use href="/vendor/logos.svg?v=${LOGO_V}#${logo}" x="-9" y="-9" width="18" height="18" transform="${lgm}" class="dec"/>` : "";
+    return `<g class="sbar${n ? "" : " off"}" data-${key}="${id}" style="--bc:${col};--d:${k}"><title>${esc(tip)}</title>${decal}${cage}${n ? `<polygon class="l" points="${pts(b.left)}"/><polygon class="r" points="${pts(b.right)}"/><polygon class="t" points="${pts(b.top)}"/><text transform="${tm}" class="iv">${n}</text>` : `<polygon class="t" points="${pts(b.top)}"/>`}<text transform="${lm}" class="il">${esc(lab)}</text></g>`;
   }).join("");
   const W = (rows.length - 1) * gap + 1;
   const fl = [P2(-.4, -.4, 0), P2(W + .4, -.4, 0), P2(W + .4, 3.4, 0), P2(-.4, 3.4, 0)]; all.push(...fl);
@@ -4450,6 +4494,16 @@ function liquidGauge(n, tot, cid = "lq-c"){
     <circle cx="60" cy="60" r="57" class="lq-ring"/><g clip-path="url(#${cid})"><rect width="120" height="120" class="lq-bg"/><g class="lq-lv"><path class="lq-w2" d="${w}"/><path class="lq-w1" d="${w}"/></g><circle class="lq-b" cx="38" cy="96" r="2.4"/><circle class="lq-b b2" cx="74" cy="102" r="1.6"/><circle class="lq-b b3" cx="58" cy="100" r="2"/></g></svg>
     <div class="lq-t"><b>${Math.round(p * 100)}<small>%</small></b><span>${n}/${tot}</span></div></div>`;
 }
+/* logo real de cada módulo del stack (si la tecnología no tiene logo libre, monograma en tecla) */
+const MOD_LOGO = [[/nginx proxy manager/i, "nginxproxymanager"], [/ubuntu/i, "ubuntu"], [/debian/i, "debian"], [/windows/i, "windows"], [/samba/i, "samba"],
+  [/active directory|rsat|nps/i, "microsoft"], [/raid|nftables|iptables|agent/i, "linux"], [/pfsense|wan|snat/i, "pfsense"], [/nginx/i, "nginx"], [/docker/i, "docker"],
+  [/nextcloud/i, "nextcloud"], [/onlyoffice/i, "onlyoffice"], [/odoo/i, "odoo"], [/wordpress/i, "wordpress"], [/moodle/i, "moodle"], [/lamp|apache/i, "apache"],
+  [/let's encrypt/i, "letsencrypt"], [/dovecot|postfix/i, "dovecot"], [/xmpp|ejabberd/i, "xmpp"], [/sftp|ftps/i, "filezilla"], [/icecast|rtmp/i, "ffmpeg"],
+  [/openvpn/i, "openvpn"], [/wireguard/i, "wireguard"], [/pki|ssl bump/i, "openssl"], [/vaultwarden/i, "vaultwarden"], [/minio/i, "minio"], [/cloudflare/i, "cloudflare"],
+  [/wazuh|fim|integridad|file integrity/i, "wazuh"], [/snort/i, "snort"], [/virustotal|yara/i, "virustotal"], [/ec2/i, "amazonec2"], [/security groups/i, "aws"],
+  [/mysql/i, "mysql"], [/postgresql/i, "postgresql"], [/mariadb/i, "mariadb"], [/dbeaver/i, "dbeaver"]];
+const modLogo = t => { const r = MOD_LOGO.find(([re]) => re.test(t)); return r ? `<span class="ml">${LOGO(r[1])}</span>` : `<span class="ml mono">${esc(t.replace(/[^A-Za-zÀ-ÿ ]/g, " ").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</span>`; };
+const PRAC_ORDER = Object.keys(PRAC).filter(c => c !== "EXTRA");
 function fillStack(i){
   curStk = i; curProj = null; const S = stkStats(i), c = S.c, en = LANG === "en";
   dlg.classList.add("stkd");
@@ -4457,21 +4511,38 @@ function fillStack(i){
   $("#dlg-status").innerHTML = `<span class="pill ok">online</span><span class="dmeta">SRV-0${i + 1} · ${esc(c.path)} · ${c.items.length} ${en ? "modules" : "módulos"}</span>`;
   $("#dlg-title").textContent = c.name[LANG];
   { const ic = $("#dlg-ico"); if(ic){ ic.innerHTML = ICON(c.icon); ic.style.setProperty("--c", c.color); } }
-  const maxM = Math.max(1, ...S.ev.map(a => a.length)), prev = (i - 1 + STACK.length) % STACK.length, next = (i + 1) % STACK.length;
+  const maxM = Math.max(1, ...S.ev.map(a => a.length)), prev = (i - 1 + STACK.length) % STACK.length, next = (i + 1) % STACK.length, on = new Set(S.codes);
+  const bOf = x => PRAC[x] && P(PRAC[x][0]);
   const chip = x => { const r = PRAC[x], bc = r ? prColor(P(r[0])) : "var(--c)"; return `<a href="${pracUrl(x)}" style="--bc:${bc}" title="${esc(pracT(x))}"${r && r[3] ? ' class="st"' : ""}>${x === "EXTRA" ? (en ? "own project" : "proyecto propio") : x}</a>`; };
-  const mods = c.items.map((it, j) => { const ev = S.ev[j] || [], bl = [...new Set(ev.map(x => PRAC[x] && PRAC[x][0]).filter(Boolean))];
+  /* módulos: ventana con logo real, vúmetro, debut y bloques */
+  const mods = c.items.map((it, j) => { const ev = S.ev[j] || [], bl = [...new Set(ev.map(x => PRAC[x] && PRAC[x][0]).filter(Boolean))], name = tx(it);
+    const first = PRAC_ORDER.find(x => ev.includes(x)) || (ev.includes("EXTRA") ? "EXTRA" : null);
     return `<article class="sd-mod" style="--j:${j};--f:${(ev.length / maxM).toFixed(3)}" data-bl="${bl.join(" ")}">
-      <header><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M12 3l8 4.5-8 4.5-8-4.5z"/><path class="l" d="M4 7.5l8 4.5v9l-8-4.5z"/><path class="r" d="M20 7.5l-8 4.5v9l8-4.5z"/></svg><b>${esc(tx(it))}</b><span class="n">${ev.length}</span></header>
+      <header>${modLogo(name)}<b>${esc(name)}</b><span class="n">${String(ev.length).padStart(2, "0")}</span></header>
+      <div class="sd-mi"><span>${first ? `${en ? "first used" : "debut"} <a href="${pracUrl(first)}">${first === "EXTRA" ? (en ? "own project" : "proyecto propio") : first}</a>` : (en ? "personal lab" : "laboratorio propio")}</span><span class="bl">${bl.map(b => `<i style="--bc:${prColor(P(b))}" title="${esc(P(b).host)}">${LOGO(PLOGO[b])}</i>`).join("")}</span></div>
       <div class="tube"><i></i></div>
-      <div class="cds">${ev.slice(0, 6).map(chip).join("")}${ev.length > 6 ? `<button type="button" class="mo" aria-expanded="false">+${ev.length - 6}</button><span class="xtra" hidden>${ev.slice(6).map(chip).join("")}</span>` : ""}${ev.length ? "" : `<em>${en ? "personal lab" : "laboratorio propio"}</em>`}</div></article>`; }).join("");
+      <div class="cds">${ev.slice(0, 6).map(chip).join("")}${ev.length > 6 ? `<button type="button" class="mo" aria-expanded="false">+${ev.length - 6}</button><span class="xtra" hidden>${ev.slice(6).map(chip).join("")}</span>` : ""}</div></article>`; }).join("");
+  /* actividad: las 65 prácticas del curso en orden, encendidas donde aparece */
+  const groups = PROJECTS.map(p => ({ p, cs: PRAC_ORDER.filter(x => PRAC[x][0] === p.id) })).filter(g => g.cs.length);
+  const tl = groups.map(({ p, cs }) => { const n = cs.filter(x => on.has(x)).length;
+    return `<div class="g${n ? "" : " z"}" style="--bc:${prColor(p)};--n:${cs.length}"><div class="cells">${cs.map((x, k) => `<a href="${pracUrl(x)}" class="${on.has(x) ? "on" : ""}${PRAC[x][3] ? " st" : ""}" style="--k:${k}" title="${x} · ${esc(pracT(x))}" aria-label="${x} · ${esc(pracT(x))}"></a>`).join("")}</div>
+      <span class="gl">${LOGO(PLOGO[p.id])}<b>${esc(p.host)}</b><em>${n}/${cs.length}</em></span></div>`; }).join("");
+  /* servidores con los que comparte prácticas */
+  const links = STACK.map((o, j) => { if(j === i) return null; const oc = new Set((STACK_EV[o.k] || []).flat()); const sh = S.codes.filter(x => x !== "EXTRA" && oc.has(x)).length; return sh ? { o, j, sh } : null; })
+    .filter(Boolean).sort((a, b) => b.sh - a.sh);
+  const maxSh = Math.max(1, ...links.map(l => l.sh));
+  const lk = links.map(({ o, j, sh }) => `<button type="button" class="sd-lk" data-s="${j}" style="--bc:${o.color};--f:${(sh / maxSh).toFixed(3)}"><span class="ml">${ICON(o.icon)}</span><b>${esc(o.name[LANG])}<small>${o.path}</small></b><span class="tube"><i></i></span><span class="n">${sh}</span></button>`).join("");
+  /* prácticas destacadas donde aparece, con su título */
+  const hi = S.codes.filter(x => PRAC[x] && PRAC[x][3]).map(x => { const b = bOf(x); return `<a class="sd-hi" href="${pracUrl(x)}" style="--bc:${prColor(b)}"><span class="k">${x === "EXTRA" ? "EXTRA" : x}</span><b>${esc(pracT(x))}</b><span class="lg">${LOGO(PLOGO[b.id])}</span></a>`; }).join("");
   const blocks = S.per.filter(x => x.n).sort((a, b) => b.n - a.n).map(({ p, n, tot }) => `<div class="sd-bl" style="--bc:${prColor(p)};--f:${(n / tot).toFixed(3)}" data-b="${p.id}">
-      <div class="h"><b>${esc(L(p).title)}</b><span>${n}<small>/${tot}</small></span></div><div class="tube"><i></i></div>
-      <div class="a"><button type="button" data-p="${p.id}">${en ? "File" : "Ficha"}</button><a href="${p.page}">${en ? "Practicals" : "Prácticas"} ↗</a></div></div>`).join("");
+      <div class="h"><span class="ml">${LOGO(PLOGO[p.id])}</span><b>${esc(L(p).title)}</b><span>${n}<small>/${tot}</small></span></div><div class="tube"><i></i></div>
+      <div class="a"><button type="button" data-p="${p.id}">${en ? "File" : "Ficha"}</button><a href="${p.page}">${en ? "Practicals" : "Prácticas"} ↗</a><small>${Math.round(n / tot * 100)}% ${en ? "of the block" : "del bloque"}</small></div></div>`).join("");
+  const firstAll = PRAC_ORDER.find(x => on.has(x)), lastAll = [...PRAC_ORDER].reverse().find(x => on.has(x));
   $("#dlg-body").innerHTML = `<div class="sd" style="--c:${c.color}">
     <section class="sd-hero">
-      <div class="sd-isow"><h4>// ${en ? "where I used it" : "dónde lo he usado"}</h4>${isoChart(S)}</div>
+      <div class="sd-isow"><h4>// ${en ? "where I used it" : "dónde lo he usado"}<small>${en ? "solid: practicals using it · wireframe: block total" : "sólido: prácticas donde aparece · alambre: total del bloque"}</small></h4>${isoChart(S)}</div>
       <div class="sd-side">
-        <div class="sd-gauge">${liquidGauge(S.n, PRAC_N)}<p><b>${en ? "Course coverage" : "Cobertura del curso"}</b><span>${en ? `Appears in ${S.n} of the ${PRAC_N} practicals${S.own ? ", plus my own project" : ""}.` : `Aparece en ${S.n} de las ${PRAC_N} prácticas${S.own ? ", más mi proyecto propio" : ""}.`}</span></p></div>
+        <div class="sd-gauge">${liquidGauge(S.n, PRAC_N)}<p><b>${en ? "Course coverage" : "Cobertura del curso"}</b><span>${en ? `Appears in ${S.n} of the ${PRAC_N} practicals${S.own ? ", plus my own project" : ""}.` : `Aparece en ${S.n} de las ${PRAC_N} prácticas${S.own ? ", más mi proyecto propio" : ""}.`}</span>${firstAll ? `<span class="rng">${firstAll} → ${lastAll}</span>` : ""}</p></div>
         <div class="sd-kpis">
           <div style="--k:0"><b>${c.items.length}</b><span>${en ? "modules" : "módulos"}</span></div>
           <div style="--k:1"><b>${S.n}</b><span>${en ? "practicals" : "prácticas"}</span></div>
@@ -4481,7 +4552,12 @@ function fillStack(i){
       </div>
     </section>
     <p class="sd-desc">${esc(STACK_DESC[c.k][LANG])}</p>
+    <section class="sd-sec"><h4>// ${en ? "activity across the course" : "actividad a lo largo del curso"} <small>${en ? `each cell is a practical, in order · ${PRAC_N} in total` : `cada celda es una práctica, en orden · ${PRAC_N} en total`}</small></h4><div class="sd-tl">${tl}</div></section>
     <section class="sd-sec"><h4>// ${en ? "modules" : "módulos"} <small>${en ? "each code opens the practical" : "cada código abre la práctica"}</small></h4><div class="sd-mods">${mods}</div></section>
+    <div class="sd-two">
+      ${hi ? `<section class="sd-sec"><h4>// ${en ? "highlighted practicals" : "prácticas destacadas"}</h4><div class="sd-his">${hi}</div></section>` : ""}
+      ${lk ? `<section class="sd-sec"><h4>// ${en ? "shares practicals with" : "comparte prácticas con"}</h4><div class="sd-lks">${lk}</div></section>` : ""}
+    </div>
     <section class="sd-sec"><h4>// ${en ? "blocks that use it" : "bloques donde aparece"}</h4><div class="sd-bls">${blocks}</div></section>
     <nav class="pj-nav" aria-label="${en ? "Other servers" : "Otros servidores"}">
       <button type="button" data-s="${prev}"><small>← ${en ? "previous" : "anterior"}</small>${esc(STACK[prev].name[LANG])}</button>
@@ -4489,7 +4565,7 @@ function fillStack(i){
     </nav>
     <div class="sd-face" aria-hidden="true"><i class="led"></i><i class="led a"></i><span class="sd-vent"></span><span>JASANCHO SYSTEM/87 · SRV-0${i + 1}</span></div></div>`;
   const body = $("#dlg-body"), iso = body.querySelector(".sdi");
-  body.querySelectorAll(".pj-nav [data-s]").forEach(b => b.onclick = () => openStack(+b.dataset.s));
+  body.querySelectorAll(".pj-nav [data-s], .sd-lk").forEach(b => b.onclick = () => openStack(+b.dataset.s));
   iso.querySelectorAll(".sbar:not(.off)").forEach(g => g.onclick = () => openProject(P(g.dataset.b)));
   body.querySelectorAll("[data-p]").forEach(b => b.onclick = () => openProject(P(b.dataset.p)));
   body.querySelectorAll(".mo").forEach(b => b.onclick = () => { const x = b.nextElementSibling, o = b.getAttribute("aria-expanded") === "true"; x.hidden = o; b.setAttribute("aria-expanded", !o); b.textContent = o ? "+" + x.children.length : "−"; });
