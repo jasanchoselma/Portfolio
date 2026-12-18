@@ -17,10 +17,10 @@
 <link rel="canonical" href="https://jasancho.com/practicas/docker/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/practicas/p.css?v=a88a1e3b30">
-<script src="/practicas/p.js?v=a88a1e3b30"></script>
+<link rel="stylesheet" href="/practicas/p.css?v=3472a742b9">
+<script src="/practicas/p.js?v=3472a742b9"></script>
 </head>
-<body style="--c:#6FA8FF">
+<body style="--c:#6FA8FF" data-slug="docker">
 <header class="top">
   <a class="back" href="/#proyectos">← jasancho.com</a>
   <nav class="crumbs" aria-label="breadcrumb"><a href="/practicas/">/practicas</a><span>/docker</span></nav>
@@ -55,249 +55,448 @@
   <div class="chips" role="group" aria-label="Filtrar por tecnología"><button type="button" class="chip" data-t="Docker Compose">Docker Compose</button><button type="button" class="chip" data-t="NGINX">NGINX</button><button type="button" class="chip" data-t="Docker">Docker</button><button type="button" class="chip" data-t="Apache">Apache</button><button type="button" class="chip" data-t="DNS">DNS</button><button type="button" class="chip" data-t="Dockerfile">Dockerfile</button><button type="button" class="chip" data-t="MariaDB">MariaDB</button><button type="button" class="chip" data-t="MySQL">MySQL</button><button type="button" class="chip" data-t="Nextcloud">Nextcloud</button><button type="button" class="chip" data-t="PostgreSQL">PostgreSQL</button><button type="button" class="chip" data-t="Proxy inverso">Proxy inverso</button><button type="button" class="chip" data-t="Ubuntu Server">Ubuntu Server</button></div>
   <p class="none" id="none" hidden><span data-l="es">Ninguna práctica coincide con ese filtro.</span><span data-l="en">No practical matches that filter.</span></p>
   <div class="list" id="list">
-<details class="pr" id="dkr-01" data-tags="Docker|Ubuntu Server|Netplan" data-s="dkr.01 instalación de docker installing docker docker en una máquina nueva y primeros contenedores docker on a fresh machine and first containers docker ubuntu server netplan instalé docker desde el repositorio oficial en una máquina nueva y la añadí a la red con netplan. creé un usuario administrador de docker y exploré contenedores e imágenes con los comandos básicos. installed docker from the official repository on a fresh machine and added it to the network with netplan. created a docker admin user and explored containers and images with the basic commands.">
-  <summary>
-    <span class="code">DKR.01</span>
-    <span class="ttl"><b><span data-l="es">Instalación de Docker</span><span data-l="en">Installing Docker</span></b><small><span data-l="es">Docker en una máquina nueva y primeros contenedores</span><span data-l="en">Docker on a fresh machine and first containers</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Instalé Docker desde el repositorio oficial en una máquina nueva y la añadí a la red con Netplan.</li><li>Creé un usuario administrador de Docker y exploré contenedores e imágenes con los comandos básicos.</li></ul><ul class="did" data-l="en"><li>Installed Docker from the official repository on a fresh machine and added it to the network with Netplan.</li><li>Created a Docker admin user and explored containers and images with the basic commands.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">La diferencia entre imagen y contenedor, y por qué un contenedor arranca en segundos.</span><span data-l="en">The difference between an image and a container, and why a container starts in seconds.</span></p>
-    <ul class="tags"><li>Docker</li><li>Ubuntu Server</li><li>Netplan</li></ul>
-    <a class="perma" href="#dkr-01"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+<article class="pc" id="dkr-01" style="--k:0" data-tags="Docker|Ubuntu Server|Netplan" data-s="dkr.01 instalación de docker installing docker docker en una máquina nueva y primeros contenedores docker on a fresh machine and first containers docker ubuntu server netplan instalé docker desde el repositorio oficial en una máquina nueva y la añadí a la red con netplan. creé un usuario administrador de docker y exploré contenedores e imágenes con los comandos básicos. installed docker from the official repository on a fresh machine and added it to the network with netplan. created a docker admin user and explored containers and images with the basic commands.">
+  <a class="pc-hit" href="#dkr-01"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.01</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-01.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.01</span></div>
+    <h3><span data-l="es">Instalación de Docker</span><span data-l="en">Installing Docker</span></h3>
+    <p><span data-l="es">Docker en una máquina nueva y primeros contenedores</span><span data-l="en">Docker on a fresh machine and first containers</span></p>
+    <ul class="kc"><li>Docker</li><li>Ubuntu Server</li><li>Netplan</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 3 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-</details>
-<details class="pr" id="dkr-02" data-tags="Docker Compose|NGINX|YAML" data-s="dkr.02 docker compose docker compose servicios descritos en un archivo y levantados con un comando services described in a file and started with one command docker compose nginx yaml instalé la última versión de docker compose. describí un servicio nginx con su contenido en un docker-compose.yml y lo levanté. installed the latest docker compose release. described an nginx service with its content in a docker-compose.yml and brought it up.">
-  <summary>
-    <span class="code">DKR.02</span>
-    <span class="ttl"><b><span data-l="es">Docker Compose</span><span data-l="en">Docker Compose</span></b><small><span data-l="es">Servicios descritos en un archivo y levantados con un comando</span><span data-l="en">Services described in a file and started with one command</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Instalé la última versión de Docker Compose.</li><li>Describí un servicio NGINX con su contenido en un docker-compose.yml y lo levanté.</li></ul><ul class="did" data-l="en"><li>Installed the latest Docker Compose release.</li><li>Described an NGINX service with its content in a docker-compose.yml and brought it up.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Que la infraestructura descrita en un archivo se puede versionar, revisar y repetir igual en cualquier sitio.</span><span data-l="en">That infrastructure described in a file can be versioned, reviewed and reproduced identically anywhere.</span></p>
-    <ul class="tags"><li>Docker Compose</li><li>NGINX</li><li>YAML</li></ul>
-    <a class="perma" href="#dkr-02"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  <div class="pc-meta" hidden>DKR.01 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR01</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Docker en una máquina nueva y primeros contenedores</span><span data-l="en">Docker on a fresh machine and first containers</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Instalé Docker desde el repositorio oficial en una máquina nueva y la añadí a la red con Netplan.</p></li><li style="--d:1"><span class="n">02</span><p>Creé un usuario administrador de Docker y exploré contenedores e imágenes con los comandos básicos.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Installed Docker from the official repository on a fresh machine and added it to the network with Netplan.</p></li><li style="--d:1"><span class="n">02</span><p>Created a Docker admin user and explored containers and images with the basic commands.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.01</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.01</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">La diferencia entre imagen y contenedor, y por qué un contenedor arranca en segundos.</span><span data-l="en">The difference between an image and a container, and why a container starts in seconds.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>Docker</li><li>Ubuntu Server</li><li>Netplan</li></ul></div>
+      </aside>
+    </div>
   </div>
-</details>
-<details class="pr" id="dkr-03" data-tags="Docker|Apache|Dockerfile" data-s="dkr.03 apache en contenedor e imágenes propias apache in a container and custom images de docker run con volúmenes a construir la imagen con un dockerfile from docker run with volumes to building the image with a dockerfile docker apache dockerfile serví una web con la imagen oficial de apache montando el contenido como volumen. construí mi propia imagen con un dockerfile y levanté un contenedor a partir de ella. served a site with the official apache image, mounting the content as a volume. built my own image with a dockerfile and ran a container from it.">
-  <summary>
-    <span class="code">DKR.03</span>
-    <span class="ttl"><b><span data-l="es">Apache en contenedor e imágenes propias</span><span data-l="en">Apache in a container and custom images</span></b><small><span data-l="es">De docker run con volúmenes a construir la imagen con un Dockerfile</span><span data-l="en">From docker run with volumes to building the image with a Dockerfile</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Serví una web con la imagen oficial de Apache montando el contenido como volumen.</li><li>Construí mi propia imagen con un Dockerfile y levanté un contenedor a partir de ella.</li></ul><ul class="did" data-l="en"><li>Served a site with the official Apache image, mounting the content as a volume.</li><li>Built my own image with a Dockerfile and ran a container from it.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Cuándo basta con montar un volumen y cuándo merece la pena construir una imagen propia.</span><span data-l="en">When mounting a volume is enough and when building your own image is worth it.</span></p>
-    <ul class="tags"><li>Docker</li><li>Apache</li><li>Dockerfile</li></ul>
-    <a class="perma" href="#dkr-03"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+</article>
+<article class="pc" id="dkr-02" style="--k:1" data-tags="Docker Compose|NGINX|YAML" data-s="dkr.02 docker compose docker compose servicios descritos en un archivo y levantados con un comando services described in a file and started with one command docker compose nginx yaml instalé la última versión de docker compose. describí un servicio nginx con su contenido en un docker-compose.yml y lo levanté. installed the latest docker compose release. described an nginx service with its content in a docker-compose.yml and brought it up.">
+  <a class="pc-hit" href="#dkr-02"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.02</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-02.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.02</span></div>
+    <h3><span data-l="es">Docker Compose</span><span data-l="en">Docker Compose</span></h3>
+    <p><span data-l="es">Servicios descritos en un archivo y levantados con un comando</span><span data-l="en">Services described in a file and started with one command</span></p>
+    <ul class="kc"><li>Docker Compose</li><li>NGINX</li><li>YAML</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 3 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-</details>
-<details class="pr" id="dkr-04" data-tags="WordPress|MySQL|Docker Compose" data-s="dkr.04 wordpress con mysql wordpress with mysql una web completa con su base de datos en dos contenedores a full website with its database in two containers wordpress mysql docker compose desplegué wordpress y mysql con docker compose, con credenciales propias y un puerto libre. completé la instalación y publiqué contenido. deployed wordpress and mysql with docker compose, with my own credentials and a free port. completed the installation and published content.">
-  <summary>
-    <span class="code">DKR.04</span>
-    <span class="ttl"><b><span data-l="es">WordPress con MySQL</span><span data-l="en">WordPress with MySQL</span></b><small><span data-l="es">Una web completa con su base de datos en dos contenedores</span><span data-l="en">A full website with its database in two containers</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué WordPress y MySQL con Docker Compose, con credenciales propias y un puerto libre.</li><li>Completé la instalación y publiqué contenido.</li></ul><ul class="did" data-l="en"><li>Deployed WordPress and MySQL with Docker Compose, with my own credentials and a free port.</li><li>Completed the installation and published content.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Cómo se comunican dos contenedores por la red interna de Compose sin exponer la base de datos.</span><span data-l="en">How two containers talk over Compose&#x27;s internal network without exposing the database.</span></p>
-    <ul class="tags"><li>WordPress</li><li>MySQL</li><li>Docker Compose</li></ul>
-    <a class="perma" href="#dkr-04"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  <div class="pc-meta" hidden>DKR.02 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR02</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Servicios descritos en un archivo y levantados con un comando</span><span data-l="en">Services described in a file and started with one command</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Instalé la última versión de Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Describí un servicio NGINX con su contenido en un docker-compose.yml y lo levanté.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Installed the latest Docker Compose release.</p></li><li style="--d:1"><span class="n">02</span><p>Described an NGINX service with its content in a docker-compose.yml and brought it up.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.02</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.02</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Que la infraestructura descrita en un archivo se puede versionar, revisar y repetir igual en cualquier sitio.</span><span data-l="en">That infrastructure described in a file can be versioned, reviewed and reproduced identically anywhere.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>Docker Compose</li><li>NGINX</li><li>YAML</li></ul></div>
+      </aside>
+    </div>
   </div>
-</details>
-<details class="pr" id="dkr-05" data-tags="NGINX|Proxy inverso|Docker Compose|Dockerfile" data-s="dkr.05 proxy inverso nginx para varios sitios nginx reverse proxy for several sites un nginx que reparte varios dominios entre contenedores one nginx routing several domains to containers nginx proxy inverso docker compose dockerfile creé varios sitios web, cada uno en su contenedor con su dockerfile. configuré nginx como proxy inverso para enviar cada dominio a su contenedor. resolví los nombres en el equipo y comprobé el acceso desde el navegador. built several websites, each in its own container with its own dockerfile. configured nginx as a reverse proxy to send each domain to its container. resolved the names on the host and checked access from the browser.">
-  <summary>
-    <span class="code">DKR.05</span>
-    <span class="ttl"><b><span data-l="es">Proxy inverso NGINX para varios sitios</span><span data-l="en">NGINX reverse proxy for several sites</span></b><small><span data-l="es">Un NGINX que reparte varios dominios entre contenedores</span><span data-l="en">One NGINX routing several domains to containers</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Creé varios sitios web, cada uno en su contenedor con su Dockerfile.</li><li>Configuré NGINX como proxy inverso para enviar cada dominio a su contenedor.</li><li>Resolví los nombres en el equipo y comprobé el acceso desde el navegador.</li></ul><ul class="did" data-l="en"><li>Built several websites, each in its own container with its own Dockerfile.</li><li>Configured NGINX as a reverse proxy to send each domain to its container.</li><li>Resolved the names on the host and checked access from the browser.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">La base de todo lo que vino después: un único punto de entrada para muchos servicios.</span><span data-l="en">The foundation for everything that came later: a single entry point for many services.</span></p>
-    <ul class="tags"><li>NGINX</li><li>Proxy inverso</li><li>Docker Compose</li><li>Dockerfile</li></ul>
-    <a class="perma" href="#dkr-05"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+</article>
+<article class="pc" id="dkr-03" style="--k:2" data-tags="Docker|Apache|Dockerfile" data-s="dkr.03 apache en contenedor e imágenes propias apache in a container and custom images de docker run con volúmenes a construir la imagen con un dockerfile from docker run with volumes to building the image with a dockerfile docker apache dockerfile serví una web con la imagen oficial de apache montando el contenido como volumen. construí mi propia imagen con un dockerfile y levanté un contenedor a partir de ella. served a site with the official apache image, mounting the content as a volume. built my own image with a dockerfile and ran a container from it.">
+  <a class="pc-hit" href="#dkr-03"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.03</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-03.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.03</span></div>
+    <h3><span data-l="es">Apache en contenedor e imágenes propias</span><span data-l="en">Apache in a container and custom images</span></h3>
+    <p><span data-l="es">De docker run con volúmenes a construir la imagen con un Dockerfile</span><span data-l="en">From docker run with volumes to building the image with a Dockerfile</span></p>
+    <ul class="kc"><li>Docker</li><li>Apache</li><li>Dockerfile</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 3 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-</details>
-<details class="pr" id="dkr-06" data-tags="LAMP|Apache|PHP|MySQL|phpMyAdmin|Docker Compose" data-s="dkr.06 entorno lamp con aplicación propia lamp stack with my own application registro e inicio de sesión de clientes con php y mysql customer sign-up and login with php and mysql lamp apache php mysql phpmyadmin docker compose desplegué apache, php, mysql y phpmyadmin en contenedores. creé la tabla de clientes de un concesionario y dos páginas: alta de clientes e inicio de sesión. deployed apache, php, mysql and phpmyadmin in containers. created a car dealership&#x27;s customer table and two pages: customer sign-up and login.">
-  <summary>
-    <span class="code">DKR.06</span>
-    <span class="ttl"><b><span data-l="es">Entorno LAMP con aplicación propia</span><span data-l="en">LAMP stack with my own application</span></b><small><span data-l="es">Registro e inicio de sesión de clientes con PHP y MySQL</span><span data-l="en">Customer sign-up and login with PHP and MySQL</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué Apache, PHP, MySQL y phpMyAdmin en contenedores.</li><li>Creé la tabla de clientes de un concesionario y dos páginas: alta de clientes e inicio de sesión.</li></ul><ul class="did" data-l="en"><li>Deployed Apache, PHP, MySQL and phpMyAdmin in containers.</li><li>Created a car dealership&#x27;s customer table and two pages: customer sign-up and login.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Cómo viaja un dato desde un formulario web hasta una tabla, y por qué no hay que fiarse de lo que envía el usuario.</span><span data-l="en">How data travels from a web form to a table, and why you shouldn&#x27;t trust what the user sends.</span></p>
-    <ul class="tags"><li>LAMP</li><li>Apache</li><li>PHP</li><li>MySQL</li><li>phpMyAdmin</li><li>Docker Compose</li></ul>
-    <a class="perma" href="#dkr-06"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  <div class="pc-meta" hidden>DKR.03 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR03</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">De docker run con volúmenes a construir la imagen con un Dockerfile</span><span data-l="en">From docker run with volumes to building the image with a Dockerfile</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Serví una web con la imagen oficial de Apache montando el contenido como volumen.</p></li><li style="--d:1"><span class="n">02</span><p>Construí mi propia imagen con un Dockerfile y levanté un contenedor a partir de ella.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Served a site with the official Apache image, mounting the content as a volume.</p></li><li style="--d:1"><span class="n">02</span><p>Built my own image with a Dockerfile and ran a container from it.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.03</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.03</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Cuándo basta con montar un volumen y cuándo merece la pena construir una imagen propia.</span><span data-l="en">When mounting a volume is enough and when building your own image is worth it.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>Docker</li><li>Apache</li><li>Dockerfile</li></ul></div>
+      </aside>
+    </div>
   </div>
-</details>
-<details class="pr" id="dkr-07" data-tags="FTPS|Docker Compose|FileZilla|DNS" data-s="dkr.07 servidor ftps en contenedor ftps server in a container ftp cifrado, montado como unidad de red y con nombre en el dns encrypted ftp, mapped as a network drive and named in dns ftps docker compose filezilla dns desplegué un servidor ftp con soporte ftps mediante docker compose. me conecté con filezilla desde windows y desde la terminal de ubuntu. lo monté como unidad de red y añadí su nombre al dns. deployed an ftp server with ftps support using docker compose. connected with filezilla from windows and from the ubuntu terminal. mapped it as a network drive and added its name to dns.">
-  <summary>
-    <span class="code">DKR.07</span>
-    <span class="ttl"><b><span data-l="es">Servidor FTPS en contenedor</span><span data-l="en">FTPS server in a container</span></b><small><span data-l="es">FTP cifrado, montado como unidad de red y con nombre en el DNS</span><span data-l="en">Encrypted FTP, mapped as a network drive and named in DNS</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué un servidor FTP con soporte FTPS mediante Docker Compose.</li><li>Me conecté con FileZilla desde Windows y desde la terminal de Ubuntu.</li><li>Lo monté como unidad de red y añadí su nombre al DNS.</li></ul><ul class="did" data-l="en"><li>Deployed an FTP server with FTPS support using Docker Compose.</li><li>Connected with FileZilla from Windows and from the Ubuntu terminal.</li><li>Mapped it as a network drive and added its name to DNS.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Que FTP sin cifrar envía la contraseña en claro, y cómo lo arregla FTPS.</span><span data-l="en">That unencrypted FTP sends the password in clear text, and how FTPS fixes it.</span></p>
-    <ul class="tags"><li>FTPS</li><li>Docker Compose</li><li>FileZilla</li><li>DNS</li></ul>
-    <a class="perma" href="#dkr-07"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+</article>
+<article class="pc" id="dkr-04" style="--k:3" data-tags="WordPress|MySQL|Docker Compose" data-s="dkr.04 wordpress con mysql wordpress with mysql una web completa con su base de datos en dos contenedores a full website with its database in two containers wordpress mysql docker compose desplegué wordpress y mysql con docker compose, con credenciales propias y un puerto libre. completé la instalación y publiqué contenido. deployed wordpress and mysql with docker compose, with my own credentials and a free port. completed the installation and published content.">
+  <a class="pc-hit" href="#dkr-04"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.04</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-04.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.04</span></div>
+    <h3><span data-l="es">WordPress con MySQL</span><span data-l="en">WordPress with MySQL</span></h3>
+    <p><span data-l="es">Una web completa con su base de datos en dos contenedores</span><span data-l="en">A full website with its database in two containers</span></p>
+    <ul class="kc"><li>WordPress</li><li>MySQL</li><li>Docker Compose</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 3 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-</details>
-<details class="pr" id="dkr-08" data-tags="PostgreSQL|pgAdmin|Docker Compose|DNS" data-s="dkr.08 postgresql con pgadmin postgresql with pgadmin base de datos administrable desde el navegador y desde el escritorio a database managed from the browser and from the desktop postgresql pgadmin docker compose dns desplegué postgresql y pgadmin con docker compose. publiqué pgadmin con su propio nombre en el dns y lo usé desde el navegador y desde la aplicación de escritorio. deployed postgresql and pgadmin with docker compose. published pgadmin under its own dns name and used it from the browser and the desktop app.">
-  <summary>
-    <span class="code">DKR.08</span>
-    <span class="ttl"><b><span data-l="es">PostgreSQL con pgAdmin</span><span data-l="en">PostgreSQL with pgAdmin</span></b><small><span data-l="es">Base de datos administrable desde el navegador y desde el escritorio</span><span data-l="en">A database managed from the browser and from the desktop</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué PostgreSQL y pgAdmin con Docker Compose.</li><li>Publiqué pgAdmin con su propio nombre en el DNS y lo usé desde el navegador y desde la aplicación de escritorio.</li></ul><ul class="did" data-l="en"><li>Deployed PostgreSQL and pgAdmin with Docker Compose.</li><li>Published pgAdmin under its own DNS name and used it from the browser and the desktop app.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Las diferencias prácticas entre MySQL y PostgreSQL a la hora de administrarlos.</span><span data-l="en">The practical differences between MySQL and PostgreSQL when it comes to administering them.</span></p>
-    <ul class="tags"><li>PostgreSQL</li><li>pgAdmin</li><li>Docker Compose</li><li>DNS</li></ul>
-    <a class="perma" href="#dkr-08"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  <div class="pc-meta" hidden>DKR.04 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR04</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Una web completa con su base de datos en dos contenedores</span><span data-l="en">A full website with its database in two containers</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué WordPress y MySQL con Docker Compose, con credenciales propias y un puerto libre.</p></li><li style="--d:1"><span class="n">02</span><p>Completé la instalación y publiqué contenido.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed WordPress and MySQL with Docker Compose, with my own credentials and a free port.</p></li><li style="--d:1"><span class="n">02</span><p>Completed the installation and published content.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.04</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.04</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Cómo se comunican dos contenedores por la red interna de Compose sin exponer la base de datos.</span><span data-l="en">How two containers talk over Compose&#x27;s internal network without exposing the database.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>WordPress</li><li>MySQL</li><li>Docker Compose</li></ul></div>
+      </aside>
+    </div>
   </div>
-</details>
-<details class="pr" id="dkr-09" data-tags="Mailcow|Docker Compose|Postfix|Dovecot|SOGo" data-s="dkr.09 servidor de correo completo con mailcow full mail server with mailcow varios dominios, buzones y alias en una sola plataforma several domains, mailboxes and aliases on one platform mailcow docker compose postfix dovecot sogo desplegué mailcow con docker compose en ubuntu server. di de alta varios dominios, buzones y alias desde su panel. deployed mailcow with docker compose on ubuntu server. added several domains, mailboxes and aliases from its panel.">
-  <summary>
-    <span class="code">DKR.09</span>
-    <span class="ttl"><b><span data-l="es">Servidor de correo completo con Mailcow</span><span data-l="en">Full mail server with Mailcow</span></b><small><span data-l="es">Varios dominios, buzones y alias en una sola plataforma</span><span data-l="en">Several domains, mailboxes and aliases on one platform</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué Mailcow con Docker Compose en Ubuntu Server.</li><li>Di de alta varios dominios, buzones y alias desde su panel.</li></ul><ul class="did" data-l="en"><li>Deployed Mailcow with Docker Compose on Ubuntu Server.</li><li>Added several domains, mailboxes and aliases from its panel.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Lo que ahorra una plataforma de correo empaquetada frente a montar cada pieza a mano, como en LP.03.</span><span data-l="en">How much a packaged mail platform saves compared with building each piece by hand, as in LP.03.</span></p>
-    <ul class="tags"><li>Mailcow</li><li>Docker Compose</li><li>Postfix</li><li>Dovecot</li><li>SOGo</li></ul>
-    <a class="perma" href="#dkr-09"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+</article>
+<article class="pc" id="dkr-05" style="--k:4" data-tags="NGINX|Proxy inverso|Docker Compose|Dockerfile" data-s="dkr.05 proxy inverso nginx para varios sitios nginx reverse proxy for several sites un nginx que reparte varios dominios entre contenedores one nginx routing several domains to containers nginx proxy inverso docker compose dockerfile creé varios sitios web, cada uno en su contenedor con su dockerfile. configuré nginx como proxy inverso para enviar cada dominio a su contenedor. resolví los nombres en el equipo y comprobé el acceso desde el navegador. built several websites, each in its own container with its own dockerfile. configured nginx as a reverse proxy to send each domain to its container. resolved the names on the host and checked access from the browser.">
+  <a class="pc-hit" href="#dkr-05"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.05</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-05.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.05</span></div>
+    <h3><span data-l="es">Proxy inverso NGINX para varios sitios</span><span data-l="en">NGINX reverse proxy for several sites</span></h3>
+    <p><span data-l="es">Un NGINX que reparte varios dominios entre contenedores</span><span data-l="en">One NGINX routing several domains to containers</span></p>
+    <ul class="kc"><li>NGINX</li><li>Proxy inverso</li><li>Docker Compose</li><li>Dockerfile</li></ul>
+    <div class="pc-ft"><span>3 <span data-l="es">pasos</span><span data-l="en">steps</span> · 4 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-</details>
-<details class="pr" id="dkr-10" data-tags="Nextcloud|Docker Compose|MariaDB" data-s="dkr.10 nube privada con nextcloud private cloud with nextcloud almacenar, sincronizar y compartir archivos en un servidor propio storing, syncing and sharing files on my own server nextcloud docker compose mariadb desplegué nextcloud y su base de datos con docker compose. creé usuarios y comprobé la subida, sincronización y compartición de archivos. deployed nextcloud and its database with docker compose. created users and tested uploading, syncing and sharing files.">
-  <summary>
-    <span class="code">DKR.10</span>
-    <span class="ttl"><b><span data-l="es">Nube privada con Nextcloud</span><span data-l="en">Private cloud with Nextcloud</span></b><small><span data-l="es">Almacenar, sincronizar y compartir archivos en un servidor propio</span><span data-l="en">Storing, syncing and sharing files on my own server</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué Nextcloud y su base de datos con Docker Compose.</li><li>Creé usuarios y comprobé la subida, sincronización y compartición de archivos.</li></ul><ul class="did" data-l="en"><li>Deployed Nextcloud and its database with Docker Compose.</li><li>Created users and tested uploading, syncing and sharing files.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Que una alternativa a Google Drive o Dropbox se puede tener en casa, con los datos bajo control propio.</span><span data-l="en">That an alternative to Google Drive or Dropbox can run in-house, with the data under your own control.</span></p>
-    <ul class="tags"><li>Nextcloud</li><li>Docker Compose</li><li>MariaDB</li></ul>
-    <a class="perma" href="#dkr-10"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  <div class="pc-meta" hidden>DKR.05 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR05</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Un NGINX que reparte varios dominios entre contenedores</span><span data-l="en">One NGINX routing several domains to containers</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Creé varios sitios web, cada uno en su contenedor con su Dockerfile.</p></li><li style="--d:1"><span class="n">02</span><p>Configuré NGINX como proxy inverso para enviar cada dominio a su contenedor.</p></li><li style="--d:2"><span class="n">03</span><p>Resolví los nombres en el equipo y comprobé el acceso desde el navegador.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Built several websites, each in its own container with its own Dockerfile.</p></li><li style="--d:1"><span class="n">02</span><p>Configured NGINX as a reverse proxy to send each domain to its container.</p></li><li style="--d:2"><span class="n">03</span><p>Resolved the names on the host and checked access from the browser.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.05</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.05</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>3</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">La base de todo lo que vino después: un único punto de entrada para muchos servicios.</span><span data-l="en">The foundation for everything that came later: a single entry point for many services.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>NGINX</li><li>Proxy inverso</li><li>Docker Compose</li><li>Dockerfile</li></ul></div>
+      </aside>
+    </div>
   </div>
-</details>
-<details class="pr" id="dkr-11" data-tags="OnlyOffice|Nextcloud|Docker Compose" data-s="dkr.11 ofimática en línea con onlyoffice y nextcloud online office suite with onlyoffice and nextcloud editar documentos, hojas y presentaciones desde nextcloud editing documents, spreadsheets and slides from nextcloud onlyoffice nextcloud docker compose desplegué onlyoffice junto a nextcloud con docker compose. configuré la integración para editar documentos directamente desde nextcloud. deployed onlyoffice alongside nextcloud with docker compose. configured the integration to edit documents straight from nextcloud.">
-  <summary>
-    <span class="code">DKR.11</span>
-    <span class="ttl"><b><span data-l="es">Ofimática en línea con OnlyOffice y Nextcloud</span><span data-l="en">Online office suite with OnlyOffice and Nextcloud</span></b><small><span data-l="es">Editar documentos, hojas y presentaciones desde Nextcloud</span><span data-l="en">Editing documents, spreadsheets and slides from Nextcloud</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué OnlyOffice junto a Nextcloud con Docker Compose.</li><li>Configuré la integración para editar documentos directamente desde Nextcloud.</li></ul><ul class="did" data-l="en"><li>Deployed OnlyOffice alongside Nextcloud with Docker Compose.</li><li>Configured the integration to edit documents straight from Nextcloud.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Cómo dos servicios distintos confían el uno en el otro mediante un secreto compartido.</span><span data-l="en">How two separate services trust each other through a shared secret.</span></p>
-    <ul class="tags"><li>OnlyOffice</li><li>Nextcloud</li><li>Docker Compose</li></ul>
-    <a class="perma" href="#dkr-11"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+</article>
+<article class="pc" id="dkr-06" style="--k:5" data-tags="LAMP|Apache|PHP|MySQL|phpMyAdmin|Docker Compose" data-s="dkr.06 entorno lamp con aplicación propia lamp stack with my own application registro e inicio de sesión de clientes con php y mysql customer sign-up and login with php and mysql lamp apache php mysql phpmyadmin docker compose desplegué apache, php, mysql y phpmyadmin en contenedores. creé la tabla de clientes de un concesionario y dos páginas: alta de clientes e inicio de sesión. deployed apache, php, mysql and phpmyadmin in containers. created a car dealership&#x27;s customer table and two pages: customer sign-up and login.">
+  <a class="pc-hit" href="#dkr-06"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.06</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-06.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.06</span></div>
+    <h3><span data-l="es">Entorno LAMP con aplicación propia</span><span data-l="en">LAMP stack with my own application</span></h3>
+    <p><span data-l="es">Registro e inicio de sesión de clientes con PHP y MySQL</span><span data-l="en">Customer sign-up and login with PHP and MySQL</span></p>
+    <ul class="kc"><li>LAMP</li><li>Apache</li><li>PHP</li><li>MySQL</li><li class="more">+2</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 6 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-</details>
-<details class="pr st" id="dkr-12" data-tags="Teleport|Docker Compose|SSH|MFA|Ubuntu Server" data-s="dkr.12 bastión ssh con teleport ssh bastion with teleport acceso ssh centralizado, con doble factor y sesiones auditadas centralised ssh access with two-factor auth and audited sessions teleport docker compose ssh mfa ubuntu server desplegué teleport con docker compose como bastión: autoridad certificadora, proxy y punto único de acceso. uní un segundo ubuntu server como nodo con un agente que conecta hacia fuera, así que ese servidor no expone ningún puerto. creé usuarios nominales con segundo factor por otp y dejé registrada cada sesión. deployed teleport with docker compose as a bastion: internal certificate authority, proxy and single point of access. joined a second ubuntu server as a node through an agent that connects outbound, so that server exposes no ports at all. created named users with otp second factor and recorded every session.">
-  <summary>
-    <span class="code">DKR.12</span>
-    <span class="ttl"><b><span data-l="es">Bastión SSH con Teleport</span><span data-l="en">SSH bastion with Teleport</span></b><small><span data-l="es">Acceso SSH centralizado, con doble factor y sesiones auditadas</span><span data-l="en">Centralised SSH access with two-factor auth and audited sessions</span></small></span>
-    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué Teleport con Docker Compose como bastión: autoridad certificadora, proxy y punto único de acceso.</li><li>Uní un segundo Ubuntu Server como nodo con un agente que conecta hacia fuera, así que ese servidor no expone ningún puerto.</li><li>Creé usuarios nominales con segundo factor por OTP y dejé registrada cada sesión.</li></ul><ul class="did" data-l="en"><li>Deployed Teleport with Docker Compose as a bastion: internal certificate authority, proxy and single point of access.</li><li>Joined a second Ubuntu Server as a node through an agent that connects outbound, so that server exposes no ports at all.</li><li>Created named users with OTP second factor and recorded every session.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">La diferencia entre claves SSH estáticas y certificados de vida corta, que caducan solos y hacen que retirar un acceso sea inmediato.</span><span data-l="en">The difference between static SSH keys and short-lived certificates, which expire on their own and make revoking access instant.</span></p>
-    <ul class="tags"><li>Teleport</li><li>Docker Compose</li><li>SSH</li><li>MFA</li><li>Ubuntu Server</li></ul>
-    <a class="perma" href="#dkr-12"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  <div class="pc-meta" hidden>DKR.06 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR06</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Registro e inicio de sesión de clientes con PHP y MySQL</span><span data-l="en">Customer sign-up and login with PHP and MySQL</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué Apache, PHP, MySQL y phpMyAdmin en contenedores.</p></li><li style="--d:1"><span class="n">02</span><p>Creé la tabla de clientes de un concesionario y dos páginas: alta de clientes e inicio de sesión.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed Apache, PHP, MySQL and phpMyAdmin in containers.</p></li><li style="--d:1"><span class="n">02</span><p>Created a car dealership&#x27;s customer table and two pages: customer sign-up and login.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.06</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.06</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Cómo viaja un dato desde un formulario web hasta una tabla, y por qué no hay que fiarse de lo que envía el usuario.</span><span data-l="en">How data travels from a web form to a table, and why you shouldn&#x27;t trust what the user sends.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>LAMP</li><li>Apache</li><li>PHP</li><li>MySQL</li><li>phpMyAdmin</li><li>Docker Compose</li></ul></div>
+      </aside>
+    </div>
   </div>
-</details>
-<details class="pr" id="dkr-13" data-tags="Vaultwarden|Docker|OpenSSL|Argon2" data-s="dkr.13 gestor de contraseñas con vaultwarden password manager with vaultwarden compatible con bitwarden, con https y registro cerrado bitwarden-compatible, with https and closed sign-ups vaultwarden docker openssl argon2 desplegué vaultwarden en un único contenedor, compatible con los clientes oficiales de bitwarden. generé un certificado y lo serví por https desde el propio contenedor. protegí el panel de administración con un token cifrado con argon2 en vez de texto plano. creé la primera cuenta y cerré el registro público. deployed vaultwarden in a single container, compatible with the official bitwarden clients. generated a certificate and served https straight from the container. protected the admin panel with an argon2-hashed token instead of plain text. created the first account and closed public registration.">
-  <summary>
-    <span class="code">DKR.13</span>
-    <span class="ttl"><b><span data-l="es">Gestor de contraseñas con Vaultwarden</span><span data-l="en">Password manager with Vaultwarden</span></b><small><span data-l="es">Compatible con Bitwarden, con HTTPS y registro cerrado</span><span data-l="en">Bitwarden-compatible, with HTTPS and closed sign-ups</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué Vaultwarden en un único contenedor, compatible con los clientes oficiales de Bitwarden.</li><li>Generé un certificado y lo serví por HTTPS desde el propio contenedor.</li><li>Protegí el panel de administración con un token cifrado con Argon2 en vez de texto plano.</li><li>Creé la primera cuenta y cerré el registro público.</li></ul><ul class="did" data-l="en"><li>Deployed Vaultwarden in a single container, compatible with the official Bitwarden clients.</li><li>Generated a certificate and served HTTPS straight from the container.</li><li>Protected the admin panel with an Argon2-hashed token instead of plain text.</li><li>Created the first account and closed public registration.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Que la seguridad de un servicio depende tanto de su configuración inicial como del software.</span><span data-l="en">That a service&#x27;s security depends as much on its initial configuration as on the software.</span></p>
-    <ul class="tags"><li>Vaultwarden</li><li>Docker</li><li>OpenSSL</li><li>Argon2</li></ul>
-    <a class="perma" href="#dkr-13"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+</article>
+<article class="pc" id="dkr-07" style="--k:6" data-tags="FTPS|Docker Compose|FileZilla|DNS" data-s="dkr.07 servidor ftps en contenedor ftps server in a container ftp cifrado, montado como unidad de red y con nombre en el dns encrypted ftp, mapped as a network drive and named in dns ftps docker compose filezilla dns desplegué un servidor ftp con soporte ftps mediante docker compose. me conecté con filezilla desde windows y desde la terminal de ubuntu. lo monté como unidad de red y añadí su nombre al dns. deployed an ftp server with ftps support using docker compose. connected with filezilla from windows and from the ubuntu terminal. mapped it as a network drive and added its name to dns.">
+  <a class="pc-hit" href="#dkr-07"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.07</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-07.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.07</span></div>
+    <h3><span data-l="es">Servidor FTPS en contenedor</span><span data-l="en">FTPS server in a container</span></h3>
+    <p><span data-l="es">FTP cifrado, montado como unidad de red y con nombre en el DNS</span><span data-l="en">Encrypted FTP, mapped as a network drive and named in DNS</span></p>
+    <ul class="kc"><li>FTPS</li><li>Docker Compose</li><li>FileZilla</li><li>DNS</li></ul>
+    <div class="pc-ft"><span>3 <span data-l="es">pasos</span><span data-l="en">steps</span> · 4 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-</details>
-<details class="pr" id="dkr-14" data-tags="Odoo|PostgreSQL|Docker Compose|Proxy inverso|HTTPS" data-s="dkr.14 erp y crm con odoo erp and crm with odoo ventas, facturación e inventario en una sola aplicación sales, invoicing and inventory in a single application odoo postgresql docker compose proxy inverso https desplegué odoo con postgresql mediante docker compose. lo publiqué detrás de un proxy inverso con https propio. activé los módulos de empresa (crm, ventas, facturación, inventario) y validé el funcionamiento. deployed odoo with postgresql using docker compose. published it behind a reverse proxy with my own https. enabled the business modules (crm, sales, invoicing, inventory) and validated it worked.">
-  <summary>
-    <span class="code">DKR.14</span>
-    <span class="ttl"><b><span data-l="es">ERP y CRM con Odoo</span><span data-l="en">ERP and CRM with Odoo</span></b><small><span data-l="es">Ventas, facturación e inventario en una sola aplicación</span><span data-l="en">Sales, invoicing and inventory in a single application</span></small></span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué Odoo con PostgreSQL mediante Docker Compose.</li><li>Lo publiqué detrás de un proxy inverso con HTTPS propio.</li><li>Activé los módulos de empresa (CRM, ventas, facturación, inventario) y validé el funcionamiento.</li></ul><ul class="did" data-l="en"><li>Deployed Odoo with PostgreSQL using Docker Compose.</li><li>Published it behind a reverse proxy with my own HTTPS.</li><li>Enabled the business modules (CRM, sales, invoicing, inventory) and validated it worked.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">A pensar un despliegue como una propuesta a una empresa: requisitos, justificación técnica y validación.</span><span data-l="en">To approach a deployment as a proposal to a company: requirements, technical justification and validation.</span></p>
-    <ul class="tags"><li>Odoo</li><li>PostgreSQL</li><li>Docker Compose</li><li>Proxy inverso</li><li>HTTPS</li></ul>
-    <a class="perma" href="#dkr-14"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  <div class="pc-meta" hidden>DKR.07 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR07</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">FTP cifrado, montado como unidad de red y con nombre en el DNS</span><span data-l="en">Encrypted FTP, mapped as a network drive and named in DNS</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué un servidor FTP con soporte FTPS mediante Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Me conecté con FileZilla desde Windows y desde la terminal de Ubuntu.</p></li><li style="--d:2"><span class="n">03</span><p>Lo monté como unidad de red y añadí su nombre al DNS.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed an FTP server with FTPS support using Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Connected with FileZilla from Windows and from the Ubuntu terminal.</p></li><li style="--d:2"><span class="n">03</span><p>Mapped it as a network drive and added its name to DNS.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.07</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.07</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>3</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Que FTP sin cifrar envía la contraseña en claro, y cómo lo arregla FTPS.</span><span data-l="en">That unencrypted FTP sends the password in clear text, and how FTPS fixes it.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>FTPS</li><li>Docker Compose</li><li>FileZilla</li><li>DNS</li></ul></div>
+      </aside>
+    </div>
   </div>
-</details>
-<details class="pr st" id="dkr-15" data-tags="GLPI|MariaDB|NGINX|GLPI-Agent|Docker Compose" data-s="dkr.15 inventario y mesa de ayuda con glpi asset inventory and help desk with glpi equipos que se inventarían solos y tickets ligados a cada activo machines that inventory themselves and tickets linked to each asset glpi mariadb nginx glpi-agent docker compose desplegué glpi y mariadb con docker compose, con credenciales aisladas en un archivo .env. puse nginx delante como único punto de entrada con https, para el navegador y para los agentes. instalé glpi-agent en un equipo ubuntu y otro windows, resolviendo la validación del certificado, para que envíen su inventario solos. deployed glpi and mariadb with docker compose, with credentials isolated in an .env file. put nginx in front as the single https entry point, for browsers and agents alike. installed glpi-agent on an ubuntu and a windows machine, solving certificate validation, so they report their inventory on their own.">
-  <summary>
-    <span class="code">DKR.15</span>
-    <span class="ttl"><b><span data-l="es">Inventario y mesa de ayuda con GLPI</span><span data-l="en">Asset inventory and help desk with GLPI</span></b><small><span data-l="es">Equipos que se inventarían solos y tickets ligados a cada activo</span><span data-l="en">Machines that inventory themselves and tickets linked to each asset</span></small></span>
-    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Desplegué GLPI y MariaDB con Docker Compose, con credenciales aisladas en un archivo .env.</li><li>Puse NGINX delante como único punto de entrada con HTTPS, para el navegador y para los agentes.</li><li>Instalé GLPI-Agent en un equipo Ubuntu y otro Windows, resolviendo la validación del certificado, para que envíen su inventario solos.</li></ul><ul class="did" data-l="en"><li>Deployed GLPI and MariaDB with Docker Compose, with credentials isolated in an .env file.</li><li>Put NGINX in front as the single HTTPS entry point, for browsers and agents alike.</li><li>Installed GLPI-Agent on an Ubuntu and a Windows machine, solving certificate validation, so they report their inventory on their own.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Cómo enlazar inventario y soporte: cuando entra un ticket, ya sabes qué equipo es y qué tiene.</span><span data-l="en">How to tie inventory and support together: when a ticket comes in, you already know which machine it is and what it runs.</span></p>
-    <ul class="tags"><li>GLPI</li><li>MariaDB</li><li>NGINX</li><li>GLPI-Agent</li><li>Docker Compose</li></ul>
-    <a class="perma" href="#dkr-15"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+</article>
+<article class="pc" id="dkr-08" style="--k:7" data-tags="PostgreSQL|pgAdmin|Docker Compose|DNS" data-s="dkr.08 postgresql con pgadmin postgresql with pgadmin base de datos administrable desde el navegador y desde el escritorio a database managed from the browser and from the desktop postgresql pgadmin docker compose dns desplegué postgresql y pgadmin con docker compose. publiqué pgadmin con su propio nombre en el dns y lo usé desde el navegador y desde la aplicación de escritorio. deployed postgresql and pgadmin with docker compose. published pgadmin under its own dns name and used it from the browser and the desktop app.">
+  <a class="pc-hit" href="#dkr-08"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.08</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-08.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.08</span></div>
+    <h3><span data-l="es">PostgreSQL con pgAdmin</span><span data-l="en">PostgreSQL with pgAdmin</span></h3>
+    <p><span data-l="es">Base de datos administrable desde el navegador y desde el escritorio</span><span data-l="en">A database managed from the browser and from the desktop</span></p>
+    <ul class="kc"><li>PostgreSQL</li><li>pgAdmin</li><li>Docker Compose</li><li>DNS</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 4 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-</details>
-<details class="pr st" id="dkr-16" data-tags="MinIO|Kopia|S3|Object Lock|NGINX|systemd" data-s="dkr.16 copias inmutables contra ransomware con minio ransomware-proof immutable backups with minio almacenamiento s3 propio con object lock y restauración probada self-hosted s3 storage with object lock and tested restores minio kopia s3 object lock nginx systemd monté un almacenamiento de objetos compatible con s3 con minio y docker compose, servido por https tras un proxy nginx. creé un depósito con object lock en modo compliance: nada se puede modificar ni borrar hasta que vence la retención, ni siquiera el administrador. programé copias con kopia, con credenciales de mínimo privilegio, en un ubuntu server (systemd) y un windows 11 (programador de tareas). simulé un ataque de ransomware completo y restauré los datos. built s3-compatible object storage with minio and docker compose, served over https behind an nginx proxy. created a bucket with object lock in compliance mode: nothing can be changed or deleted until retention expires, not even by the admin. scheduled kopia backups with least-privilege credentials on an ubuntu server (systemd) and a windows 11 pc (task scheduler). simulated a full ransomware attack and restored the data.">
-  <summary>
-    <span class="code">DKR.16</span>
-    <span class="ttl"><b><span data-l="es">Copias inmutables contra ransomware con MinIO</span><span data-l="en">Ransomware-proof immutable backups with MinIO</span></b><small><span data-l="es">Almacenamiento S3 propio con Object Lock y restauración probada</span><span data-l="en">Self-hosted S3 storage with Object Lock and tested restores</span></small></span>
-    <span class="star" title="Destacada">★</span><span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es"><li>Monté un almacenamiento de objetos compatible con S3 con MinIO y Docker Compose, servido por HTTPS tras un proxy Nginx.</li><li>Creé un depósito con Object Lock en modo Compliance: nada se puede modificar ni borrar hasta que vence la retención, ni siquiera el administrador.</li><li>Programé copias con Kopia, con credenciales de mínimo privilegio, en un Ubuntu Server (systemd) y un Windows 11 (Programador de tareas).</li><li>Simulé un ataque de ransomware completo y restauré los datos.</li></ul><ul class="did" data-l="en"><li>Built S3-compatible object storage with MinIO and Docker Compose, served over HTTPS behind an Nginx proxy.</li><li>Created a bucket with Object Lock in Compliance mode: nothing can be changed or deleted until retention expires, not even by the admin.</li><li>Scheduled Kopia backups with least-privilege credentials on an Ubuntu Server (systemd) and a Windows 11 PC (Task Scheduler).</li><li>Simulated a full ransomware attack and restored the data.</li></ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn"><span data-l="es">Una copia no está hecha hasta que has probado a restaurarla, y la inmutabilidad es la única defensa que no depende de que el cliente siga limpio.</span><span data-l="en">A backup isn&#x27;t done until you&#x27;ve restored it, and immutability is the only defence that doesn&#x27;t rely on the client staying clean.</span></p>
-    <ul class="tags"><li>MinIO</li><li>Kopia</li><li>S3</li><li>Object Lock</li><li>NGINX</li><li>systemd</li></ul>
-    <a class="perma" href="#dkr-16"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+  <div class="pc-meta" hidden>DKR.08 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR08</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Base de datos administrable desde el navegador y desde el escritorio</span><span data-l="en">A database managed from the browser and from the desktop</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué PostgreSQL y pgAdmin con Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Publiqué pgAdmin con su propio nombre en el DNS y lo usé desde el navegador y desde la aplicación de escritorio.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed PostgreSQL and pgAdmin with Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Published pgAdmin under its own DNS name and used it from the browser and the desktop app.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.08</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.08</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Las diferencias prácticas entre MySQL y PostgreSQL a la hora de administrarlos.</span><span data-l="en">The practical differences between MySQL and PostgreSQL when it comes to administering them.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>PostgreSQL</li><li>pgAdmin</li><li>Docker Compose</li><li>DNS</li></ul></div>
+      </aside>
+    </div>
   </div>
-</details>
+</article>
+<article class="pc" id="dkr-09" style="--k:8" data-tags="Mailcow|Docker Compose|Postfix|Dovecot|SOGo" data-s="dkr.09 servidor de correo completo con mailcow full mail server with mailcow varios dominios, buzones y alias en una sola plataforma several domains, mailboxes and aliases on one platform mailcow docker compose postfix dovecot sogo desplegué mailcow con docker compose en ubuntu server. di de alta varios dominios, buzones y alias desde su panel. deployed mailcow with docker compose on ubuntu server. added several domains, mailboxes and aliases from its panel.">
+  <a class="pc-hit" href="#dkr-09"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.09</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-09.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.09</span></div>
+    <h3><span data-l="es">Servidor de correo completo con Mailcow</span><span data-l="en">Full mail server with Mailcow</span></h3>
+    <p><span data-l="es">Varios dominios, buzones y alias en una sola plataforma</span><span data-l="en">Several domains, mailboxes and aliases on one platform</span></p>
+    <ul class="kc"><li>Mailcow</li><li>Docker Compose</li><li>Postfix</li><li>Dovecot</li><li class="more">+1</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 5 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
   </div>
-  <p class="xp"><button type="button" id="xall"><span data-l="es">Desplegar todas</span><span data-l="en">Expand all</span></button></p>
+  <div class="pc-meta" hidden>DKR.09 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR09</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Varios dominios, buzones y alias en una sola plataforma</span><span data-l="en">Several domains, mailboxes and aliases on one platform</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué Mailcow con Docker Compose en Ubuntu Server.</p></li><li style="--d:1"><span class="n">02</span><p>Di de alta varios dominios, buzones y alias desde su panel.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed Mailcow with Docker Compose on Ubuntu Server.</p></li><li style="--d:1"><span class="n">02</span><p>Added several domains, mailboxes and aliases from its panel.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.09</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.09</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Lo que ahorra una plataforma de correo empaquetada frente a montar cada pieza a mano, como en LP.03.</span><span data-l="en">How much a packaged mail platform saves compared with building each piece by hand, as in LP.03.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>Mailcow</li><li>Docker Compose</li><li>Postfix</li><li>Dovecot</li><li>SOGo</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="pc" id="dkr-10" style="--k:9" data-tags="Nextcloud|Docker Compose|MariaDB" data-s="dkr.10 nube privada con nextcloud private cloud with nextcloud almacenar, sincronizar y compartir archivos en un servidor propio storing, syncing and sharing files on my own server nextcloud docker compose mariadb desplegué nextcloud y su base de datos con docker compose. creé usuarios y comprobé la subida, sincronización y compartición de archivos. deployed nextcloud and its database with docker compose. created users and tested uploading, syncing and sharing files.">
+  <a class="pc-hit" href="#dkr-10"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.10</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-10.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.10</span></div>
+    <h3><span data-l="es">Nube privada con Nextcloud</span><span data-l="en">Private cloud with Nextcloud</span></h3>
+    <p><span data-l="es">Almacenar, sincronizar y compartir archivos en un servidor propio</span><span data-l="en">Storing, syncing and sharing files on my own server</span></p>
+    <ul class="kc"><li>Nextcloud</li><li>Docker Compose</li><li>MariaDB</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 3 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
+  </div>
+  <div class="pc-meta" hidden>DKR.10 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR10</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Almacenar, sincronizar y compartir archivos en un servidor propio</span><span data-l="en">Storing, syncing and sharing files on my own server</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué Nextcloud y su base de datos con Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Creé usuarios y comprobé la subida, sincronización y compartición de archivos.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed Nextcloud and its database with Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Created users and tested uploading, syncing and sharing files.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.10</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.10</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Que una alternativa a Google Drive o Dropbox se puede tener en casa, con los datos bajo control propio.</span><span data-l="en">That an alternative to Google Drive or Dropbox can run in-house, with the data under your own control.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>Nextcloud</li><li>Docker Compose</li><li>MariaDB</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="pc" id="dkr-11" style="--k:10" data-tags="OnlyOffice|Nextcloud|Docker Compose" data-s="dkr.11 ofimática en línea con onlyoffice y nextcloud online office suite with onlyoffice and nextcloud editar documentos, hojas y presentaciones desde nextcloud editing documents, spreadsheets and slides from nextcloud onlyoffice nextcloud docker compose desplegué onlyoffice junto a nextcloud con docker compose. configuré la integración para editar documentos directamente desde nextcloud. deployed onlyoffice alongside nextcloud with docker compose. configured the integration to edit documents straight from nextcloud.">
+  <a class="pc-hit" href="#dkr-11"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.11</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-11.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.11</span></div>
+    <h3><span data-l="es">Ofimática en línea con OnlyOffice y Nextcloud</span><span data-l="en">Online office suite with OnlyOffice and Nextcloud</span></h3>
+    <p><span data-l="es">Editar documentos, hojas y presentaciones desde Nextcloud</span><span data-l="en">Editing documents, spreadsheets and slides from Nextcloud</span></p>
+    <ul class="kc"><li>OnlyOffice</li><li>Nextcloud</li><li>Docker Compose</li></ul>
+    <div class="pc-ft"><span>2 <span data-l="es">pasos</span><span data-l="en">steps</span> · 3 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
+  </div>
+  <div class="pc-meta" hidden>DKR.11 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR11</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Editar documentos, hojas y presentaciones desde Nextcloud</span><span data-l="en">Editing documents, spreadsheets and slides from Nextcloud</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué OnlyOffice junto a Nextcloud con Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Configuré la integración para editar documentos directamente desde Nextcloud.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed OnlyOffice alongside Nextcloud with Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Configured the integration to edit documents straight from Nextcloud.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.11</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.11</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>2</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Cómo dos servicios distintos confían el uno en el otro mediante un secreto compartido.</span><span data-l="en">How two separate services trust each other through a shared secret.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>OnlyOffice</li><li>Nextcloud</li><li>Docker Compose</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="pc st" id="dkr-12" style="--k:11" data-tags="Teleport|Docker Compose|SSH|MFA|Ubuntu Server" data-s="dkr.12 bastión ssh con teleport ssh bastion with teleport acceso ssh centralizado, con doble factor y sesiones auditadas centralised ssh access with two-factor auth and audited sessions teleport docker compose ssh mfa ubuntu server desplegué teleport con docker compose como bastión: autoridad certificadora, proxy y punto único de acceso. uní un segundo ubuntu server como nodo con un agente que conecta hacia fuera, así que ese servidor no expone ningún puerto. creé usuarios nominales con segundo factor por otp y dejé registrada cada sesión. deployed teleport with docker compose as a bastion: internal certificate authority, proxy and single point of access. joined a second ubuntu server as a node through an agent that connects outbound, so that server exposes no ports at all. created named users with otp second factor and recorded every session.">
+  <a class="pc-hit" href="#dkr-12"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.12</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-12.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.12</span><span class="badge">★ <span data-l="es">destacada</span><span data-l="en">highlight</span></span></div>
+    <h3><span data-l="es">Bastión SSH con Teleport</span><span data-l="en">SSH bastion with Teleport</span></h3>
+    <p><span data-l="es">Acceso SSH centralizado, con doble factor y sesiones auditadas</span><span data-l="en">Centralised SSH access with two-factor auth and audited sessions</span></p>
+    <ul class="kc"><li>Teleport</li><li>Docker Compose</li><li>SSH</li><li>MFA</li><li class="more">+1</li></ul>
+    <div class="pc-ft"><span>3 <span data-l="es">pasos</span><span data-l="en">steps</span> · 5 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
+  </div>
+  <div class="pc-meta" hidden>DKR.12 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR12</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Acceso SSH centralizado, con doble factor y sesiones auditadas</span><span data-l="en">Centralised SSH access with two-factor auth and audited sessions</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué Teleport con Docker Compose como bastión: autoridad certificadora, proxy y punto único de acceso.</p></li><li style="--d:1"><span class="n">02</span><p>Uní un segundo Ubuntu Server como nodo con un agente que conecta hacia fuera, así que ese servidor no expone ningún puerto.</p></li><li style="--d:2"><span class="n">03</span><p>Creé usuarios nominales con segundo factor por OTP y dejé registrada cada sesión.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed Teleport with Docker Compose as a bastion: internal certificate authority, proxy and single point of access.</p></li><li style="--d:1"><span class="n">02</span><p>Joined a second Ubuntu Server as a node through an agent that connects outbound, so that server exposes no ports at all.</p></li><li style="--d:2"><span class="n">03</span><p>Created named users with OTP second factor and recorded every session.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.12</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.12</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>3</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">La diferencia entre claves SSH estáticas y certificados de vida corta, que caducan solos y hacen que retirar un acceso sea inmediato.</span><span data-l="en">The difference between static SSH keys and short-lived certificates, which expire on their own and make revoking access instant.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>Teleport</li><li>Docker Compose</li><li>SSH</li><li>MFA</li><li>Ubuntu Server</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="pc" id="dkr-13" style="--k:12" data-tags="Vaultwarden|Docker|OpenSSL|Argon2" data-s="dkr.13 gestor de contraseñas con vaultwarden password manager with vaultwarden compatible con bitwarden, con https y registro cerrado bitwarden-compatible, with https and closed sign-ups vaultwarden docker openssl argon2 desplegué vaultwarden en un único contenedor, compatible con los clientes oficiales de bitwarden. generé un certificado y lo serví por https desde el propio contenedor. protegí el panel de administración con un token cifrado con argon2 en vez de texto plano. creé la primera cuenta y cerré el registro público. deployed vaultwarden in a single container, compatible with the official bitwarden clients. generated a certificate and served https straight from the container. protected the admin panel with an argon2-hashed token instead of plain text. created the first account and closed public registration.">
+  <a class="pc-hit" href="#dkr-13"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.13</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-13.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.13</span></div>
+    <h3><span data-l="es">Gestor de contraseñas con Vaultwarden</span><span data-l="en">Password manager with Vaultwarden</span></h3>
+    <p><span data-l="es">Compatible con Bitwarden, con HTTPS y registro cerrado</span><span data-l="en">Bitwarden-compatible, with HTTPS and closed sign-ups</span></p>
+    <ul class="kc"><li>Vaultwarden</li><li>Docker</li><li>OpenSSL</li><li>Argon2</li></ul>
+    <div class="pc-ft"><span>4 <span data-l="es">pasos</span><span data-l="en">steps</span> · 4 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
+  </div>
+  <div class="pc-meta" hidden>DKR.13 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR13</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Compatible con Bitwarden, con HTTPS y registro cerrado</span><span data-l="en">Bitwarden-compatible, with HTTPS and closed sign-ups</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué Vaultwarden en un único contenedor, compatible con los clientes oficiales de Bitwarden.</p></li><li style="--d:1"><span class="n">02</span><p>Generé un certificado y lo serví por HTTPS desde el propio contenedor.</p></li><li style="--d:2"><span class="n">03</span><p>Protegí el panel de administración con un token cifrado con Argon2 en vez de texto plano.</p></li><li style="--d:3"><span class="n">04</span><p>Creé la primera cuenta y cerré el registro público.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed Vaultwarden in a single container, compatible with the official Bitwarden clients.</p></li><li style="--d:1"><span class="n">02</span><p>Generated a certificate and served HTTPS straight from the container.</p></li><li style="--d:2"><span class="n">03</span><p>Protected the admin panel with an Argon2-hashed token instead of plain text.</p></li><li style="--d:3"><span class="n">04</span><p>Created the first account and closed public registration.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.13</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.13</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>4</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Que la seguridad de un servicio depende tanto de su configuración inicial como del software.</span><span data-l="en">That a service&#x27;s security depends as much on its initial configuration as on the software.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>Vaultwarden</li><li>Docker</li><li>OpenSSL</li><li>Argon2</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="pc" id="dkr-14" style="--k:13" data-tags="Odoo|PostgreSQL|Docker Compose|Proxy inverso|HTTPS" data-s="dkr.14 erp y crm con odoo erp and crm with odoo ventas, facturación e inventario en una sola aplicación sales, invoicing and inventory in a single application odoo postgresql docker compose proxy inverso https desplegué odoo con postgresql mediante docker compose. lo publiqué detrás de un proxy inverso con https propio. activé los módulos de empresa (crm, ventas, facturación, inventario) y validé el funcionamiento. deployed odoo with postgresql using docker compose. published it behind a reverse proxy with my own https. enabled the business modules (crm, sales, invoicing, inventory) and validated it worked.">
+  <a class="pc-hit" href="#dkr-14"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.14</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-14.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.14</span></div>
+    <h3><span data-l="es">ERP y CRM con Odoo</span><span data-l="en">ERP and CRM with Odoo</span></h3>
+    <p><span data-l="es">Ventas, facturación e inventario en una sola aplicación</span><span data-l="en">Sales, invoicing and inventory in a single application</span></p>
+    <ul class="kc"><li>Odoo</li><li>PostgreSQL</li><li>Docker Compose</li><li>Proxy inverso</li><li class="more">+1</li></ul>
+    <div class="pc-ft"><span>3 <span data-l="es">pasos</span><span data-l="en">steps</span> · 5 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
+  </div>
+  <div class="pc-meta" hidden>DKR.14 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR14</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Ventas, facturación e inventario en una sola aplicación</span><span data-l="en">Sales, invoicing and inventory in a single application</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué Odoo con PostgreSQL mediante Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Lo publiqué detrás de un proxy inverso con HTTPS propio.</p></li><li style="--d:2"><span class="n">03</span><p>Activé los módulos de empresa (CRM, ventas, facturación, inventario) y validé el funcionamiento.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed Odoo with PostgreSQL using Docker Compose.</p></li><li style="--d:1"><span class="n">02</span><p>Published it behind a reverse proxy with my own HTTPS.</p></li><li style="--d:2"><span class="n">03</span><p>Enabled the business modules (CRM, sales, invoicing, inventory) and validated it worked.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.14</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.14</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>3</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">A pensar un despliegue como una propuesta a una empresa: requisitos, justificación técnica y validación.</span><span data-l="en">To approach a deployment as a proposal to a company: requirements, technical justification and validation.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>Odoo</li><li>PostgreSQL</li><li>Docker Compose</li><li>Proxy inverso</li><li>HTTPS</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="pc st" id="dkr-15" style="--k:14" data-tags="GLPI|MariaDB|NGINX|GLPI-Agent|Docker Compose" data-s="dkr.15 inventario y mesa de ayuda con glpi asset inventory and help desk with glpi equipos que se inventarían solos y tickets ligados a cada activo machines that inventory themselves and tickets linked to each asset glpi mariadb nginx glpi-agent docker compose desplegué glpi y mariadb con docker compose, con credenciales aisladas en un archivo .env. puse nginx delante como único punto de entrada con https, para el navegador y para los agentes. instalé glpi-agent en un equipo ubuntu y otro windows, resolviendo la validación del certificado, para que envíen su inventario solos. deployed glpi and mariadb with docker compose, with credentials isolated in an .env file. put nginx in front as the single https entry point, for browsers and agents alike. installed glpi-agent on an ubuntu and a windows machine, solving certificate validation, so they report their inventory on their own.">
+  <a class="pc-hit" href="#dkr-15"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.15</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-15.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.15</span><span class="badge">★ <span data-l="es">destacada</span><span data-l="en">highlight</span></span></div>
+    <h3><span data-l="es">Inventario y mesa de ayuda con GLPI</span><span data-l="en">Asset inventory and help desk with GLPI</span></h3>
+    <p><span data-l="es">Equipos que se inventarían solos y tickets ligados a cada activo</span><span data-l="en">Machines that inventory themselves and tickets linked to each asset</span></p>
+    <ul class="kc"><li>GLPI</li><li>MariaDB</li><li>NGINX</li><li>GLPI-Agent</li><li class="more">+1</li></ul>
+    <div class="pc-ft"><span>3 <span data-l="es">pasos</span><span data-l="en">steps</span> · 5 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
+  </div>
+  <div class="pc-meta" hidden>DKR.15 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR15</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Equipos que se inventarían solos y tickets ligados a cada activo</span><span data-l="en">Machines that inventory themselves and tickets linked to each asset</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Desplegué GLPI y MariaDB con Docker Compose, con credenciales aisladas en un archivo .env.</p></li><li style="--d:1"><span class="n">02</span><p>Puse NGINX delante como único punto de entrada con HTTPS, para el navegador y para los agentes.</p></li><li style="--d:2"><span class="n">03</span><p>Instalé GLPI-Agent en un equipo Ubuntu y otro Windows, resolviendo la validación del certificado, para que envíen su inventario solos.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Deployed GLPI and MariaDB with Docker Compose, with credentials isolated in an .env file.</p></li><li style="--d:1"><span class="n">02</span><p>Put NGINX in front as the single HTTPS entry point, for browsers and agents alike.</p></li><li style="--d:2"><span class="n">03</span><p>Installed GLPI-Agent on an Ubuntu and a Windows machine, solving certificate validation, so they report their inventory on their own.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.15</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.15</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>3</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Cómo enlazar inventario y soporte: cuando entra un ticket, ya sabes qué equipo es y qué tiene.</span><span data-l="en">How to tie inventory and support together: when a ticket comes in, you already know which machine it is and what it runs.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>GLPI</li><li>MariaDB</li><li>NGINX</li><li>GLPI-Agent</li><li>Docker Compose</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+<article class="pc st" id="dkr-16" style="--k:15" data-tags="MinIO|Kopia|S3|Object Lock|NGINX|systemd" data-s="dkr.16 copias inmutables contra ransomware con minio ransomware-proof immutable backups with minio almacenamiento s3 propio con object lock y restauración probada self-hosted s3 storage with object lock and tested restores minio kopia s3 object lock nginx systemd monté un almacenamiento de objetos compatible con s3 con minio y docker compose, servido por https tras un proxy nginx. creé un depósito con object lock en modo compliance: nada se puede modificar ni borrar hasta que vence la retención, ni siquiera el administrador. programé copias con kopia, con credenciales de mínimo privilegio, en un ubuntu server (systemd) y un windows 11 (programador de tareas). simulé un ataque de ransomware completo y restauré los datos. built s3-compatible object storage with minio and docker compose, served over https behind an nginx proxy. created a bucket with object lock in compliance mode: nothing can be changed or deleted until retention expires, not even by the admin. scheduled kopia backups with least-privilege credentials on an ubuntu server (systemd) and a windows 11 pc (task scheduler). simulated a full ransomware attack and restored the data.">
+  <a class="pc-hit" href="#dkr-16"><span class="vh"><span data-l="es">Abrir la ficha de</span><span data-l="en">Open the file for</span> DKR.16</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>dkr-16.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span class="code">DKR.16</span><span class="badge">★ <span data-l="es">destacada</span><span data-l="en">highlight</span></span></div>
+    <h3><span data-l="es">Copias inmutables contra ransomware con MinIO</span><span data-l="en">Ransomware-proof immutable backups with MinIO</span></h3>
+    <p><span data-l="es">Almacenamiento S3 propio con Object Lock y restauración probada</span><span data-l="en">Self-hosted S3 storage with Object Lock and tested restores</span></p>
+    <ul class="kc"><li>MinIO</li><li>Kopia</li><li>S3</li><li>Object Lock</li><li class="more">+2</li></ul>
+    <div class="pc-ft"><span>4 <span data-l="es">pasos</span><span data-l="en">steps</span> · 6 <span data-l="es">tecnologías</span><span data-l="en">technologies</span></span><span class="go"><span data-l="es">Abrir ficha</span><span data-l="en">Open file</span> →</span></div>
+  </div>
+  <div class="pc-meta" hidden>DKR.16 · <span data-l="es">Docker</span><span data-l="en">Docker</span> · <span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-DKR16</span><div class="fx-gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h4>// <span data-l="es">objetivo</span><span data-l="en">goal</span></h4><p><span data-l="es">Almacenamiento S3 propio con Object Lock y restauración probada</span><span data-l="en">Self-hosted S3 storage with Object Lock and tested restores</span></p></div></section>
+        <section style="--s:1"><h4>// <span data-l="es">qué hice</span><span data-l="en">what I did</span></h4><ol class="fx-steps" data-l="es"><li style="--d:0"><span class="n">01</span><p>Monté un almacenamiento de objetos compatible con S3 con MinIO y Docker Compose, servido por HTTPS tras un proxy Nginx.</p></li><li style="--d:1"><span class="n">02</span><p>Creé un depósito con Object Lock en modo Compliance: nada se puede modificar ni borrar hasta que vence la retención, ni siquiera el administrador.</p></li><li style="--d:2"><span class="n">03</span><p>Programé copias con Kopia, con credenciales de mínimo privilegio, en un Ubuntu Server (systemd) y un Windows 11 (Programador de tareas).</p></li><li style="--d:3"><span class="n">04</span><p>Simulé un ataque de ransomware completo y restauré los datos.</p></li></ol><ol class="fx-steps" data-l="en"><li style="--d:0"><span class="n">01</span><p>Built S3-compatible object storage with MinIO and Docker Compose, served over HTTPS behind an Nginx proxy.</p></li><li style="--d:1"><span class="n">02</span><p>Created a bucket with Object Lock in Compliance mode: nothing can be changed or deleted until retention expires, not even by the admin.</p></li><li style="--d:2"><span class="n">03</span><p>Scheduled Kopia backups with least-privilege credentials on an Ubuntu Server (systemd) and a Windows 11 PC (Task Scheduler).</p></li><li style="--d:3"><span class="n">04</span><p>Simulated a full ransomware attack and restored the data.</p></li></ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4><span data-l="es">FICHA TÉCNICA</span><span data-l="en">SPEC SHEET</span><span>MODEL DKR.16</span></h4>
+          <dl><dt><span data-l="es">código</span><span data-l="en">code</span></dt><dd>DKR.16</dd><dt><span data-l="es">bloque</span><span data-l="en">block</span></dt><dd><span data-l="es">Docker</span><span data-l="en">Docker</span></dd><dt><span data-l="es">periodo</span><span data-l="en">term</span></dt><dd><span data-l="es">1.er trimestre</span><span data-l="en">1st term</span></dd><dt><span data-l="es">pasos</span><span data-l="en">steps</span></dt><dd>4</dd><dt><span data-l="es">estado</span><span data-l="en">status</span></dt><dd><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// <span data-l="es">qué aprendí</span><span data-l="en">what I learned</span></h4><p><span data-l="es">Una copia no está hecha hasta que has probado a restaurarla, y la inmutabilidad es la única defensa que no depende de que el cliente siga limpio.</span><span data-l="en">A backup isn&#x27;t done until you&#x27;ve restored it, and immutability is the only defence that doesn&#x27;t rely on the client staying clean.</span></p></div>
+        
+        <div class="fx-card"><h4>// <span data-l="es">tecnologías</span><span data-l="en">technologies</span></h4><ul class="kc"><li>MinIO</li><li>Kopia</li><li>S3</li><li>Object Lock</li><li>NGINX</li><li>systemd</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+  </div>
 </section>
+<dialog class="fx" id="fx" aria-labelledby="fx-t">
+  <div class="fx-head">
+    <div class="fx-id"><span class="fx-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div><p class="fx-path" id="fx-path"></p><div class="fx-st"><span class="pill"><span data-l="es">completada</span><span data-l="en">completed</span></span><span class="dmeta" id="fx-meta"></span></div><h3 id="fx-t"></h3></div></div>
+    <button type="button" class="fx-close" id="fx-close"><span data-l="es">Cerrar</span><span data-l="en">Close</span></button>
+  </div>
+  <div class="fx-body" id="fx-body"></div>
+  <nav class="fx-nav" aria-label="Otras prácticas / Other practicals"><button type="button" id="fx-prev"><small>← <span data-l="es">anterior</span><span data-l="en">previous</span></small><span class="t"></span></button><button type="button" id="fx-next"><small><span data-l="es">siguiente</span><span data-l="en">next</span> →</small><span class="t"></span></button></nav>
+</dialog>
 <nav class="others" aria-label="Otros bloques">
   <h2><span data-l="es">Otros bloques</span><span data-l="en">Other blocks</span></h2>
   <div><a href="/practicas/sri/" style="--c:#4FE0A6"><i></i><span data-l="es">Servicios de red</span><span data-l="en">Network services</span><small>6</small></a><a href="/practicas/samba/" style="--c:#52A5FF"><i></i><span data-l="es">Samba AD DC</span><span data-l="en">Samba AD DC</span><small>13</small></a><a href="/practicas/aws/" style="--c:#FFA94D"><i></i><span data-l="es">AWS</span><span data-l="en">AWS</span><small>11</small></a><a href="/practicas/pfsense/" style="--c:#4FD8E0"><i></i><span data-l="es">pfSense</span><span data-l="en">pfSense</span><small>9</small></a><a href="/practicas/wazuh/" style="--c:#B48CFF"><i></i><span data-l="es">Wazuh</span><span data-l="en">Wazuh</span><small>11</small></a></div>
