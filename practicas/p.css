@@ -246,3 +246,7 @@ html.fx-lock{overflow:hidden}
 }
 @keyframes ntFlowV{to{background-position:0 22px}}
 @media (prefers-reduced-motion:reduce){.nt-l{animation:none}}
+/* logotipos reales (sprite /vendor/logos.svg) */
+.ico.logo,.nn-i svg.logo{fill:currentColor;stroke:none}
+.nn-i svg.logo{width:22px;height:22px;fill:color-mix(in srgb,var(--c) 80%,#fff)}
+.k-fw .nn-i svg.logo{fill:#FF8A5B}
