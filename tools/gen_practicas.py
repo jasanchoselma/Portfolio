@@ -5,6 +5,7 @@ Páginas estáticas, sin scripts inline (la CSP de _headers no necesita hashes n
 import html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from practicas_data import BLOCKS
+from practicas_net import NET
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "practicas")
 SITE = "https://jasancho.com"
@@ -67,6 +68,38 @@ BICON = {"sri": "network", "samba": "server", "docker": "box", "aws": "cloud", "
 def ico(n): return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
 def S(es, en): return f'<span data-l="es">{es}</span><span data-l="en">{en}</span>'
 
+NICON = {
+ "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ "cloud": ICONS["cloud"],
+ "router": '<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 13V7M17 13V7M7 16.5h.01M11 16.5h.01"/>',
+ "fw": '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/>',
+ "server": '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 10h6M12 17h.01"/>',
+ "win": '<path d="M3 5.5l8-1.2v7.2H3zM13 4l8-1.2v8.7h-8zM3 12.5h8v7.2l-8-1.2zM13 12.5h8v8.7l-8-1.2z"/>',
+ "desk": '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+ "docker": ICONS["box"],
+ "ct": '<rect x="4" y="6" width="16" height="12" rx="1.5"/><path d="M8 6v12M12 6v12M16 6v12"/>',
+}
+def LS(x): return S(e(x[0]), e(x[1])) if isinstance(x, tuple) else e(x)
+def node(n):
+    k, lab, svc = n
+    sv = f"<small>{LS(svc)}</small>" if svc else ""
+    return f'<div class="nn k-{k}"><span class="nn-i"><svg viewBox="0 0 24 24" aria-hidden="true">{NICON[k]}</svg></span><b>{LS(lab)}</b>{sv}</div>'
+NOTE = {"pdf": ("Basado en el esquema de red del enunciado de la práctica.", "Based on the network diagram in the assignment."),
+        "simple": ("Esquema simplificado del entorno de la práctica.", "Simplified diagram of the lab environment."),
+        "own": ("Esquema de mi propio despliegue.", "Diagram of my own deployment.")}
+def net(code):
+    t = NET.get(code)
+    if not t: return ""
+    ln = '<i class="nt-l" aria-hidden="true"></i>'
+    parts = [f'<div class="nt-c">{node(n)}</div>' for n in t["chain"]]
+    if t["zones"]:
+        zs = "".join(f'<div class="nz"><span class="nz-l">{LS(z)}</span><div class="nz-n">{"".join(node(n) for n in ns)}</div></div>' for z, ns in t["zones"])
+        parts.append(f'<div class="nt-z">{zs}</div>')
+    note = NOTE[t["src"]]
+    return (f'<section class="fx-net" style="--s:1"><h4>// {S("estructura de red", "network layout")}</h4>'
+            f'<div class="nt">{ln.join(parts)}</div>'
+            f'<p class="nt-note">{S(note[0], note[1])} {S("Sin direcciones ni datos reales.", "No real addresses or data.")}</p></section>')
+
 def card(p, b, k):
     anchor = p["code"].lower().replace(".", "-")
     n = len(p["did"]["es"])
@@ -99,7 +132,8 @@ def card(p, b, k):
     <div class="fx-grid">
       <div class="fx-main">
         <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-{e(p["code"].replace(".", ""))}</span><div class="fx-gi">{ico("target")}</div><div><h4>// {S("objetivo", "goal")}</h4><p>{L(p["short"])}</p></div></section>
-        <section style="--s:1"><h4>// {S("qué hice", "what I did")}</h4><ol class="fx-steps" data-l="es">{steps("es")}</ol><ol class="fx-steps" data-l="en">{steps("en")}</ol></section>
+        {net(p["code"])}
+        <section style="--s:2"><h4>// {S("qué hice", "what I did")}</h4><ol class="fx-steps" data-l="es">{steps("es")}</ol><ol class="fx-steps" data-l="en">{steps("en")}</ol></section>
       </div>
       <aside class="fx-side">
         <div class="fx-plate"><h4>{S("FICHA TÉCNICA", "SPEC SHEET")}<span>MODEL {e(p["code"])}</span></h4>
