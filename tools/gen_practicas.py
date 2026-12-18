@@ -85,7 +85,12 @@ NICON = {
 }
 def LS(x): return S(e(x[0]), e(x[1])) if isinstance(x, tuple) else e(x)
 NLOGO = [("Nginx Proxy", "nginxproxymanager"), ("WordPress", "wordpress"), ("Moodle", "moodle"), ("Wazuh", "wazuh"), ("pfSense", "pfsense"),
-         ("EC2", "amazonec2"), ("Cloudflare", "cloudflare"), ("Docker", "docker"), ("Ubuntu", "ubuntu"), ("Debian", "debian"), ("Windows", "windows")]
+         ("EC2", "amazonec2"), ("Cloudflare", "cloudflare"), ("Docker", "docker"), ("Ubuntu", "ubuntu"), ("Debian", "debian"), ("Windows", "windows"),
+         ("Suricata", "suricata"), ("Mailcow", "mailcow"), ("Carbonio", "carbonio"), ("Teleport", "teleport"), ("GLPI", "glpi"), ("MinIO", "minio"),
+         ("Nextcloud", "nextcloud"), ("Odoo", "odoo"), ("OnlyOffice", "onlyoffice"), ("Samba", "samba"), ("Vaultwarden", "vaultwarden"), ("Kopia", "kopia"),
+         ("Squid", "squid"), ("Nmap", "nmap"), ("Postfix", "postfix"), ("Icecast", "icecast"), ("ejabberd", "ejabberd"), ("Ejabberd", "ejabberd"),
+         ("Clonezilla", "clonezilla"), ("OpenVPN", "openvpn"), ("WireGuard", "wireguard"), ("MySQL", "mysql"), ("PostgreSQL", "postgresql"),
+         ("MariaDB", "mariadb"), ("Apache", "apache"), ("Nginx", "nginx"), ("Snort", "snort")]
 def node_logo(k, lab):
     t = lab if isinstance(lab, str) else lab[0]
     return next((l for key, l in NLOGO if key in t), None)

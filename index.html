@@ -516,7 +516,14 @@
 
   /* ================= v6 ================= */
   .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
-  .ico.logo,svg .ico.logo{fill:currentColor!important;stroke:none!important}
+  .ico.logo,svg .ico.logo{fill:#16171A!important;stroke:none!important;background:linear-gradient(180deg,#F6F2E8,#E4DCC8);border-radius:24%;padding:11%;box-sizing:border-box;
+    box-shadow:inset 0 -1.5px 0 rgba(120,104,72,.45),inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.45);overflow:visible}
+  /* logos a color: el hueco que los contiene pasa a ser una tecla crema para que se lean los colores de cada marca */
+  :is(.sk-ico,.srv-ico,.rk-ico,.si,.scp-ico,.dlg-ico,.ml,.dj-ico):has(>.ico.logo){background:linear-gradient(180deg,#F7F3EA,#E2D9C3)!important;color:#16171A!important;
+    box-shadow:inset 0 -2px 0 rgba(120,104,72,.5),inset 0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(0,0,0,.45)!important;border-color:rgba(120,104,72,.35)!important}
+  :is(.sk-ico,.srv-ico,.rk-ico,.si,.scp-ico,.dlg-ico,.ml,.dj-ico)>.ico.logo{background:none;box-shadow:none;padding:0;border-radius:0}
+  :is(.sk-ico,.srv-ico,.rk-ico,.si,.scp-ico,.dlg-ico,.ml,.dj-ico):has(>.ico.logo)::before,:is(.sk-ico,.srv-ico,.rk-ico,.si,.scp-ico,.dlg-ico,.ml,.dj-ico):has(>.ico.logo)::after{opacity:.35}
+  .scp-ico>.ico.logo{width:30px!important;height:30px!important} .sd .ml>.ico.logo{width:19px;height:19px} #dlg .sd-mod header .ml>.ico.logo{width:16px;height:16px}
   .act2{font:400 12px var(--mono);color:var(--vio-2);background:rgba(82,165,255,.06);border:1px solid var(--line-2);border-radius:8px;padding:8px 13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:border-color .2s,color .2s,transform .2s ease-out}
   .act2 .ico{width:15px;height:15px}
   .act2:hover{border-color:var(--vio);color:var(--text)}
@@ -3434,8 +3441,8 @@ const ICONS={
  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
 };
-/* logotipos reales: sprite externo /vendor/logos.svg (Simple Icons CC0 + Wazuh y Samba oficiales) */
-const LOGO_V="bac0fe1607", LOGOSET=new Set(["amazonec2", "apache", "aws", "cloudflare", "cloudflarepages", "dbeaver", "debian", "docker", "dovecot", "ffmpeg", "filezilla", "github", "letsencrypt", "linux", "mariadb", "microsoft", "minio", "moodle", "mysql", "nextcloud", "nginx", "nginxproxymanager", "odoo", "onlyoffice", "openssl", "openvpn", "pfsense", "php", "postgresql", "samba", "snort", "ubuntu", "vaultwarden", "virustotal", "wazuh", "windows", "wireguard", "wordpress", "xmpp"]);
+/* logotipos oficiales a color: sprite externo /vendor/logos.svg */
+const LOGO_V="c7b453cc6f", LOGOSET=new Set(["amazonec2", "apache", "aws", "carbonio", "clonezilla", "cloudflare", "cloudflarepages", "dbeaver", "debian", "docker", "dovecot", "ejabberd", "ffmpeg", "filezilla", "github", "glpi", "icecast", "kopia", "letsencrypt", "linux", "mailcow", "mariadb", "microsoft", "minio", "moodle", "mysql", "nextcloud", "nginx", "nginxproxymanager", "nmap", "odoo", "onlyoffice", "openssl", "openvpn", "pfsense", "pgadmin", "php", "postfix", "postgresql", "samba", "snort", "squid", "suricata", "teleport", "ubuntu", "vaultwarden", "virustotal", "wazuh", "windows", "wireguard", "wordpress", "xmpp", "yara"]);
 const LOGO=(n,cls="")=>`<svg class="ico logo${cls?" "+cls:""}" aria-hidden="true"><use href="/vendor/logos.svg?v=${LOGO_V}#${n}"/></svg>`;
 const PLOGO={sri:"ubuntu",samba:"samba",docker:"docker",aws:"aws",pfsense:"pfsense",wazuh:"wazuh"};
 const ICON=n=>LOGOSET.has(n)?LOGO(n):`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
@@ -4493,11 +4500,13 @@ function liquidGauge(n, tot, cid = "lq-c"){
 }
 /* logo real de cada módulo del stack (si la tecnología no tiene logo libre, monograma en tecla) */
 const MOD_LOGO = [[/nginx proxy manager/i, "nginxproxymanager"], [/ubuntu/i, "ubuntu"], [/debian/i, "debian"], [/windows/i, "windows"], [/samba/i, "samba"],
-  [/active directory|rsat|nps/i, "microsoft"], [/raid|nftables|iptables|agent/i, "linux"], [/pfsense|wan|snat/i, "pfsense"], [/nginx/i, "nginx"], [/docker/i, "docker"],
+  [/active directory|rsat|nps/i, "microsoft"], [/clonezilla/i, "clonezilla"], [/squid/i, "squid"], [/mailcow/i, "mailcow"], [/carbonio/i, "carbonio"], [/teleport/i, "teleport"],
+  [/kopia|duplicity/i, "kopia"], [/suricata/i, "suricata"], [/nmap/i, "nmap"], [/glpi/i, "glpi"], [/yara/i, "yara"], [/postfix/i, "postfix"], [/icecast|rtmp/i, "icecast"],
+  [/ejabberd/i, "ejabberd"], [/pgadmin/i, "pgadmin"], [/raid|nftables|iptables|agent/i, "linux"], [/pfsense|wan|snat/i, "pfsense"], [/nginx/i, "nginx"], [/docker/i, "docker"],
   [/nextcloud/i, "nextcloud"], [/onlyoffice/i, "onlyoffice"], [/odoo/i, "odoo"], [/wordpress/i, "wordpress"], [/moodle/i, "moodle"], [/lamp|apache/i, "apache"],
-  [/let's encrypt/i, "letsencrypt"], [/dovecot|postfix/i, "dovecot"], [/xmpp|ejabberd/i, "xmpp"], [/sftp|ftps/i, "filezilla"], [/icecast|rtmp/i, "ffmpeg"],
+  [/let's encrypt/i, "letsencrypt"], [/dovecot/i, "dovecot"], [/xmpp/i, "xmpp"], [/sftp|ftps/i, "filezilla"],
   [/openvpn/i, "openvpn"], [/wireguard/i, "wireguard"], [/pki|ssl bump/i, "openssl"], [/vaultwarden/i, "vaultwarden"], [/minio/i, "minio"], [/cloudflare/i, "cloudflare"],
-  [/wazuh|fim|integridad|file integrity/i, "wazuh"], [/snort/i, "snort"], [/virustotal|yara/i, "virustotal"], [/ec2/i, "amazonec2"], [/security groups/i, "aws"],
+  [/wazuh|fim|integridad|file integrity/i, "wazuh"], [/snort/i, "snort"], [/virustotal/i, "virustotal"], [/ec2/i, "amazonec2"], [/security groups/i, "aws"],
   [/mysql/i, "mysql"], [/postgresql/i, "postgresql"], [/mariadb/i, "mariadb"], [/dbeaver/i, "dbeaver"]];
 const modLogo = t => { const r = MOD_LOGO.find(([re]) => re.test(t)); return r ? `<span class="ml">${LOGO(r[1])}</span>` : `<span class="ml mono">${esc(t.replace(/[^A-Za-zÀ-ÿ ]/g, " ").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</span>`; };
 const PRAC_ORDER = Object.keys(PRAC).filter(c => c !== "EXTRA");
