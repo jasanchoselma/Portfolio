@@ -38,7 +38,7 @@ def head(title, desc, path, color):
 <link rel="stylesheet" href="/practicas/p.css?v=VER">
 <script src="/practicas/p.js?v=VER"></script>
 </head>
-<body style="--c:{color}">
+<body style="--c:{color}" data-slug="SLUG">
 <header class="top">
   <a class="back" href="/#proyectos">← jasancho.com</a>
   <nav class="crumbs" aria-label="breadcrumb"><a href="/practicas/">/practicas</a>{{CRUMB}}</nav>
@@ -54,30 +54,63 @@ FOOT = '''<footer class="foot">
 </html>
 '''
 
-def card(p, b, big=False):
+ICONS = {
+ "network": '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-5.5 5.5M12 12l5.5 5.5"/>',
+ "server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
+ "box": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+ "cloud": '<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>',
+ "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ "alert": '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',
+ "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+}
+BICON = {"sri": "network", "samba": "server", "docker": "box", "aws": "cloud", "pfsense": "shield", "wazuh": "alert"}
+def ico(n): return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
+def S(es, en): return f'<span data-l="es">{es}</span><span data-l="en">{en}</span>'
+
+def card(p, b, k):
     anchor = p["code"].lower().replace(".", "-")
-    tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
-    did_es = "".join(f"<li>{e(x)}</li>" for x in p["did"]["es"])
-    did_en = "".join(f"<li>{e(x)}</li>" for x in p["did"]["en"])
-    doc = (f'<a class="doc" href="{e(p["doc"])}" target="_blank" rel="noopener"><span data-l="es">Ver la memoria completa (PDF)</span><span data-l="en">Read the full report (PDF, Spanish)</span> ↗</a>' if p.get("doc") else "")
-    star = '<span class="star" title="Destacada">★</span>' if p["star"] else ""
+    n = len(p["did"]["es"])
+    keys = "".join(f"<li>{e(t)}</li>" for t in p["tags"][:4]) + (f'<li class="more">+{len(p["tags"]) - 4}</li>' if len(p["tags"]) > 4 else "")
+    star = f'<span class="badge">★ {S("destacada", "highlight")}</span>' if p["star"] else ""
     search = " ".join([p["code"], p["title"]["es"], p["title"]["en"], p["short"]["es"], p["short"]["en"], " ".join(p["tags"]),
                        " ".join(p["did"]["es"]), " ".join(p["did"]["en"])]).lower()
-    return f'''<details class="pr{' st' if p['star'] else ''}" id="{anchor}" data-tags="{e('|'.join(p['tags']))}" data-s="{e(search)}">
-  <summary>
-    <span class="code">{e(p["code"])}</span>
-    <span class="ttl"><b>{L(p["title"])}</b><small>{L(p["short"])}</small></span>
-    {star}<span class="chev" aria-hidden="true"></span>
-  </summary>
-  <div class="body">
-    <h4><span data-l="es">Qué hice</span><span data-l="en">What I did</span></h4>
-    <ul class="did" data-l="es">{did_es}</ul><ul class="did" data-l="en">{did_en}</ul>
-    <h4><span data-l="es">Lo que aprendí</span><span data-l="en">What I learned</span></h4>
-    <p class="lrn">{L(p["learned"])}</p>
-    <ul class="tags">{tags}</ul>{doc}
-    <a class="perma" href="#{anchor}"><span data-l="es">enlace a esta práctica</span><span data-l="en">link to this practical</span> #</a>
+    def steps(lg): return "".join(f'<li style="--d:{j}"><span class="n">{j + 1:02d}</span><p>{e(x)}</p></li>' for j, x in enumerate(p["did"][lg]))
+    doc = ""
+    if p.get("doc"):
+        doc = ('<div class="fx-card fx-doc"><h4>// ' + S("documentación", "documentation") + '</h4><p>'
+               + S("Memoria completa: fases, capturas, pruebas e incidencias. Versión pública, con los datos sensibles ocultos.",
+                   "Full report: phases, screenshots, tests and incidents. Public version, sensitive data hidden.")
+               + f'</p><a class="fx-file" href="{e(p["doc"])}" target="_blank" rel="noopener"><span class="fx-file-ic" aria-hidden="true"><i></i><b>PDF</b></span>'
+               + f'<span class="fx-file-tx"><b>{e(p["doc"].rsplit("/", 1)[-1])}</b><small>' + S("se abre en otra pestaña", "opens in a new tab")
+               + '</small></span><span class="fx-file-go">' + S("ver", "view") + '</span></a></div>')
+    alltags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
+    return f'''<article class="pc{' st' if p['star'] else ''}" id="{anchor}" style="--k:{k}" data-tags="{e('|'.join(p['tags']))}" data-s="{e(search)}">
+  <a class="pc-hit" href="#{anchor}"><span class="vh">{S("Abrir la ficha de", "Open the file for")} {e(p["code"])}</span></a>
+  <div class="pc-bar" aria-hidden="true"><i class="sq"></i><span>{anchor}.md</span><i class="led"></i></div>
+  <div class="pc-in">
+    <div class="pc-top"><span class="pc-ico">{ico(BICON.get(b["slug"], "server"))}</span><span class="code">{e(p["code"])}</span>{star}</div>
+    <h3>{L(p["title"])}</h3>
+    <p>{L(p["short"])}</p>
+    <ul class="kc">{keys}</ul>
+    <div class="pc-ft"><span>{n} {S("pasos", "steps")} · {len(p["tags"])} {S("tecnologías", "technologies")}</span><span class="go">{S("Abrir ficha", "Open file")} →</span></div>
   </div>
-</details>'''
+  <div class="pc-meta" hidden>{e(p["code"])} · {L(b["name"])} · {L(b["term"])}</div>
+  <div class="pc-full" hidden>
+    <div class="fx-grid">
+      <div class="fx-main">
+        <section class="fx-goal" style="--s:0"><span class="fx-tkt">TKT-{e(p["code"].replace(".", ""))}</span><div class="fx-gi">{ico("target")}</div><div><h4>// {S("objetivo", "goal")}</h4><p>{L(p["short"])}</p></div></section>
+        <section style="--s:1"><h4>// {S("qué hice", "what I did")}</h4><ol class="fx-steps" data-l="es">{steps("es")}</ol><ol class="fx-steps" data-l="en">{steps("en")}</ol></section>
+      </div>
+      <aside class="fx-side">
+        <div class="fx-plate"><h4>{S("FICHA TÉCNICA", "SPEC SHEET")}<span>MODEL {e(p["code"])}</span></h4>
+          <dl><dt>{S("código", "code")}</dt><dd>{e(p["code"])}</dd><dt>{S("bloque", "block")}</dt><dd>{L(b["name"])}</dd><dt>{S("periodo", "term")}</dt><dd>{L(b["term"])}</dd><dt>{S("pasos", "steps")}</dt><dd>{n}</dd><dt>{S("estado", "status")}</dt><dd><span class="pill">{S("completada", "completed")}</span></dd></dl></div>
+        <div class="fx-card fx-quote"><h4>// {S("qué aprendí", "what I learned")}</h4><p>{L(p["learned"])}</p></div>
+        {doc}
+        <div class="fx-card"><h4>// {S("tecnologías", "technologies")}</h4><ul class="kc">{alltags}</ul></div>
+      </aside>
+    </div>
+  </div>
+</article>'''
 
 def block_page(b):
     path = f"/practicas/{b['slug']}/"
@@ -85,7 +118,7 @@ def block_page(b):
     techs = sorted({t for p in ps for t in p["tags"]}, key=lambda t: (-sum(t in p["tags"] for p in ps), t.lower()))
     title = f"{b['title']['es']} · Prácticas · José Antonio Sancho Selma"
     desc = f"{len(ps)} prácticas del bloque {b['name']['es']}: {b['intro']['es'][:110]}…"
-    h = head(title, desc, path, b["color"]).replace("{CRUMB}", f"<span>/{e(b['slug'])}</span>")
+    h = head(title, desc, path, b["color"]).replace("{CRUMB}", f"<span>/{e(b['slug'])}</span>").replace("SLUG", b["slug"])
     stars = [p for p in ps if p["star"]]
     feat = "".join(f'''<a class="ft" href="#{p['code'].lower().replace('.', '-')}" data-open>
       <span class="code">{e(p['code'])}</span><b>{L(p['title'])}</b><small>{L(p['short'])}</small>
@@ -117,10 +150,17 @@ def block_page(b):
   <div class="chips" role="group" aria-label="Filtrar por tecnología">{chips}</div>
   <p class="none" id="none" hidden><span data-l="es">Ninguna práctica coincide con ese filtro.</span><span data-l="en">No practical matches that filter.</span></p>
   <div class="list" id="list">
-{chr(10).join(card(p, b) for p in ps)}
+{chr(10).join(card(p, b, k) for k, p in enumerate(ps))}
   </div>
-  <p class="xp"><button type="button" id="xall"><span data-l="es">Desplegar todas</span><span data-l="en">Expand all</span></button></p>
 </section>
+<dialog class="fx" id="fx" aria-labelledby="fx-t">
+  <div class="fx-head">
+    <div class="fx-id"><span class="fx-ico">{ico(BICON.get(b["slug"], "server"))}</span><div><p class="fx-path" id="fx-path"></p><div class="fx-st"><span class="pill">{S("completada", "completed")}</span><span class="dmeta" id="fx-meta"></span></div><h3 id="fx-t"></h3></div></div>
+    <button type="button" class="fx-close" id="fx-close">{S("Cerrar", "Close")}</button>
+  </div>
+  <div class="fx-body" id="fx-body"></div>
+  <nav class="fx-nav" aria-label="Otras prácticas / Other practicals"><button type="button" id="fx-prev"><small>← {S("anterior", "previous")}</small><span class="t"></span></button><button type="button" id="fx-next"><small>{S("siguiente", "next")} →</small><span class="t"></span></button></nav>
+</dialog>
 <nav class="others" aria-label="Otros bloques">
   <h2><span data-l="es">Otros bloques</span><span data-l="en">Other blocks</span></h2>
   <div>{others}</div>
@@ -133,7 +173,7 @@ def index_page():
     tot = sum(len(b["practices"]) for b in BLOCKS)
     h = head("Prácticas de ASIR · José Antonio Sancho Selma",
              f"Todas mis prácticas de ASIR, agrupadas por bloque: {', '.join(b['name']['es'] for b in BLOCKS)}.",
-             path, "#52A5FF").replace("{CRUMB}", "")
+             path, "#52A5FF").replace("{CRUMB}", "").replace(' data-slug="SLUG"', "")
     cards = "".join(f'''<a class="blk" href="/practicas/{b['slug']}/" style="--c:{b['color']}">
       <span class="code">{e(b['prefix'])} · {len(b['practices'])} <span data-l="es">prácticas</span><span data-l="en">practicals</span></span>
       <b>{L(b['title'])}</b><small>{L(b['intro'])}</small>
