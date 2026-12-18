@@ -2252,6 +2252,82 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   @media (max-width:860px){ .sd-hero{grid-template-columns:1fr} }
   @media (max-width:520px){ .sd-gauge{gap:12px;padding:12px} .lq{width:96px} .sd-kpis b{font-size:26px} .sd-mods,.sd-bls{grid-template-columns:1fr} .sd-isow{padding:12px 10px 6px} .sk-map div{grid-template-columns:50px minmax(0,1fr)} }
   @media (prefers-reduced-motion:reduce){ #dlg.stkd .dlg-ico,.sd *,.sd *::before,.sd *::after,.sk-kpi div::before,.sk-map i{animation:none!important} .lq-lv{transform:translateY(var(--lv))} }
+  /* ---------- PROYECTOS: mini dashboard del bloque en la tarjeta del rack ---------- */
+  .pd{display:grid;gap:10px;position:relative;z-index:2}
+  .pd-row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center}
+  .pd .lq{width:86px} .pd .lq-t b{font-size:19px} .pd .lq-t b small{font-size:11px} .pd .lq-t span{font-size:9.5px;margin-top:1px}
+  .pd .lq-ring{stroke-width:3;stroke:#2B2D31} .pd .lq svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+  .pd-k{display:grid;gap:5px}
+  .pd-k div{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:baseline;gap:9px;padding:5px 10px;border-radius:8px;background:linear-gradient(180deg,#1C1D20,#111214);box-shadow:inset 0 1px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06)}
+  .pd-k div::before{content:"";position:absolute;z-index:-1;width:46px;height:46px;right:-14px;top:-16px;opacity:.38;background:radial-gradient(circle at 35% 35%,var(--c),transparent 70%);border-radius:42% 58% 63% 37%/44% 38% 62% 56%;animation:lqMorph 7s ease-in-out infinite alternate}
+  .pd-k div:nth-child(2)::before{animation-delay:-2.3s} .pd-k div:nth-child(3)::before{animation-delay:-4.6s}
+  .pd-k b{min-width:26px;color:#FFB547;font:600 18px/1.1 var(--mono);text-shadow:0 0 8px rgba(255,181,71,.55)}
+  .pd-k span{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8E929A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pd-iso{position:relative;border-radius:12px;padding:9px 10px 4px;background:#0B0D10;background-image:radial-gradient(rgba(90,176,255,.10) 1px,transparent 1.3px);background-size:14px 14px;
+    box-shadow:0 0 0 5px #26282C,0 0 0 6px rgba(255,255,255,.07),inset 0 0 30px rgba(0,0,0,.9);margin:5px 6px 4px}
+  .pd-iso::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),radial-gradient(130% 120% at 30% 0%,rgba(255,255,255,.05),transparent 40%)}
+  .pd-iso h5{display:flex;justify-content:space-between;gap:8px;margin:0;font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7D828C}
+  .pd-iso h5 small{letter-spacing:0;text-transform:none;opacity:.7;font-weight:400}
+  .pd-iso .sdi{max-height:150px} .pd-iso .sbar:not(.off){cursor:pointer} .pd-iso .sbar:not(.off):hover{filter:brightness(1.25)}
+  .pd-iso .sdi .il{font-size:13px} .pd-iso .sdi .iv{font-size:16px}
+  .sdi .sbar:not(.off){cursor:pointer} .sdi .sbar:not(.off):hover{filter:brightness(1.2)}
+
+  /* ---------- STACK: el dashboard con la estética de la web (Mac clásico + Apple) ---------- */
+  /* gráfico isométrico dentro de un monitor: bisel, barrido y piloto verde */
+  #dlg .sd-isow{border:0;border-radius:20px;background:#0B0D10;background-image:radial-gradient(rgba(90,176,255,.10) 1px,transparent 1.3px);background-size:18px 18px;
+    box-shadow:0 0 0 9px #26282C,0 0 0 10px rgba(255,255,255,.07),inset 0 0 60px rgba(0,0,0,.9),0 20px 40px -20px rgba(0,0,0,.9);margin:10px 10px 30px;overflow:visible}
+  #dlg .sd-isow::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),radial-gradient(130% 120% at 30% 0%,rgba(255,255,255,.06),transparent 40%),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.5))}
+  #dlg .sd-isow::before{content:"";position:absolute;right:20px;bottom:-22px;width:40px;height:5px;border-radius:3px;background:#3DDC84;box-shadow:0 0 8px #3DDC84;opacity:.8}
+  #dlg .sd-hero{align-items:start}
+  /* cobertura: chapa de aluminio atornillada con el depósito de líquido */
+  #dlg .sd-gauge{border:0;border-radius:10px;padding:16px 18px;background:
+      radial-gradient(circle at 35% 35%,#f4f4f4,#6d6f73 70%) 9px 9px/6px 6px no-repeat,radial-gradient(circle at 35% 35%,#f4f4f4,#6d6f73 70%) calc(100% - 9px) 9px/6px 6px no-repeat,
+      radial-gradient(circle at 35% 35%,#f4f4f4,#6d6f73 70%) 9px calc(100% - 9px)/6px 6px no-repeat,radial-gradient(circle at 35% 35%,#f4f4f4,#6d6f73 70%) calc(100% - 9px) calc(100% - 9px)/6px 6px no-repeat,
+      repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(180deg,#DCDDE0,#AEB0B4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.9)}
+  #dlg .sd-gauge p b{color:#16171A;text-shadow:0 1px 0 rgba(255,255,255,.5)} #dlg .sd-gauge p span{color:#45474C;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+  #dlg .sd-gauge .lq-ring{stroke:#6d6f73;stroke-width:3} #dlg .sd-gauge .lq svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+  /* KPI: displays ámbar del panel de operador, con la gota líquida detrás */
+  #dlg .sd-kpis div{background:linear-gradient(180deg,#1C1D20,#111214);border:0;border-radius:12px;box-shadow:inset 0 1px 3px rgba(0,0,0,.9),inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06)}
+  #dlg .sd-kpis div::before{opacity:.32}
+  #dlg .sd-kpis div::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+  #dlg .sd-kpis b{font:600 30px/1 var(--mono);color:#FFB547;text-shadow:0 0 10px rgba(255,181,71,.6)} #dlg .sd-kpis b small{color:rgba(255,181,71,.45)}
+  #dlg .sd-kpis span{text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:#8E929A}
+  /* descripción: parte en papel de impresora matricial */
+  #dlg .sd-desc{position:relative;border:0;border-radius:6px;padding:16px 18px 16px 44px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#202226),#1B1C1F);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px -15px rgba(0,0,0,.9)}
+  #dlg .sd-desc::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:12px;background:radial-gradient(circle,#121014 3px,transparent 3.5px) 0 0/12px 18px repeat-y}
+  #dlg .sd-desc::after{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:1px dashed color-mix(in srgb,var(--c) 35%,transparent)}
+  /* módulos: ventanitas de System 7 con barra rayada */
+  #dlg .sd-mod{padding:0 0 12px;border-radius:10px;overflow:hidden;background:#1B1C1F;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px -14px rgba(0,0,0,.9)}
+  #dlg .sd-mod header{padding:7px 10px;margin-bottom:2px;border-bottom:1px solid rgba(0,0,0,.7);background:repeating-linear-gradient(180deg,#2C2E33 0 1px,#1F2023 1px 3px)}
+  #dlg .sd-mod header b{flex:0 1 auto;padding:0 7px;background:#1F2023;font:600 12.5px/1.3 var(--sans);color:#E6E7EA;margin-right:auto}
+  #dlg .sd-mod header .cube{flex:none;width:18px;height:18px}
+  #dlg .sd-mod header .n{padding:1px 7px;border-radius:4px;background:#0D0B07;color:#FFB547;text-shadow:0 0 6px rgba(255,181,71,.6);box-shadow:inset 0 1px 2px rgba(0,0,0,.9)}
+  #dlg .sd-mod .tube,#dlg .sd-mod .cds{margin-left:12px;margin-right:12px}
+  #dlg .sd-mod:hover{border-color:color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.1))}
+  /* barras: vúmetro de LEDs segmentado */
+  #dlg .sd .tube{height:8px;border-radius:3px;background:#0B0C0E;box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.05)}
+  #dlg .sd .tube i{border-radius:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px);box-shadow:0 0 8px var(--bc,var(--c))}
+  /* códigos de práctica: teclas beige */
+  #dlg .cds a{color:#2B2A26;border:0;border-radius:5px;padding:3px 8px 5px 17px;background:linear-gradient(180deg,#E9E3D2,#CFC6AE);box-shadow:inset 0 -2px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+  #dlg .cds a::before{top:calc(50% - 1px);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 4px var(--bc)}
+  #dlg .cds a.st{color:#1C1B18;font-weight:700;background:linear-gradient(180deg,#F3E2B4,#DCC48A);box-shadow:inset 0 -2px 0 #B89F5E,inset 0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(0,0,0,.5)}
+  #dlg .cds a:hover,#dlg .cds a:focus-visible{color:#000;transform:translateY(1px);box-shadow:inset 0 -1px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.8),0 1px 1px rgba(0,0,0,.5)}
+  #dlg .cds .mo{border:0;border-radius:5px;color:#C7C9CE;background:linear-gradient(180deg,#34363B,#232428);box-shadow:inset 0 -2px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12)}
+  /* bloques: tarjetas grafito con teclas oscuras */
+  #dlg .sd-bl{border:0;border-left:3px solid var(--bc);border-radius:10px;background:linear-gradient(180deg,#202226,#1A1B1E);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px -14px rgba(0,0,0,.9)}
+  #dlg .sd-bl .h span{font-family:var(--mono)}
+  #dlg .sd-bl .a button,#dlg .sd-bl .a a{border:0;border-radius:999px;color:#E6E7EA;background:linear-gradient(180deg,#34363B,#232428);box-shadow:inset 0 -2px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6);transition:transform .12s,box-shadow .12s}
+  #dlg .sd-bl .a button:hover,#dlg .sd-bl .a a:hover{color:#fff;box-shadow:inset 0 -2px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px var(--bc)}
+  #dlg .sd-bl .a button:active,#dlg .sd-bl .a a:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #141517}
+  /* frontal inferior del servidor: pilotos, rejilla y chapa de modelo */
+  .sd-face{display:flex;align-items:center;gap:8px;margin:22px -30px -32px;padding:12px 30px;border-top:1px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);background:#131417}
+  .sd-face .led{width:6px;height:6px;border-radius:50%;background:#3DDC84;box-shadow:0 0 6px #3DDC84;animation:lampBlink 2.2s steps(1) infinite}
+  .sd-face .led.a{background:#FFB547;box-shadow:0 0 6px #FFB547;animation-duration:.7s}
+  .sd-face .sd-vent{flex:1;height:10px;margin:0 6px;background:repeating-linear-gradient(90deg,#08090A 0 3px,transparent 3px 7px);border-radius:2px}
+  .sd-face span:last-child{font:600 9px var(--mono);letter-spacing:.16em;color:#6E727A;text-transform:uppercase;white-space:nowrap}
+  @media (max-width:700px){ .sd-face{margin:20px -16px -24px;padding:11px 16px} #dlg .sd-isow{margin:8px 8px 28px} #dlg .sd-desc{padding-left:40px} }
+  @media (prefers-reduced-motion:reduce){ .sd-face .led,.pd-k div::before{animation:none} }
 </style>
 </head>
 <body>
@@ -4191,18 +4267,38 @@ function renderList(){
   if(curCat !== "Todos" && vis.length && !vis.some(([, i]) => i === prSel)) prShow(vis[0][1]);
   else prShow(prSel, false, true);
 }
+/* dashboard del bloque: qué servidores del stack usa (STACK_EV) y cuánto pesa en el curso */
+const STK_SHORT = { sys: ["sistemas", "systems"], net: ["redes", "network"], ctr: ["docker", "docker"], srv: ["servicios", "services"], sec: ["seguridad", "security"], soc: ["siem", "siem"], cld: ["cloud", "cloud"] };
+function blkStats(p){
+  const mine = new Set(Object.keys(PRAC).filter(x => PRAC[x][0] === p.id)), course = [...mine].filter(x => x !== "EXTRA");
+  let mods = 0;
+  const rows = STACK.map((c, si) => { const ev = STACK_EV[c.k] || [], hit = new Set();
+    ev.forEach(a => { const h = a.filter(x => mine.has(x)); if(h.length) mods++; h.forEach(x => hit.add(x)); });
+    return { id: si, lab: (STK_SHORT[c.k] || [c.k, c.k])[LANG === "en" ? 1 : 0], col: c.color, n: hit.size, name: c.name[LANG] }; });
+  const used = rows.filter(r => r.n).sort((a, b) => b.n - a.n).slice(0, 5);
+  return { n: course.length, stars: [...mine].filter(x => PRAC[x][3]).length, mods, used };
+}
+function blkDash(p){
+  const B = blkStats(p), en = LANG === "en", tot = B.n;
+  const rows = B.used.map(r => ({ ...r, tip: `${r.name}: ${r.n}/${tot} ${en ? "practicals" : "prácticas"}` }));
+  return `<div class="pd"><div class="pd-row">${liquidGauge(B.n, PRAC_N, "lq-p")}
+      <div class="pd-k"><div><b>${B.n}</b><span>${en ? "practicals" : "prácticas"}</span></div><div><b>${B.stars}</b><span>${en ? "highlights" : "destacadas"}</span></div><div><b>${B.mods}</b><span>${en ? "modules" : "módulos"}</span></div></div></div>
+    <div class="pd-iso"><h5>// ${en ? "stack it runs on" : "stack que usa"}<small>${en ? "tap a bar" : "pulsa una barra"}</small></h5>${isoBars(rows, en ? "Stack servers used" : "Servidores del stack que usa", "s", 1.25)}</div></div>`;
+}
 function prShow(i, fly = true, hoverOnly = false){
   prSel = i; const p = PROJECTS[i]; if(!p) return; const lp = L(p), c = prColor(p), en = LANG === "en", panel = $("#pr-panel"); if(!panel) return;
   panel.style.setProperty("--c", c);
   panel.innerHTML = `<div class="scp">
     <div class="scp-top"><span class="scp-ico">${ICON(AU_ICON_P[p.area] || "server")}</span><div class="scp-plate"><small><b>RACK-0${i + 1}</b> · ${esc(p.host)}</small><small>${esc(PIP[p.id] || "")} · ${esc(tx(PZONE[p.id] || ""))}</small></div>${pill(p.status)}</div>
-    <h3>${esc(lp.title)}</h3><p>${esc(lp.short)}.</p><p class="scp-sub">${esc(lp.problem)}</p>
+    <h3>${esc(lp.title)}</h3><p>${esc(lp.short)}.</p>
+    ${p.page ? blkDash(p) : `<p class="scp-sub">${esc(lp.problem)}</p>`}
     <div class="scp-chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
     <div class="scp-act"><button type="button" class="btn primary" id="pr-open">${en ? "Open file" : "Abrir ficha"} →</button>${p.page ? `<a class="btn scp-all" href="${p.page}">${en ? `All ${p.n}` : `Las ${p.n}`} ${en ? "practicals" : "prácticas"} ↗</a>` : ""}${p.doc ? `<a class="btn scp-doc" href="${p.doc}" target="_blank" rel="noopener" title="${en ? "Documentation (PDF)" : "Documentación (PDF)"}" aria-label="${en ? "Documentation (PDF)" : "Documentación (PDF)"}">${ICON("file")}</a>` : ""}
       <span class="scp-n"><b>${String(i + 1).padStart(2, "0")}</b>/${String(PROJECTS.length).padStart(2, "0")}</span>
       <button type="button" class="scp-nav" id="pr-prev" aria-label="${en ? "Previous" : "Anterior"}">${ARW_L}</button><button type="button" class="scp-nav" id="pr-next" aria-label="${en ? "Next" : "Siguiente"}">${ARW_R}</button></div>
     <div class="scp-face" aria-hidden="true"><i class="led"></i><i class="led a"></i><span class="scp-vent"></span><span class="scp-badge">JASANCHO · ${esc(p.area || "")}</span></div></div>`;
   $("#pr-open").onclick = () => openProject(p);
+  panel.querySelectorAll(".pd-iso .sbar").forEach(g => g.onclick = () => openStack(+g.dataset.s));
   $("#pr-prev").onclick = () => prShow((i - 1 + PROJECTS.length) % PROJECTS.length);
   $("#pr-next").onclick = () => prShow((i + 1) % PROJECTS.length);
   const lab = LABX(); if(lab && lab.pr && !hoverOnly) lab.pr.select(i, fly);
@@ -4323,34 +4419,35 @@ window.rkPick = i => { rkUser3 = true; if(i === rkSel3 && $("#rk-panel")) openSt
 let curStk = null, stkFocus = false;
 const ISO = (x, y, z, u) => [(x - y) * .866 * u, (x + y) * .5 * u - z * u];
 const pts = a => a.map(q => q.map(v => v.toFixed(1)).join(",")).join(" ");
-function isoChart(S){
-  const u = 34, gap = 1.55, max = Math.max(1, ...S.per.map(x => x.n)), en = LANG === "en";
+function isoChart(S){ const en = LANG === "en";
+  return isoBars(S.per.map(({ p, n, tot }) => ({ id: p.id, lab: p.host, col: prColor(p), n, tip: `${L(p).title}: ${n}/${tot} ${en ? "practicals" : "prácticas"}` })), en ? "Practicals per block" : "Prácticas por bloque", "b"); }
+function isoBars(rows, aria, key, hm = 2.6){
+  const u = 34, gap = 1.55, max = Math.max(1, ...rows.map(x => x.n));
   const P2 = (x, y, z) => ISO(x, y, z, u);
   let all = [];
-  const bars = S.per.map(({ p, n, tot }, k) => {
-    const x = k * gap, h = n ? .35 + n / max * 2.6 : 0, col = prColor(p);
+  const bars = rows.map(({ id, lab, col, n, tip }, k) => {
+    const x = k * gap, h = n ? .35 + n / max * hm : 0;
     const top = [P2(x, 0, h), P2(x + 1, 0, h), P2(x + 1, 1, h), P2(x, 1, h)];
     const left = [P2(x, 1, 0), P2(x + 1, 1, 0), P2(x + 1, 1, h), P2(x, 1, h)];
     const right = [P2(x + 1, 0, 0), P2(x + 1, 1, 0), P2(x + 1, 1, h), P2(x + 1, 0, h)];
     all.push(...top, ...left, ...right, P2(x + .5, 3.1, 0));
     const c = P2(x + .5, .5, h), tm = `matrix(.866,.5,-.866,.5,${c[0].toFixed(1)},${c[1].toFixed(1)})`;
     const lb = P2(x + .5, 3.05, 0), lm = `matrix(.866,-.5,.866,.5,${lb[0].toFixed(1)},${lb[1].toFixed(1)})`;
-    const tip = `${L(p).title}: ${n}/${tot} ${en ? "practicals" : "prácticas"}`;
     return n
-      ? `<g class="sbar" data-b="${p.id}" style="--bc:${col};--d:${k}"><title>${esc(tip)}</title><polygon class="l" points="${pts(left)}"/><polygon class="r" points="${pts(right)}"/><polygon class="t" points="${pts(top)}"/><text transform="${tm}" class="iv">${n}</text><text transform="${lm}" class="il">${esc(p.host)}</text></g>`
-      : `<g class="sbar off" data-b="${p.id}" style="--bc:${col};--d:${k}"><title>${esc(tip)}</title><polygon class="t" points="${pts(top)}"/><text transform="${lm}" class="il">${esc(p.host)}</text></g>`;
+      ? `<g class="sbar" data-${key}="${id}" style="--bc:${col};--d:${k}"><title>${esc(tip)}</title><polygon class="l" points="${pts(left)}"/><polygon class="r" points="${pts(right)}"/><polygon class="t" points="${pts(top)}"/><text transform="${tm}" class="iv">${n}</text><text transform="${lm}" class="il">${esc(lab)}</text></g>`
+      : `<g class="sbar off" data-${key}="${id}" style="--bc:${col};--d:${k}"><title>${esc(tip)}</title><polygon class="t" points="${pts(top)}"/><text transform="${lm}" class="il">${esc(lab)}</text></g>`;
   }).join("");
-  const W = (S.per.length - 1) * gap + 1;
+  const W = (rows.length - 1) * gap + 1;
   const fl = [P2(-.4, -.4, 0), P2(W + .4, -.4, 0), P2(W + .4, 3.4, 0), P2(-.4, 3.4, 0)]; all.push(...fl);
   let grid = ""; for(let g = 0; g <= Math.ceil(W + .8); g++){ const a = P2(-.4 + g, -.4, 0), b = P2(-.4 + g, 3.4, 0); grid += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`; }
   for(let g = 0; g <= 3; g++){ const a = P2(-.4, -.4 + g * 1.266, 0), b = P2(W + .4, -.4 + g * 1.266, 0); grid += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`; }
   const xs = all.map(q => q[0]), ys = all.map(q => q[1]), x0 = Math.min(...xs) - 8, y0 = Math.min(...ys) - 22, w = Math.max(...xs) - x0 + 8, hh = Math.max(...ys) - y0 + 8;
-  return `<svg class="sdi" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${hh.toFixed(0)}" role="img" aria-label="${en ? "Practicals per block" : "Prácticas por bloque"}"><polygon class="fl" points="${pts(fl)}"/><g class="gr">${grid}</g>${bars}</svg>`;
+  return `<svg class="sdi" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${hh.toFixed(0)}" role="img" aria-label="${esc(aria)}"><polygon class="fl" points="${pts(fl)}"/><g class="gr">${grid}</g>${bars}</svg>`;
 }
-function liquidGauge(n, tot){
+function liquidGauge(n, tot, cid = "lq-c"){
   const p = tot ? n / tot : 0, lv = 108 - p * 96, w = "M0 0 q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V140 H0 Z";
-  return `<div class="lq" style="--lv:${lv.toFixed(1)}px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="lq-c"><circle cx="60" cy="60" r="52"/></clipPath></defs>
-    <circle cx="60" cy="60" r="57" class="lq-ring"/><g clip-path="url(#lq-c)"><rect width="120" height="120" class="lq-bg"/><g class="lq-lv"><path class="lq-w2" d="${w}"/><path class="lq-w1" d="${w}"/></g><circle class="lq-b" cx="38" cy="96" r="2.4"/><circle class="lq-b b2" cx="74" cy="102" r="1.6"/><circle class="lq-b b3" cx="58" cy="100" r="2"/></g></svg>
+  return `<div class="lq" style="--lv:${lv.toFixed(1)}px"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="${cid}"><circle cx="60" cy="60" r="52"/></clipPath></defs>
+    <circle cx="60" cy="60" r="57" class="lq-ring"/><g clip-path="url(#${cid})"><rect width="120" height="120" class="lq-bg"/><g class="lq-lv"><path class="lq-w2" d="${w}"/><path class="lq-w1" d="${w}"/></g><circle class="lq-b" cx="38" cy="96" r="2.4"/><circle class="lq-b b2" cx="74" cy="102" r="1.6"/><circle class="lq-b b3" cx="58" cy="100" r="2"/></g></svg>
     <div class="lq-t"><b>${Math.round(p * 100)}<small>%</small></b><span>${n}/${tot}</span></div></div>`;
 }
 function fillStack(i){
@@ -4389,9 +4486,11 @@ function fillStack(i){
     <nav class="pj-nav" aria-label="${en ? "Other servers" : "Otros servidores"}">
       <button type="button" data-s="${prev}"><small>← ${en ? "previous" : "anterior"}</small>${esc(STACK[prev].name[LANG])}</button>
       <button type="button" data-s="${next}"><small>${en ? "next" : "siguiente"} →</small>${esc(STACK[next].name[LANG])}</button>
-    </nav></div>`;
+    </nav>
+    <div class="sd-face" aria-hidden="true"><i class="led"></i><i class="led a"></i><span class="sd-vent"></span><span>JASANCHO SYSTEM/87 · SRV-0${i + 1}</span></div></div>`;
   const body = $("#dlg-body"), iso = body.querySelector(".sdi");
-  body.querySelectorAll("[data-s]").forEach(b => b.onclick = () => openStack(+b.dataset.s));
+  body.querySelectorAll(".pj-nav [data-s]").forEach(b => b.onclick = () => openStack(+b.dataset.s));
+  iso.querySelectorAll(".sbar:not(.off)").forEach(g => g.onclick = () => openProject(P(g.dataset.b)));
   body.querySelectorAll("[data-p]").forEach(b => b.onclick = () => openProject(P(b.dataset.p)));
   body.querySelectorAll(".mo").forEach(b => b.onclick = () => { const x = b.nextElementSibling, o = b.getAttribute("aria-expanded") === "true"; x.hidden = o; b.setAttribute("aria-expanded", !o); b.textContent = o ? "+" + x.children.length : "−"; });
   const hl = ids => { iso.classList.toggle("hl", !!ids); iso.querySelectorAll(".sbar").forEach(g => g.classList.toggle("on", !!ids && ids.includes(g.dataset.b))); };
