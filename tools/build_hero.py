@@ -5,7 +5,7 @@ Sustituye en el paquete la portada (Sx, con los modelos de tools/blender/portada
 """
 import hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-lab, idx, src, bg = (os.path.join(ROOT, *p) for p in (("vendor", "lab3d.js"), ("index.html",), ("tools", "hero_map.js"), ("tools", "fondo_pistas.js")))
+lab, idx, src, bg = (os.path.join(ROOT, *p) for p in (("vendor", "lab3d.js"), ("index.html",), ("tools", "hero_map.js"), ("tools", "fondo.js")))
 
 
 def build(path):
