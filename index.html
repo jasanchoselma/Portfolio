@@ -40,7 +40,7 @@
 <link rel="canonical" href="https://jasancho.com/">
 <link rel="author" href="/humans.txt">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="/vendor/lab3d.js?v=9fedeaafec">
+<link rel="modulepreload" href="/vendor/lab3d.js?v=cccb82235f">
 <link rel="preload" href="/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1320,10 +1320,13 @@
   @media (max-width:1040px){ .map-main{grid-template-columns:1fr} #hero-stage{--H:520px!important;margin:0!important} .map-side{max-height:none} .ms-z{grid-template-columns:repeat(2,minmax(0,1fr))} .ms-k{overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:700px){ #hero-stage{--H:480px!important;margin:0 -10px!important} .ms-z button{padding:8px;gap:8px} .ms-z b{font-size:12.5px} .ms-z small{font-size:10px} .map .ms-z .ico{width:28px;height:28px} .ms-k{grid-template-columns:1fr} #hero-stage .l3d.mzl>b{padding:2px 6px 2px 3px!important} #hero-stage .l3d .ico{width:14px;height:14px} #hero-stage .l3d.mk small{display:none} #hero-stage .l3d.kt>b{white-space:normal;width:190px} }
   html.map-full,html.map-full body{overflow:hidden!important}
-  html.map-full body *{visibility:hidden} html.map-full #gl,html.map-full .map,html.map-full .map *{visibility:visible}
+  html.map-full body *{visibility:hidden} html.map-full #gl,html.map-full .map,html.map-full .map *,html.map-full .cur-dot,html.map-full .cur-ring{visibility:visible}
+  html.map-full .map-x{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;font-size:14px;font-weight:600;color:#0D0E10;background:#F2F2F4;border-color:#F2F2F4} html.map-full .map-x:hover{background:#fff;border-color:#fff}
+  .map-x kbd{font:600 11px var(--mono);color:#3A3C42;background:#D9DADF;border:0;border-radius:5px;padding:2px 6px} @media (pointer:coarse){ .map-x kbd{display:none} }
+  .map-tip{display:none;position:absolute;left:calc(50% - 170px);bottom:10px;transform:translateX(-50%);z-index:6;margin:0;padding:9px 16px;border-radius:999px;background:rgba(18,19,23,.86);border:1px solid var(--line-2);font:500 13px/1.35 var(--sans);color:var(--text);white-space:nowrap;pointer-events:none;transition:opacity .5s} @media (min-width:1041px){ html.map-full .map-main{position:relative} html.map-full .map-tip{display:block} } .map-tip.off{opacity:0}
   html.map-full .map{position:fixed!important;inset:0;z-index:9000;display:flex;flex-direction:column;padding:16px 24px!important}
   html.map-full .map-main{flex:1;min-height:0;margin:0;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr)} html.map-full .map-side{max-height:100%;min-height:0}
-  html.map-full #hero-stage{--H:100%!important;height:100%!important;margin:0!important}
+  html.map-full #hero-stage{touch-action:none;--H:100%!important;height:100%!important;margin:0!important}
   html.map-full .map .syslog,html.map-full .map .map-foot{display:none} html.map-full .map .kpis{border-radius:20px;border-bottom:1px solid rgba(255,255,255,.09)!important}
   @media (min-width:1041px){ html.nogl .ms-z{grid-template-columns:repeat(3,minmax(0,1fr))} }
   @media (max-width:1040px){ html.map-full .ms-k{flex:none} html.map-full .map{padding:12px!important} html.map-full .map-main{grid-template-columns:1fr;grid-template-rows:minmax(0,1.3fr) minmax(0,1fr)} html.map-full .map-side{overflow-y:auto} html.map-full .map .kpis{display:none} }
@@ -2224,7 +2227,8 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   .sk-map i.on{background:var(--bc);box-shadow:0 0 6px color-mix(in srgb,var(--bc) 55%,transparent);animation:skPop .45s both;animation-delay:calc(var(--k)*22ms)}
   @keyframes skPop{from{transform:scale(.2);opacity:0}}
   #rk-panel .scp-act{flex-wrap:wrap}
-  #rk-panel .scp-act .btn.primary{flex:1 0 auto}
+  @media (min-width:1041px){ #pr-panel .scp-act:has(#pr-doc,.btn-ico,.scp-doc)>.btn.primary{flex:1 1 calc(100% - 70px);justify-content:center} }
+  #rk-panel .scp-act .btn.primary{flex:1 0 auto} @media (min-width:1041px){ #rk-panel .scp-act .btn.primary{flex-basis:100%;justify-content:center} }
   @keyframes lqMorph{0%{border-radius:42% 58% 63% 37%/44% 38% 62% 56%}33%{border-radius:63% 37% 41% 59%/58% 61% 39% 42%}66%{border-radius:36% 64% 57% 43%/37% 52% 48% 63%}100%{border-radius:55% 45% 35% 65%/62% 40% 60% 38%}}
 
   /* ---------- STACK: dashboard (isométrico + líquido) ---------- */
@@ -2690,7 +2694,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
-<script type="module" src="/vendor/lab3d.js?v=9fedeaafec"></script>
+<script type="module" src="/vendor/lab3d.js?v=cccb82235f"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 
@@ -3317,10 +3321,11 @@ function drawAudit(){
   const pickIP=()=>["203.0.113.","198.51.100.","192.0.2."][Math.floor(Math.random()*3)]+(2+Math.floor(Math.random()*250));
   lampEl.wan.setAttribute("fill",C.vio);
 
+  let netVis=!document.documentElement.classList.contains("gl");
   /* ---- anillos y textos flotantes ---- */
   const rings=[];
-  function ring(x,y,color,r0,r1,dur,w=1.5,alpha=.9){ if(reduce) return; const c=el("circle",{cx:x,cy:y,r:r0,fill:"none",stroke:color,"stroke-width":w},ringLayer); rings.push({c,r0,r1,t0:performance.now(),dur,alpha}); }
-  function floatText(x,y,txt,color){ if(reduce) return; const tx=el("text",{x,y,"text-anchor":"middle",fill:color,"font-family":"Martian Mono,monospace","font-size":9,"font-weight":700},ringLayer); tx.textContent=txt; rings.push({c:tx,text:true,y0:y,t0:performance.now(),dur:950,alpha:1}); }
+  function ring(x,y,color,r0,r1,dur,w=1.5,alpha=.9){ if(reduce||!netVis) return; const c=el("circle",{cx:x,cy:y,r:r0,fill:"none",stroke:color,"stroke-width":w},ringLayer); rings.push({c,r0,r1,t0:performance.now(),dur,alpha}); }
+  function floatText(x,y,txt,color){ if(reduce||!netVis) return; const tx=el("text",{x,y,"text-anchor":"middle",fill:color,"font-family":"Martian Mono,monospace","font-size":9,"font-weight":700},ringLayer); tx.textContent=txt; rings.push({c:tx,text:true,y0:y,t0:performance.now(),dur:950,alpha:1}); }
 
   /* ---- KPIs ---- */
   let blocked=340+Math.floor((Date.now()/1000)%86400/18);
@@ -3341,6 +3346,7 @@ function drawAudit(){
     const ub=$("#k-upbar"); if(ub){ ub.style.transform=`scaleX(${Math.max(0,Math.min(1,(up-99)/1))})`; ub.classList.toggle("bad",!!incStart); }
   }
   setInterval(kpis,1000);
+  setInterval(()=>{ if(incStart&&!document.hidden) $("#sev").textContent=`${t("inc1")} · ${((Date.now()-incStart)/1000).toFixed(0)} s`; },500);
 
   /* ---- incidente dramático ---- */
   let alarmTimer=null, alarmNode=null;
@@ -3401,9 +3407,11 @@ function drawAudit(){
   /* ---- bucle principal: radar, latido, paquetes, anillos ---- */
   const pingLast={}; let lastPkt=0,lastAtk=0,nextAtk=1400,lastBeat=0;
   const radarNodes=NODES.filter(n=>!n.cloud).map(n=>({n,phi:((Math.atan2(n.y-250,n.x-350)*180/Math.PI)+360)%360}));
-  let netVis=true; if("IntersectionObserver" in window) new IntersectionObserver(es=>{ netVis=es[0].isIntersecting; },{rootMargin:"120px"}).observe(svg);
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ const on=es[0].isIntersecting; if(on&&!netVis&&!reduce) requestAnimationFrame(loop); netVis=on; },{rootMargin:"120px"}).observe(svg);
+  window.onShieldHit=hitFW;
   function loop(ts){
-    if(!document.hidden&&netVis&&!document.documentElement.classList.contains("desk-on")){
+    if(!netVis) return;
+    if(!document.hidden&&!document.documentElement.classList.contains("desk-on")){
       const ang=-((ts/9000)%1)*360; sw.setAttribute("transform",`rotate(${ang.toFixed(2)} 350 250)`);
       const lead=((ang-30)%360+360)%360;
       radarNodes.forEach(({n,phi})=>{ const d=((phi-lead)%360+360)%360; if((d<5||d>355)&&ts-(pingLast[n.k]||0)>3000&&n.k!==alarmNode){ pingLast[n.k]=ts; ring(n.x,n.y,C.vio,10,36,800,1.2,.7); nodeEl[n.k].classList.add("pinged"); setTimeout(()=>nodeEl[n.k].classList.remove("pinged"),450); } });
@@ -3414,20 +3422,11 @@ function drawAudit(){
       for(let i=rings.length-1;i>=0;i--){ const r=rings[i], p=Math.max(0,(ts-r.t0)/r.dur); if(p>=1){ r.c.remove(); rings.splice(i,1); continue; }
         if(r.text){ r.c.setAttribute("y",(r.y0-14*p).toFixed(1)); r.c.setAttribute("opacity",(1-p).toFixed(2)); }
         else { r.c.setAttribute("r",(r.r0+(r.r1-r.r0)*(1-Math.pow(1-p,3))).toFixed(1)); r.c.setAttribute("stroke-opacity",(r.alpha*(1-p)).toFixed(2)); } }
-      if(incStart) $("#sev").textContent=`${t("inc1")} · ${((Date.now()-incStart)/1000).toFixed(1)} s`;
     }
     requestAnimationFrame(loop);
   }
-  if(!reduce){ for(let i=0;i<6;i++) spawnPkt(); requestAnimationFrame(loop); }
+  if(!reduce){ if(netVis) requestAnimationFrame(loop); }
   else setInterval(()=>{ blocked++; },2500);
-
-  /* ---- inclinación 3D del panel ---- */
-  const fine=matchMedia("(pointer:fine)").matches;
-  if(!reduce&&fine){
-    mapEl.addEventListener("pointermove",e=>{ const r=mapEl.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      mapEl.style.transform=`perspective(1400px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg)`; });
-    mapEl.addEventListener("pointerleave",()=>{ mapEl.style.transform=""; });
-  }
 
   /* ---- cifras de la portada ---- */
   let statsDone=false;
@@ -3452,7 +3451,7 @@ function drawAudit(){
     const sm=d.querySelector("h3 small"); if(sm) d.dataset.wm="/"+sm.textContent.split("/").pop(); }); }
 
   /* ---- botones magnéticos ---- */
-  if(!reduce&&fine){ let mag=null;
+  if(!reduce&&matchMedia("(pointer:fine)").matches){ let mag=null;
     document.addEventListener("pointermove",e=>{ const b=e.target.closest(".btn,.btn-cv,.hdr-btn,.act,.try button");
       if(mag&&mag!==b){ mag.style.transform=""; mag=null; } if(!b) return; mag=b;
       const r=b.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
@@ -4757,12 +4756,14 @@ function runJourney(){
 (function mapPanel(){
   const side = $("#map-side"), btn = $("#map-x"), root = document.documentElement, hero = $(".hero");
   const lab = () => $("#hero-stage").__stage, glyph = g => LOGOSET.has(g) ? LOGO(g) : `<i class="gt">${esc(g)}</i>`;
-  let zone = null;
+  let zone = null, tipT = 0;
+  const tip = document.createElement("p"); tip.className = "map-tip"; $("#hero-stage").after(tip);
   window.mapUI = () => {
     const en = LANG === "en", full = root.classList.contains("map-full");
-    btn.textContent = full ? (en ? "Close" : "Cerrar") : (en ? "Full screen" : "Ampliar"); btn.setAttribute("aria-pressed", full);
+    btn.innerHTML = full ? `<span aria-hidden="true">✕</span>${en ? "Close" : "Cerrar"}<kbd aria-hidden="true">Esc</kbd>` : (en ? "Full screen" : "Ampliar"); btn.setAttribute("aria-pressed", full);
+    tip.textContent = en ? "Drag to rotate · pick a zone to zoom in" : "Arrastra para girar · elige una zona para acercarte";
     if(!zone){
-      side.innerHTML = `<p class="ms-h"><b>${PRAC_N} ${t("practices")}</b>${en ? "Pick a zone to see its labs." : "Elige una zona para ver las suyas."}</p>
+      side.innerHTML = `<p class="ms-h"><b>${PRAC_N} ${t("practices")}</b>${full && innerWidth <= 1040 ? (en ? "Drag the map to rotate it and tap a zone." : "Arrastra el mapa para girarlo y toca una zona.") : (en ? "Pick a zone to see its labs." : "Elige una zona para ver las suyas.")}</p>
         <div class="ms-z">${PROJECTS.map(p => `<button type="button" data-z="${p.id}" style="--zc:${prColor(p)}">${LOGO(PLOGO[p.id])}<span><b>${esc(L(p).title)}</b><small>${esc(p.host)} · ${labCodes(p.id).length} ${t("practices")}</small></span></button>`).join("")}</div>`;
     } else {
       const p = P(zone);
@@ -4789,14 +4790,19 @@ function runJourney(){
   /* si el módulo 3D no llega a arrancar, se muestra el mapa en SVG */
   addEventListener("load", () => { if(!root.classList.contains("gl")) root.classList.add("nogl"); });
   /* pantalla completa: la escena sigue al tamaño de su caja, así que basta con ampliar la figura */
-  const setFull = on => {
+  const setFull = (on, pop) => {
     if(on === root.classList.contains("map-full")) return;
+    /* el botón «atrás» del móvil o del navegador también cierra */
+    if(on) history.pushState({map:1}, ""); else if(!pop && history.state && history.state.map) history.back();
+    clearTimeout(tipT); tip.classList.remove("off"); if(on) tipT = setTimeout(() => tip.classList.add("off"), 9000);
     if(on) hero.style.minHeight = Math.max(hero.offsetHeight, innerHeight * 2) + "px";
     root.classList.toggle("map-full", on);
     if(!on) hero.style.minHeight = "";
     const lz = window.v7lenis; if(lz) on ? lz.stop() : lz.start();
     window.mapUI(); btn.focus({preventScroll:true});
   };
+  addEventListener("popstate", () => setFull(false, true)); if(history.state && history.state.map) history.replaceState(null, "");
+  window.mapClose = () => setFull(false);
   btn.addEventListener("click", () => setFull(!root.classList.contains("map-full")));
   addEventListener("keydown", e => { if(e.key !== "Escape" || document.querySelector("dialog[open]")) return; if(root.classList.contains("map-full")) setFull(false); else if(zone && $("#map").contains(document.activeElement)) mapFocus(null, true); });
   window.mapUI();
