@@ -1,13 +1,6 @@
 // Escena de Stack: el armario, los siete servidores y la mesa vienen de Blender (tools/blender/rack.py);
 // aquí va lo que se mueve o cambia: cajones, luces, palancas, aguja, bobinas, pantallas y etiquetas.
 function bx(s) {
-  // losas de suelo técnico: la junta y los agujeros se calculan por píxel con su cobertura exacta (nada más fino que un píxel puede parpadear)
-  const SUELO = `
-    { vec2 P = vec2(vMapUv.x - .5, .5 - vMapUv.y) * 7.24, q = (P + 3.5) / .58333, c = floor(q), f = fract(q), w = fwidth(q) + 1e-5, d = min(f, 1. - f);
-      vec2 l = clamp((.015 - d) / w + .5, 0., 1.) * min(vec2(1.), .03 / w); float g = max(l.x, l.y), dentro = step(length(P), 3.478);
-      vec2 h = (f - .5) * 7., k = fract(h + .5) - .5; float a = max(w.x, w.y) * 7., cc = length((c + .5) * .58333 - 3.5);
-      float o = mix(clamp((.29 - length(k)) / a + .5, 0., 1.), .264, smoothstep(.45, .9, a)) * step(max(abs(h.x), abs(h.y)), 3.) * step(abs(mod(c.y * 7. + c.x * 3., 9.)), .5) * step(cc, 3.05);
-      diffuseColor.rgb *= mix(1., (.96 + .08 * fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5)) * (1. - .86 * max(g, o)), dentro); }`;
   return Yn(s, e => {
     const { scene } = e, W = 1.9, D = 1.3, DH = .36, GAP = .035, n = STACK.length, U = .26 + n * (DH + GAP) + .02, E = W - .16, N = D - .12, MX = .365;
     const mono = '"Courier New", monospace', plane = (w, h, map, x, y, z, parent) => { const m = new p.Mesh(new p.PlaneGeometry(w, h), map); m.position.set(x, y, z); parent.add(m); return m; };
@@ -70,7 +63,7 @@ function bx(s) {
 
     // --- piezas de Blender ---
     const reels = [], ids = ["sys", "net", "ctr", "srv", "sec", "soc", "cld"], scope = { value: 0 };
-    __m3load(e, "rack", { sala: ["sala"], suelo: ["suelo"], bandeja: ["bandeja"], frentes: [...ids, "bobina"] }, { suelo: SUELO }).then(m => {
+    __m3load(e, "rack", { sala: ["sala"], suelo: ["suelo"], bandeja: ["bandeja"], frentes: [...ids, "bobina"] }, { suelo: __m3suelo(7.24, 3.5, .58333, 3.478, 3.05) }).then(m => {
       m.suelo.castShadow = false; all.add(m.sala, m.suelo);
       T.forEach((t, i) => {
         t.dr.add(m[ids.includes(t.c.k) ? t.c.k : ids[i % 7]]); t.tray = m.bandeja.clone(); t.tray.position.z = -N / 2 - .025; t.tray.visible = false; t.dr.add(t.tray);

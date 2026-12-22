@@ -40,7 +40,7 @@
 <link rel="canonical" href="https://jasancho.com/">
 <link rel="author" href="/humans.txt">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="/vendor/lab3d.js?v=6838285fb6">
+<link rel="modulepreload" href="/vendor/lab3d.js?v=aa6179e617">
 <link rel="preload" href="/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1252,6 +1252,7 @@
   h2.title,h1{font-family:var(--disp,var(--mono))}
   .l3d{font-family:var(--sans);letter-spacing:-.01em;font-weight:500}
   .stage-cap{font-family:var(--sans);letter-spacing:-.01em}
+  @media (max-width:900px){ .stage-cap{left:8px;bottom:10px;padding:5px 10px;border-radius:9px;background:rgba(13,14,16,.78)} .stage-cap,.stage-cap span{color:#D5D8DE} }
   html{--ink:#000;--ink-2:#0a0a0a;--panel:#1d1d1f;--panel-2:#272729;--line:#2a2a2d;--line-2:#3a3a3d;
     --text:#f5f5f7;--soft:#d2d2d7;--muted:#a1a1a6;--dim:#86868b;--vio:#2997ff;--vio-2:#6cb6ff;--acc:#2997ff;
     --sans:-apple-system,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;--disp:-apple-system,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -2700,7 +2701,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
-<script type="module" src="/vendor/lab3d.js?v=6838285fb6"></script>
+<script type="module" src="/vendor/lab3d.js?v=aa6179e617"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 

@@ -40,7 +40,7 @@ def circ(r, cx=0., cy=0., seg=20):
 
 
 class Part:
-    def __init__(self, name): self.name, self.v, self.n, self.c, self.k, self.dens, self.stack = name, [], [], [], [], 1., [Matrix.Identity(4)]
+    def __init__(self, name): self.name, self.v, self.n, self.c, self.k, self.dens, self.stack, self.fuera = name, [], [], [], [], 1., [Matrix.Identity(4)], None
 
     # --- transformaciones anidadas: with part.at(x, y, z, ry=...) ---
     def at(self, x=0, y=0, z=0, rx=0, ry=0, rz=0):
@@ -64,11 +64,14 @@ class Part:
         V = np.array([self.stack[-1] @ Vector(p) for p in V]); T = np.array(T)
         a, b, c = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]; fn = np.cross(b - a, c - a); ar = np.linalg.norm(fn, axis=1); ok = ar > 1e-9
         T, fn, ar = T[ok], fn[ok], ar[ok]; un = fn / ar[:, None]
+        if self.fuera is not None: ve = un @ self.fuera < .8; dibuja = set(np.nonzero(ve)[0])                             # caras que nunca se van a ver: ni triángulos ni textura
+        else: dibuja = None
         key = {}; ids = np.array([key.setdefault(tuple(np.round(p, 5)), len(key)) for p in V]); by = [[] for _ in key]
         for f, t in enumerate(T):
             for q in t: by[ids[q]].append(f)
         lim = math.cos(math.radians(crease))
         for f, t in enumerate(T):
+            if dibuja is not None and f not in dibuja: continue
             for q in t:
                 fs = by[ids[q]]; w = sum(fn[g] for g in fs if un[g] @ un[f] > lim); w = w / (np.linalg.norm(w) or 1)
                 self.v.append(V[q]); self.n.append(w); self.c.append(m); self.k.append(self.dens)
@@ -137,17 +140,18 @@ class Part:
         self.tris(V, T, m, 80)
 
     # --- a Blender ---
-    def build(self, margin=.0025):
+    def build(self, margin=.0008):
         V = np.array(self.v); n = len(V) // 3; me = bpy.data.meshes.new(self.name)
         me.from_pydata([tuple(p) for p in V], [], [(3 * i, 3 * i + 1, 3 * i + 2) for i in range(n)]); ob = bpy.data.objects.new(self.name, me); bpy.context.scene.collection.objects.link(ob)
-        bpy.context.view_layer.objects.active = ob; ob.select_set(True); lay = me.uv_layers.new(name="u")
+        [o.select_set(o == ob) for o in bpy.context.scene.objects]                                      # solo esta: si no, las anteriores se quedan con parte de la textura
+        bpy.context.view_layer.objects.active = ob; lay = me.uv_layers.new(name="u")
         bm = bmesh.new(); bm.from_mesh(me); tag = bm.loops.layers.int.new("k")
         for f in bm.faces:
             for l in f.loops: l[tag] = l.vert.index
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-5)
         me2 = bpy.data.meshes.new(self.name + "w"); bm.to_mesh(me2); bm.free(); ob.data = me2                                  # soldada: así las islas de UV salen enteras
         bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
-        bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=margin, area_weight=.2, correct_aspect=False); bpy.ops.object.mode_set(mode="OBJECT"); self.pack(me2, margin)
+        bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=.0005, area_weight=.2, correct_aspect=False); bpy.ops.object.mode_set(mode="OBJECT"); self.pack(me2, margin)
         u = np.zeros(len(me2.loops) * 2, np.float32); me2.uv_layers.active.data.foreach_get("uv", u); k = np.zeros(len(me2.loops), np.int32); me2.attributes["k"].data.foreach_get("value", k)
         # el despliegue no sale idéntico en cada ejecución: con UV_CACHE se guarda y así se pueden hornear las texturas en procesos distintos
         cache = os.environ.get("UV_CACHE") and os.path.join(os.environ["UV_CACHE"], self.name + ".npz")
@@ -157,17 +161,17 @@ class Part:
         elif cache: np.savez(cache, k=k, u=u)
         self.keep = k; self.uv = u.reshape(-1, 2); me2.normals_split_custom_set([tuple(self.n[i]) for i in k]); self.ob = ob
         for p in me2.polygons: p.use_smooth = True
-        print(self.name, "triángulos", len(k) // 3); return self
+        t = self.uv.reshape(-1, 3, 2); d1, d2 = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]; uso = np.abs(d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]).sum() / 2
+        print(self.name, "triángulos", len(k) // 3, "· textura aprovechada", f"{uso:.0%}"); return self
 
     def pack(self, me, margin):
         n = len(me.loops); k = np.zeros(n, np.int32); me.attributes["k"].data.foreach_get("value", k); w = np.array(self.k)[k]
-        if np.ptp(w) < 1e-6: return
         u = np.zeros(n * 2, np.float32); lay = me.uv_layers.active.data; lay.foreach_get("uv", u); lay.foreach_set("uv", (u.reshape(-1, 2) * w[:, None].astype(np.float32)).ravel())
-        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.select_all(action="SELECT"); bpy.ops.uv.pack_islands(rotate=True, scale=True, margin=margin, margin_method="FRACTION"); bpy.ops.object.mode_set(mode="OBJECT")
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.select_all(action="SELECT"); bpy.ops.uv.pack_islands(rotate=True, scale=True, margin=margin, margin_method="FRACTION", shape_method="AABB"); bpy.ops.object.mode_set(mode="OBJECT")
 
-    def planar(self, R):
-        """UV de planta para el suelo"""
-        self.uv = np.array([(self.v[i][0] / (2 * R) + .5, self.v[i][2] / (2 * R) + .5) for i in self.keep], np.float32); self.ob.data.uv_layers.active.data.foreach_set("uv", self.uv.ravel()); return self
+    def planar(self, R, z=0):
+        """UV de planta para el suelo, con centro en (0, z)"""
+        self.uv = np.array([(self.v[i][0] / (2 * R) + .5, (self.v[i][2] - z) / (2 * R) + .5) for i in self.keep], np.float32); self.ob.data.uv_layers.active.data.foreach_set("uv", self.uv.ravel()); return self
 
     def bake(self, size, out, dist=.35, spp=48, edge=.012, quality=58, gain=1.):
         from PIL import Image, ImageFilter

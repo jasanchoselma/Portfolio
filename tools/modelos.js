@@ -1,7 +1,7 @@
 // Modelos hechos con Blender (tools/blender/*.py): lectura del .bin y material con el horneado.
 // __m3load(escenario, nombre, texturas) → promesa { pieza: Mesh }. Cada textura lleva R = oclusión, G = canto gastado, B = envejecido.
 function __m3mat(tex, extra = "") {
-  const m = new p.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 1 });
+  const m = new p.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 1, shadowSide: p.DoubleSide });                                          // doble cara en la sombra: los frentes no llevan trasera
   m.onBeforeCompile = s => {
     s.vertexShader = "attribute vec4 c4; varying vec4 vC;\n" + s.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\nvC = c4;");
     s.fragmentShader = "varying vec4 vC;\n" + s.fragmentShader
@@ -15,6 +15,14 @@ function __m3mat(tex, extra = "") {
   m.customProgramCacheKey = () => "modelo" + extra;
   return m;
 }
+// losas de suelo técnico: juntas y agujeros calculados por píxel con su cobertura exacta (nada más fino que un píxel puede parpadear)
+// u = lado que cubre la textura, m = media rejilla, l = lado de la losa, r = radio del suelo, a = hasta dónde hay losas con agujeros
+const __m3suelo = (u, m, l, r, a) => (f => `
+    { vec2 P = vec2(vMapUv.x - .5, .5 - vMapUv.y) * ${f(u)}, q = (P + ${f(m)}) / ${f(l)}, c = floor(q), f = fract(q), w = fwidth(q) + 1e-5, d = min(f, 1. - f);
+      vec2 l = clamp((.015 - d) / w + .5, 0., 1.) * min(vec2(1.), .03 / w); float g = max(l.x, l.y), dentro = step(length(P), ${f(r)});
+      vec2 h = (f - .5) * 7., k = fract(h + .5) - .5; float a = max(w.x, w.y) * 7., cc = length((c + .5) * ${f(l)} - ${f(m)});
+      float o = mix(clamp((.29 - length(k)) / a + .5, 0., 1.), .264, smoothstep(.45, .9, a)) * step(max(abs(h.x), abs(h.y)), 3.) * step(abs(mod(c.y * 7. + c.x * 3., 9.)), .5) * step(cc, ${f(a)});
+      diffuseColor.rgb *= mix(1., (.96 + .08 * fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5)) * (1. - .86 * max(g, o)), dentro); }`)(x => x.toFixed(5));
 const __m3url = f => "/vendor/3d/" + f + "?v=" + "MODELOS_V";
 async function __m3geo(name) {
   const r = await fetch(__m3url(name + ".bin")); if (!r.ok) throw Error(name + " " + r.status);
@@ -33,6 +41,17 @@ async function __m3geo(name) {
     await new Promise(r => setTimeout(r));                                                  // sin bloquear la página entre pieza y pieza
   }
   return out;
+}
+// junta varias piezas de la misma textura en una sola malla: [[pieza, x, y, z], …]
+function __m3une(ps) {
+  const g = new p.BufferGeometry(), nv = ps.reduce((a, [m]) => a + m.geometry.attributes.position.count, 0), I = new Uint32Array(ps.reduce((a, [m]) => a + m.geometry.index.count, 0));
+  for (const k of ["position", "normal", "uv", "c4"]) {
+    const a = ps[0][0].geometry.attributes[k], A = new a.array.constructor(nv * a.itemSize); let o = 0;
+    for (const [m, ...d] of ps) { const b = m.geometry.attributes[k].array; A.set(b, o); if (k === "position") for (let i = 0; i < b.length; i++) A[o + i] += d[i % 3]; o += b.length; }
+    g.setAttribute(k, new p.BufferAttribute(A, a.itemSize, a.normalized));
+  }
+  let o = 0, v = 0; for (const [m] of ps) { const b = m.geometry.index.array; for (let i = 0; i < b.length; i++) I[o + i] = b[i] + v; o += b.length; v += m.geometry.attributes.position.count; }
+  g.setIndex(new p.BufferAttribute(I, 1)); g.computeBoundingSphere(); const r = new p.Mesh(g, ps[0][0].material); r.castShadow = r.receiveShadow = true; return r;
 }
 const __m3tex = f => new Promise((ok, no) => {
   const i = new Image(); i.onerror = no; i.onload = () => {

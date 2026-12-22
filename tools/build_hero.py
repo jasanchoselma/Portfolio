@@ -1,7 +1,7 @@
-"""Mete tools/hero_map.js (mapa 3D de la portada) y tools/fondo_pistas.js (fondo) en vendor/lab3d.js y actualiza el ?v= de index.html.
+"""Mete las escenas de tools/*.js en vendor/lab3d.js y actualiza el ?v= de index.html.
 
 Uso: python3 -I tools/build_hero.py [ruta/a/esbuild]   (sin esbuild se inserta sin minificar)
-Sustituye en el paquete las funciones Sx (hasta "var Ri=") y Fx (hasta "var __hd=") completas.
+Sustituye en el paquete la portada (Sx), las escenas con modelos de Blender (modelos.js, rack_stack.js y proyectos.js, hasta "var Pd=") y el fondo (Fx, hasta "var __hd=").
 """
 import hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,14 +19,14 @@ s = open(lab, encoding="utf-8").read()
 a, b = re.search(r"function Fx\(\)\s*\{", s).start(), s.index("var __hd=")
 assert a < b, "no encuentro el fondo"
 s = s[:a] + build(bg) + s[b:]
-a, b = re.search(r"function Sx\(\w+\)\s*\{", s).start(), s.index("var Ri=")
+a, b = re.search(r"function Sx\(\w+\)\s*\{", s).start(), re.search(r"var Ri=|function __m3mat\(", s).start()
 assert a < b, "no encuentro la escena de la portada"
 s = s[:a] + code + s[b:]
-# escena de Stack con los modelos de Blender: desde la lectura de modelos (o bx, la primera vez) hasta "var Vc="
+# lectura de modelos y escenas de Stack y Proyectos: de "function __m3mat(" (con el servidor antiguo, "var Ri=", la primera vez) a "var Pd="
 mv = hashlib.sha256(b"".join(open(os.path.join(ROOT, "vendor", "3d", f), "rb").read() for f in sorted(os.listdir(os.path.join(ROOT, "vendor", "3d"))))).hexdigest()[:10]
-a, b = re.search(r"function (?:__m3mat\(|bx\(\w+\)\{return Yn)", s).start(), s.index("var Vc=()=>")
-assert a < b, "no encuentro la escena de Stack"
-s = s[:a] + (build(os.path.join(ROOT, "tools", "modelos.js")) + build(os.path.join(ROOT, "tools", "rack_stack.js"))).replace("MODELOS_V", mv) + s[b:]
+a, b = re.search(r"var Ri=|function __m3mat\(", s).start(), s.index("var Pd=()=>")
+assert a < b, "no encuentro las escenas con modelos"
+s = s[:a] + "".join(build(os.path.join(ROOT, "tools", f)) for f in ("modelos.js", "rack_stack.js", "proyectos.js")).replace("MODELOS_V", mv) + s[b:]
 # las mallas instanciadas pueden tener un destino por instancia (userData.picks)
 old = "if(!d)return null;let f=d.object;"
 if "userData.picks" not in s[:a]:
