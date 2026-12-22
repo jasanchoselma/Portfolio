@@ -51,6 +51,14 @@ class Part:
             def __exit__(s, *a): part.stack.pop()
         return Ctx()
 
+    def escala(self, k):
+        part = self
+
+        class Ctx:
+            def __enter__(s): part.stack.append(part.stack[-1] @ Matrix.Scale(k, 4))
+            def __exit__(s, *a): part.stack.pop()
+        return Ctx()
+
     def detail(self, k):
         """cuánta textura se lleva lo que se dibuje dentro (menos para lo que casi no se ve)"""
         part = self
@@ -72,9 +80,10 @@ class Part:
         lim = math.cos(math.radians(crease))
         for f, t in enumerate(T):
             if dibuja is not None and f not in dibuja: continue
+            mf = m(V[t].mean(0)) if callable(m) else m                                                      # el color puede depender del sitio
             for q in t:
                 fs = by[ids[q]]; w = sum(fn[g] for g in fs if un[g] @ un[f] > lim); w = w / (np.linalg.norm(w) or 1)
-                self.v.append(V[q]); self.n.append(w); self.c.append(m); self.k.append(self.dens)
+                self.v.append(V[q]); self.n.append(w); self.c.append(mf); self.k.append(self.dens)
 
     def plate(self, shape, depth, m, bevel=.008, holes=(), seg=2, back=False, bb=0., crease=48):
         """placa que mira a +z con la cara en z=0 y el fondo en z=-depth; bordes redondeados y agujeros biselados"""
@@ -138,6 +147,17 @@ class Part:
             for k in range(side):
                 a, b = j * side + k, j * side + (k + 1) % side; T += [(a, b, b + side), (a, b + side, a + side)]
         self.tris(V, T, m, 80)
+
+    def masa(self, bolas, m, voxel=.07, suave=6, ratio=.35, corte=None):
+        """bultos fundidos en una sola masa lisa (nubes, animales): [(x, y, z, radio x, radio y, radio z[, giro en z])]; corte = altura por debajo de la cual no se dibuja"""
+        bm = bmesh.new()
+        for x, y, z, a, b, c, *g in bolas:
+            bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1, matrix=Matrix.Translation((x, y, z)) @ Matrix.Rotation(g[0] if g else 0, 4, "Z") @ Matrix.Diagonal((a, b, c, 1)))
+        me = bpy.data.meshes.new("masa"); bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new("masa", me); bpy.context.scene.collection.objects.link(ob)
+        r = ob.modifiers.new("r", "REMESH"); r.mode = "VOXEL"; r.voxel_size = voxel; s = ob.modifiers.new("s", "SMOOTH"); s.iterations = suave; s.factor = .5; d = ob.modifiers.new("d", "DECIMATE"); d.ratio = ratio
+        ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); q = ev.to_mesh(); q.calc_loop_triangles(); V = [tuple(v.co) for v in q.vertices]; T = [tuple(t.vertices) for t in q.loop_triangles]
+        if corte is not None: T = [t for t in T if max(V[i][1] for i in t) > corte]
+        ev.to_mesh_clear(); bpy.data.objects.remove(ob); self.tris(V, T, m, 180)
 
     # --- a Blender ---
     def build(self, margin=.0008):

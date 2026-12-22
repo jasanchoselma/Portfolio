@@ -1,7 +1,7 @@
 """Mete las escenas de tools/*.js en vendor/lab3d.js y actualiza el ?v= de index.html.
 
 Uso: python3 -I tools/build_hero.py [ruta/a/esbuild]   (sin esbuild se inserta sin minificar)
-Sustituye en el paquete la portada (Sx), las escenas con modelos de Blender (modelos.js, rack_stack.js, proyectos.js, despliegue.js y auditoria.js, hasta "var Id=") y el fondo (Fx, hasta "var __hd=").
+Sustituye en el paquete la portada (Sx, con los modelos de tools/blender/portada.py), las escenas con modelos de Blender (modelos.js, rack_stack.js, proyectos.js, despliegue.js y auditoria.js, hasta "var Id=") y el fondo (Fx, hasta "var __hd=").
 """
 import hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

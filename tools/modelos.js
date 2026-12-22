@@ -53,6 +53,17 @@ function __m3une(ps) {
   let o = 0, v = 0; for (const [m] of ps) { const b = m.geometry.index.array; for (let i = 0; i < b.length; i++) I[o + i] = b[i] + v; o += b.length; v += m.geometry.attributes.position.count; }
   g.setIndex(new p.BufferAttribute(I, 1)); g.computeBoundingSphere(); const r = new p.Mesh(g, ps[0][0].material); r.castShadow = r.receiveShadow = true; return r;
 }
+// lo mismo con giro, escala y color: [[pieza, Matrix4, color], …]. Se usa cuando una pieza se repite muchas veces
+function __m3junta(ps) {
+  const g = new p.BufferGeometry(), nv = ps.reduce((a, [m]) => a + m.geometry.attributes.position.count, 0), ni = ps.reduce((a, [m]) => a + m.geometry.index.count, 0), P = new Float32Array(nv * 3), N = new Int8Array(nv * 4), U = new Uint16Array(nv * 2), C = new Uint8Array(nv * 4), I = new Uint32Array(ni), v = new p.Vector3(), n3 = new p.Matrix3(), k = new p.Color(); let o = 0, q = 0;
+  for (const [m, M, c] of ps) {
+    const { position: a, normal: b, uv, c4 } = m.geometry.attributes, ix = m.geometry.index.array, n = a.count; n3.getNormalMatrix(M); k.set(c || "#fff").convertLinearToSRGB(); if (!c) k.setRGB(1, 1, 1);
+    for (let i = 0; i < n; i++) { v.fromArray(a.array, i * 3).applyMatrix4(M).toArray(P, (o + i) * 3); v.set(b.array[i * 4], b.array[i * 4 + 1], b.array[i * 4 + 2]).applyMatrix3(n3).normalize(); N[(o + i) * 4] = v.x * 127; N[(o + i) * 4 + 1] = v.y * 127; N[(o + i) * 4 + 2] = v.z * 127; C[(o + i) * 4] = c4.array[i * 4] * k.r; C[(o + i) * 4 + 1] = c4.array[i * 4 + 1] * k.g; C[(o + i) * 4 + 2] = c4.array[i * 4 + 2] * k.b; C[(o + i) * 4 + 3] = c4.array[i * 4 + 3]; }
+    U.set(uv.array, o * 2); for (let i = 0; i < ix.length; i++) I[q + i] = ix[i] + o; o += n; q += ix.length;
+  }
+  g.setAttribute("position", new p.BufferAttribute(P, 3)); g.setAttribute("normal", new p.BufferAttribute(N, 4, true)); g.setAttribute("uv", new p.BufferAttribute(U, 2, true)); g.setAttribute("c4", new p.BufferAttribute(C, 4, true));
+  g.setIndex(new p.BufferAttribute(I, 1)); g.computeBoundingSphere(); const r = new p.Mesh(g, ps[0][0].material); r.castShadow = r.receiveShadow = true; return r;
+}
 // varios rótulos con un solo dibujo: [x, y, z, ancho, alto, u0, v0, u1, v1] sobre la misma textura
 const __m3quads = a => {
   const g = new p.BufferGeometry(), P = [], N = [], U = [], I = [];
