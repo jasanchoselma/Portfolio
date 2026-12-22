@@ -36,7 +36,7 @@ function Sx(s) {
     const zones = {}, ids = Object.keys(LAB_MAP), keys = [], proxies = [];
     const en = () => LANG === "en", tr = v => Array.isArray(v) ? v[en() ? 1 : 0] : v || "";
     const zoneHTML = id => { const c = prColor(P(id)); return `<b style="--zc:${c}">${LOGO(PLOGO[id])}${esc(P(id).host)}<em>${labCodes(id).length}</em></b>`; };
-    const crate = (color, x, y, z, g) => { L(new p.BoxGeometry(.56, .22, .26), ae(color, .6), x, y, z, g); for (let i = 0; i < 7; i++) L(new p.BoxGeometry(.012, .19, .275), ae("#15171B", .7), x - .24 + i * .08, y, z, g); };
+    const crate = (color, x, y, z, g) => { L(new p.BoxGeometry(.56, .22, .26), ae(color, .6), x, y, z, g); for (let i = 0; i < 4; i++) L(new p.BoxGeometry(.034, .17, .275), ae("#15171B", .7), x - .195 + i * .13, y, z, g); };
 
     ids.forEach((id, zi) => {
       const Z = LAB_MAP[id], pr = P(id), col = prColor(pr), codes = Object.keys(Z.k), cols = COLS[id], rows = Math.ceil(codes.length / cols);
@@ -47,8 +47,8 @@ function Sx(s) {
       const slab = new p.Mesh(new p.ExtrudeGeometry(rrect(w, d, .42), { depth: .24, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2, curveSegments: 10 }), ae("#16171A", .55));
       flat(slab, -.28); slab.castShadow = slab.receiveShadow = true; body.add(slab);
       const top = flat(new p.Mesh(new p.ShapeGeometry(rrect(w, d, .42), 10), topMat), .002); top.receiveShadow = true; body.add(top);
-      body.add(new p.Mesh(new p.TubeGeometry(loop(w + .02, d + .02, .43, 0), 140, .022, 6, true), fa()));
-      const edge = dt(col, .95), ring = new p.Mesh(new p.TubeGeometry(loop(w - .14, d - .14, .36, .012), 140, .02, 5, true), edge); g.add(ring);
+      body.add(new p.Mesh(new p.TubeGeometry(loop(w + .02, d + .02, .43, 0), 140, .034, 8, true), fa()));
+      const edge = dt(col, .95), ring = new p.Mesh(new p.TubeGeometry(loop(w - .14, d - .14, .36, .012), 140, .028, 6, true), edge); g.add(ring);
       const glow = Mx(col, w * 1.35, d * 1.5, .13); glow.position.y = -.3; g.add(glow);
       /* máquinas del enunciado */
       const stripe = dt(col), leds = new Hi(g, 130), mz = -d / 2 + .8, mach = [];
@@ -119,7 +119,7 @@ function Sx(s) {
     { const m = new p.MeshStandardMaterial({ color: "#9DA2AC", emissive: "#9CC4FF", emissiveIntensity: .02, roughness: 1 }), c = new p.Group(); c.scale.set(1.35, 1.05, 1.2); cloud.add(c);
       [[0, .05, 0, .56], [.5, -.06, .08, .44], [-.52, -.08, .02, .42], [.22, .3, -.06, .42], [-.24, .24, .12, .38], [.86, -.14, 0, .3], [-.86, -.16, .04, .28], [0, -.16, .32, .36]].forEach(([x, y, z, r]) => L(new p.SphereGeometry(r, 28, 18), m, x, y, z, c)); bake(c); }
     cloud.traverse(o => { o.userData = { still: 1 }; });
-    const orbit = new p.Mesh(new p.TorusGeometry(1.8, .008, 6, 100), dt(je.cyan, .5)); orbit.rotation.x = Math.PI / 2 - .25; cloud.add(orbit);
+    const orbit = new p.Mesh(new p.TorusGeometry(1.8, .016, 6, 100), dt(je.cyan, .34)); orbit.rotation.x = Math.PI / 2 - .25; cloud.add(orbit);
     const sats = [0, 1, 2].map(i => ({ a: i * 2.1 }));
     const inetLb = _n(e, "<b>internet</b>", cloud, "hn", 1.05);
     const cfAt = TALL ? V(-.4, 2.6, -9.8) : V(1, 3.1, -7.2), cf = new p.Group(); cf.position.copy(cfAt); world.add(cf);
@@ -128,7 +128,7 @@ function Sx(s) {
     const cfLb = _n(e, `<b>${LOGO("cloudflare")}cloudflare</b>`, cf, "hn", .5);
     const hub = new p.Group(); hub.position.copy(HUB); world.add(hub);
     { const b = new p.Group(); hub.add(b); L(new p.CylinderGeometry(1.5, 1.56, .24, 48), ae("#16171A", .55), 0, -.13, 0, b); const f = flat(new p.Mesh(new p.CircleGeometry(1.46, 48), topMat), .002); f.receiveShadow = true; b.add(f);
-      const q = new p.Mesh(new p.TorusGeometry(1.5, .022, 6, 64), fa()); q.rotation.x = Math.PI / 2; b.add(q); hub.leds = new Hi(hub, 60);
+      const q = new p.Mesh(new p.TorusGeometry(1.5, .034, 8, 96), fa()); q.rotation.x = Math.PI / 2; b.add(q); hub.leds = new Hi(hub, 60);
       const m = U2(Ne.AMBER, { add: (v, z, c, r) => hub.leds.add(v, z, c, r, new p.Matrix4().makeScale(1.25, 1.25, 1.25)) }); m.g.scale.setScalar(1.25); b.add(m.g); bake(b); }
     const hubLb = _n(e, "<b>router · WAN</b>", V(0, 1.25 * K, HUB.z * K), "hn", 0), hubAt = HUB.clone().add(V(0, .5, 0));
 
