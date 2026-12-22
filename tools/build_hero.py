@@ -22,6 +22,11 @@ s = s[:a] + build(bg) + s[b:]
 a, b = re.search(r"function Sx\(\w+\)\s*\{", s).start(), s.index("var Ri=")
 assert a < b, "no encuentro la escena de la portada"
 s = s[:a] + code + s[b:]
+# escena de Stack con los modelos de Blender: desde la lectura de modelos (o bx, la primera vez) hasta "var Vc="
+mv = hashlib.sha256(b"".join(open(os.path.join(ROOT, "vendor", "3d", f), "rb").read() for f in sorted(os.listdir(os.path.join(ROOT, "vendor", "3d"))))).hexdigest()[:10]
+a, b = re.search(r"function (?:__m3mat\(|bx\(\w+\)\{return Yn)", s).start(), s.index("var Vc=()=>")
+assert a < b, "no encuentro la escena de Stack"
+s = s[:a] + (build(os.path.join(ROOT, "tools", "modelos.js")) + build(os.path.join(ROOT, "tools", "rack_stack.js"))).replace("MODELOS_V", mv) + s[b:]
 # las mallas instanciadas pueden tener un destino por instancia (userData.picks)
 old = "if(!d)return null;let f=d.object;"
 if "userData.picks" not in s[:a]:
