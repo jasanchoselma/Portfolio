@@ -10,14 +10,8 @@ function wx(s) {
     const all = new p.Group(); all.visible = false; scene.add(all);                         // nada a la vista hasta que el modelo está entero
     let ready = false, start = null;
 
-    // varios rótulos con un solo dibujo: [x, y, z, ancho, alto, u0, v0, u1, v1] sobre la misma textura
-    const quads = a => {
-      const g = new p.BufferGeometry(), P = [], N = [], U = [], I = [];
-      a.forEach(([x, y, z, w, h, u0, v0, u1, v1], k) => { for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { P.push(x + (i - .5) * w, y + (j - .5) * h, z); N.push(0, 0, 1); U.push(i ? u1 : u0, 1 - (j ? v0 : v1)); } I.push(4 * k, 4 * k + 1, 4 * k + 2, 4 * k, 4 * k + 2, 4 * k + 3); });
-      g.setAttribute("position", new p.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new p.Float32BufferAttribute(N, 3)); g.setAttribute("uv", new p.Float32BufferAttribute(U, 2)); g.setIndex(I); return g;
-    };
     const TW = 540, TH = 310, plate = k => [k % 2 * 270 / TW, (100 + (k >> 1) * 105) / TH, (k % 2 * 270 + 252) / TW, (202 + (k >> 1) * 105) / TH];
-    const quieto = quads([[-.09, YC + .008, D / 2 - .028, .535, .096, 0, 0, 535 / TW, 96 / TH], ...[0, 2, 3].map(k => [-.185, YS[k] + .032, ZF - .006, .252, .102, ...plate(k)])]), movil = quads([[-.185, .032, -.006, .252, .102, ...plate(1)]]);
+    const quieto = __m3quads([[-.09, YC + .008, D / 2 - .028, .535, .096, 0, 0, 535 / TW, 96 / TH], ...[0, 2, 3].map(k => [-.185, YS[k] + .032, ZF - .006, .252, .102, ...plate(k)])]), movil = __m3quads([[-.185, .032, -.006, .252, .102, ...plate(1)]]);
     const rotulos = (j, i, c) => ct(TW, TH, (g, w, h) => {
       const l = g.createLinearGradient(0, 0, 0, 96); l.addColorStop(0, "#E9E6DE"); l.addColorStop(1, "#B9B6AE"); g.fillStyle = l; g.fillRect(0, 0, w, 98); g.fillStyle = c; g.fillRect(0, 0, 16, 98); g.fillStyle = "#24221E";
       g.font = "700 54px Helvetica, Arial, sans-serif"; g.fillText(j.host.toUpperCase(), 36, 67); g.font = "700 26px " + mono; g.textAlign = "right"; g.fillStyle = "#6A6353"; g.fillText("RACK-0" + (i + 1), 520, 63); g.textAlign = "left";

@@ -17,7 +17,6 @@ W, H, D = .95, 2.2, .95                                             # mueble
 E, UH = .81, .27                                                    # ancho y alto de una unidad
 YS, YM, YC = (1.19, .9, .61, .32), 1.632, 2.035                     # unidades (la segunda es el cajón), módulo grande y cabecera
 BRICK, BRICK2, MORT = mat("#A8553C", .7), mat("#8F4632", .72), mat("#7E776A", .8)
-ORANGE, ORANGE2 = mat("#B4602C", .72), mat("#8F4A22", .75)
 
 
 # ------------------------------------------------------------------ mueble
@@ -302,18 +301,6 @@ def consola(p):
     with p.at(.79, .765, .2, ry=-.5):                                # teléfono
         p.box(.17, .05, .2, RED, 0, .027, 0, .016, seg=2); p.box(.21, .035, .05, RED, 0, .092, -.05, .015, seg=2); [p.box(.045, .045, .06, RED, s * .085, .078, -.05, .014, seg=2) for s in (-1, 1)]
         with p.at(0, .054, .04, rx=-pi / 2): p.lathe([(.055, 0), (.055, .006), (.048, .01), (0, .01)], CREAM, 24); p.cyl(.018, .006, INK, 0, 0, .012, Z, 14)
-
-
-def silla(p):                                                       # el respaldo queda hacia la cámara
-    with p.at(0, .46, 0, rx=-pi / 2): p.plate(rrect(.52, .5, .13, seg=6), .085, ORANGE, .034, seg=4, bb=.03)
-    with p.at(0, .405, 0): p.box(.4, .03, .38, GRAPH, bevel=.01)
-    with p.at(0, .82, .25, rx=.12): p.plate(rrect(.48, .42, .13, seg=6), .075, ORANGE, .03, seg=4, bb=.03); [p.box(.3, .014, .006, ORANGE2, 0, y, .0, .003) for y in (-.07, .07)]
-    p.tube([(0, .41, .1), (0, .4, .27), (0, .5, .31), (0, .72, .275)], .02, CHROME, 10, 6)
-    for s in (-1, 1): p.tube([(s * .2, .41, .05), (s * .31, .42, .05), (s * .315, .6, .06), (s * .3, .635, -.02), (s * .3, .635, -.16)], .014, CHROME, 8, 5); p.box(.05, .026, .22, GRAPH, s * .3, .652, -.06, .011, seg=2)
-    p.cyl(.032, .26, CHROME, 0, .27, 0, Y, 18); p.cyl(.05, .08, GRAPH, 0, .13, 0, Y, 18)
-    for k in range(5):
-        a = k * 2 * pi / 5 + .3; x, z = math.sin(a), math.cos(a); p.tube([(x * .03, .125, z * .03), (x * .16, .11, z * .16), (x * .29, .075, z * .29)], .017, CHROME, 8, 3)
-        with p.at(x * .29, .036, z * .29, ry=a + .5): p.cyl(.034, .03, RUBBER, 0, 0, 0, X, 16); p.cyl(.013, .05, STEEL, 0, .03, 0, Y, 10)
 
 
 # ------------------------------------------------------------------ suelo y canaletas de cable

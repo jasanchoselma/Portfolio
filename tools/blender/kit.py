@@ -64,7 +64,7 @@ class Part:
         V = np.array([self.stack[-1] @ Vector(p) for p in V]); T = np.array(T)
         a, b, c = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]; fn = np.cross(b - a, c - a); ar = np.linalg.norm(fn, axis=1); ok = ar > 1e-9
         T, fn, ar = T[ok], fn[ok], ar[ok]; un = fn / ar[:, None]
-        if self.fuera is not None: ve = un @ self.fuera < .8; dibuja = set(np.nonzero(ve)[0])                             # caras que nunca se van a ver: ni triángulos ni textura
+        if self.fuera is not None: ve = (un @ np.atleast_2d(self.fuera).T).max(1) < .8; dibuja = set(np.nonzero(ve)[0])                             # caras que nunca se van a ver: ni triángulos ni textura
         else: dibuja = None
         key = {}; ids = np.array([key.setdefault(tuple(np.round(p, 5)), len(key)) for p in V]); by = [[] for _ in key]
         for f, t in enumerate(T):

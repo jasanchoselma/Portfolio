@@ -16,13 +16,13 @@ function __m3mat(tex, extra = "") {
   return m;
 }
 // losas de suelo técnico: juntas y agujeros calculados por píxel con su cobertura exacta (nada más fino que un píxel puede parpadear)
-// u = lado que cubre la textura, m = media rejilla, l = lado de la losa, r = radio del suelo (o [medio ancho, medio fondo, esquina]), a = hasta dónde hay losas con agujeros
-const __m3suelo = (u, m, l, r, a) => (f => `
-    { vec2 P = vec2(vMapUv.x - .5, .5 - vMapUv.y) * ${f(u)}, q = (P + ${f(m)}) / ${f(l)}, c = floor(q), f = fract(q), w = fwidth(q) + 1e-5, d = min(f, 1. - f);
+// u = lado que cubre la textura, m = media rejilla, l = lado de la losa, r = radio del suelo (o [medio ancho, medio fondo, esquina]), a = hasta dónde hay losas con agujeros, k = contraste de juntas y agujeros, s = suavizado en píxeles
+const __m3suelo = (u, m, l, r, a, k = .86, s = 1) => (f => `
+    { vec2 P = vec2(vMapUv.x - .5, .5 - vMapUv.y) * ${f(u)}, q = (P + ${f(m)}) / ${f(l)}, c = floor(q), f = fract(q), w = fwidth(q) * ${f(s)} + 1e-5, d = min(f, 1. - f);
       vec2 l = clamp((.015 - d) / w + .5, 0., 1.) * min(vec2(1.), .03 / w); float g = max(l.x, l.y), dentro = ${r.map ? `step(length(max(abs(P) - vec2(${f(r[0] - r[2])}, ${f(r[1] - r[2])}), 0.)), ${f(r[2])})` : `step(length(P), ${f(r)})`};
       vec2 h = (f - .5) * 7., k = fract(h + .5) - .5; float a = max(w.x, w.y) * 7., cc = length((c + .5) * ${f(l)} - ${f(m)});
       float o = mix(clamp((.29 - length(k)) / a + .5, 0., 1.), .264, smoothstep(.45, .9, a)) * step(max(abs(h.x), abs(h.y)), 3.) * step(abs(mod(c.y * 7. + c.x * 3., 9.)), .5) * step(cc, ${f(a)});
-      diffuseColor.rgb *= mix(1., (.96 + .08 * fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5)) * (1. - .86 * max(g, o)), dentro); }`)(x => x.toFixed(5));
+      diffuseColor.rgb *= mix(1., (.96 + .08 * fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5)) * (1. - ${f(k)} * max(g, o)), dentro); }`)(x => x.toFixed(5));
 const __m3url = f => "/vendor/3d/" + f + "?v=" + "MODELOS_V";
 async function __m3geo(name) {
   const r = await fetch(__m3url(name + ".bin")); if (!r.ok) throw Error(name + " " + r.status);
@@ -53,6 +53,12 @@ function __m3une(ps) {
   let o = 0, v = 0; for (const [m] of ps) { const b = m.geometry.index.array; for (let i = 0; i < b.length; i++) I[o + i] = b[i] + v; o += b.length; v += m.geometry.attributes.position.count; }
   g.setIndex(new p.BufferAttribute(I, 1)); g.computeBoundingSphere(); const r = new p.Mesh(g, ps[0][0].material); r.castShadow = r.receiveShadow = true; return r;
 }
+// varios rótulos con un solo dibujo: [x, y, z, ancho, alto, u0, v0, u1, v1] sobre la misma textura
+const __m3quads = a => {
+  const g = new p.BufferGeometry(), P = [], N = [], U = [], I = [];
+  a.forEach(([x, y, z, w, h, u0, v0, u1, v1], k) => { for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { P.push(x + (i - .5) * w, y + (j - .5) * h, z); N.push(0, 0, 1); U.push(i ? u1 : u0, 1 - (j ? v0 : v1)); } I.push(4 * k, 4 * k + 1, 4 * k + 2, 4 * k, 4 * k + 2, 4 * k + 3); });
+  g.setAttribute("position", new p.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new p.Float32BufferAttribute(N, 3)); g.setAttribute("uv", new p.Float32BufferAttribute(U, 2)); g.setIndex(I); return g;
+};
 const __m3tex = f => new Promise((ok, no) => {
   const i = new Image(); i.onerror = no; i.onload = () => {
     let c = i; if (Ht && i.width > 1024) { c = document.createElement("canvas"); c.width = c.height = i.width / 2; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); }      // móvil: un cuarto de memoria

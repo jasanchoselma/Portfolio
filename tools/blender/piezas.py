@@ -10,6 +10,7 @@ BRASS, GOLD, COPPER = mat("#C79A4B", .3, 1), mat("#D9AE57", .28, 1), mat("#B4683
 PCB, PCB2, CHIP = mat("#0F3F29", .5), mat("#1A3654", .5), mat("#17181A", .45)
 RED, AMBER, GREEN, BLUE, VIOLET = mat("#B5382C", .42), mat("#D98F2B", .45), mat("#3E8E57", .45), mat("#3269AE", .45), mat("#6C4F96", .45)
 WOOD, WOOD2, PAPER, RUBBER = mat("#8E5B34", .46), mat("#6F4526", .5), mat("#D6CEBA", .85), mat("#1B1B1C", .8)
+ORANGE, ORANGE2 = mat("#B4602C", .72), mat("#8F4A22", .75)
 SIX = [mat(c, .5) for c in ("#5FA944", "#E9B42C", "#E07E28", "#C93C36", "#84408F", "#1E8FC6")]
 
 
@@ -45,6 +46,18 @@ def teclado(p):
 def taza(p):
     with p.at(rx=-pi / 2): p.lathe([(.0, .0), (.036, 0), (.041, .005), (.044, .1), (.0425, .103), (.040, .1), (.038, .085)], CREAM, 24); p.lathe([(.0385, .08), (0, .08)], mat("#2A160B", .15), 24)
     p.ring(.026, .0065, CREAM, 18, 7, .048, .05, 0)
+
+
+def silla(p):                                                       # el respaldo queda hacia la cámara
+    with p.at(0, .46, 0, rx=-pi / 2): p.plate(rrect(.52, .5, .13, seg=6), .085, ORANGE, .034, seg=4, bb=.03)
+    with p.at(0, .405, 0): p.box(.4, .03, .38, GRAPH, bevel=.01)
+    with p.at(0, .82, .25, rx=.12): p.plate(rrect(.48, .42, .13, seg=6), .075, ORANGE, .03, seg=4, bb=.03); [p.box(.3, .014, .006, ORANGE2, 0, y, .0, .003) for y in (-.07, .07)]
+    p.tube([(0, .41, .1), (0, .4, .27), (0, .5, .31), (0, .72, .275)], .02, CHROME, 10, 6)
+    for s in (-1, 1): p.tube([(s * .2, .41, .05), (s * .31, .42, .05), (s * .315, .6, .06), (s * .3, .635, -.02), (s * .3, .635, -.16)], .014, CHROME, 8, 5); p.box(.05, .026, .22, GRAPH, s * .3, .652, -.06, .011, seg=2)
+    p.cyl(.032, .26, CHROME, 0, .27, 0, Y, 18); p.cyl(.05, .08, GRAPH, 0, .13, 0, Y, 18)
+    for k in range(5):
+        a = k * 2 * pi / 5 + .3; x, z = math.sin(a), math.cos(a); p.tube([(x * .03, .125, z * .03), (x * .16, .11, z * .16), (x * .29, .075, z * .29)], .017, CHROME, 8, 3)
+        with p.at(x * .29, .036, z * .29, ry=a + .5): p.cyl(.034, .03, RUBBER, 0, 0, 0, X, 16); p.cyl(.013, .05, STEEL, 0, .03, 0, Y, 10)
 
 
 def grupo(name, fs, size=0, out=None, paso=2, margin=.0008, fuera=None, **bake):
