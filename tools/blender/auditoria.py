@@ -13,21 +13,6 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 JUNTA = mat("#46301F", .7); ESM, ESM2, CAM, MADERA = mat("#24524F", .36), mat("#1B3E3C", .42), mat("#A9A190", .85), [mat(c, .5) for c in ("#573621", "#5F3D25", "#502F1A", "#664229", "#5A3822")]
 
 
-def poli(pts):                                                      # contorno cualquiera; el bisel mete cada vértice hacia dentro
-    a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1])); P = [Vector(q) for q in (pts if a > 0 else pts[::-1])]; n = len(P)
-
-    def f(i, hole=False):
-        k, q = -i if hole else i, []
-        for j in range(n):
-            u, v = (P[j] - P[j - 1]).normalized(), (P[(j + 1) % n] - P[j]).normalized(); a, b = Vector((-u.y, u.x)), Vector((-v.y, v.x)); q.append(tuple(P[j] + (a + b) * (k / max(.35, 1 + a.dot(b)))))
-        return q[::-1] if hole else q
-    return f
-
-
-def letrero(p, w, h, x=0, y=0, z=0, m=STEEL):                       # marco fino para un rótulo que dibuja la web
-    with p.at(x, y, z): p.plate(rrect(w + .05, h + .05, .012), .012, m, .004, [rrect(w, h, .004)], seg=1); p.box(w + .01, h + .01, .004, SAND, 0, 0, -.007, .001)
-
-
 def mesa(p, w=1.6, d=.8, cajones=1):
     with p.at(0, .76, 0, rx=-pi / 2): p.plate(rrect(w, d, .07, seg=5), .045, WOOD, .012, seg=3, bb=.01)
     p.box(w - .16, .05, d - .16, GRAPH, 0, .69, 0, .008)
@@ -299,19 +284,6 @@ def consola(p):
         a = k * 2.4; r = .1 + k % 3 * .05; q = [(-.35, 1.97, -.12), (-.35 + math.cos(a) * r * .5, 2.12 + k % 3 * .04, -.12 + math.sin(a) * r * .5), (-.35 + math.cos(a) * r * 1.5, 2.14 + k % 4 * .05, -.12 + math.sin(a) * r * 1.3)]; hoja(p, q, .036)
 
 
-def hoja(p, pts, w, m=None):                                        # hoja con nervio: dos tiras que se abren y se cierran
-    m = m or [mat("#3F7A41", .55), mat("#2F6637", .55), mat("#55904B", .55)][int(abs(pts[-1][0] * 97)) % 3]; P = []; A = [Vector(q) for q in pts]; n = 7
-    for k in range(n + 1): t = k / n; P.append((A[0] * (1 - t) ** 2 + A[1] * 2 * t * (1 - t) + A[2] * t * t, w * math.sin(pi * min(1, .12 + t * .88)) + .002))
-    V, T = [], []
-    for k, (c, r) in enumerate(P):
-        d = (P[min(k + 1, n)][0] - P[max(k - 1, 0)][0]).normalized(); s = d.cross(Vector((0, 1, 0)));  s = (s if s.length > .05 else Vector((1, 0, 0))).normalized(); u = s.cross(d); V += [tuple(c - s * r + u * r * .35), tuple(c), tuple(c + s * r + u * r * .35)]
-    for k in range(n):
-        for j in (0, 1): a = k * 3 + j; T += [(a, a + 1, a + 4), (a, a + 4, a + 3), (a, a + 4, a + 1), (a, a + 3, a + 4)]
-    V2 = V + [tuple(Vector(v) - Vector((0, .0015, 0))) for v in V]; nv = len(V); T2 = []
-    for i, t in enumerate(T): T2.append(t if i % 4 < 2 else tuple(q + nv for q in t))
-    p.tris(V2, T2, m, 80)
-
-
 # ------------------------------------------------------------------ 8 · i18n: panel de paletas
 def paletas(p):
     with p.at(0, 0, .16): p.plate(rrect(1.6, .86, .07, seg=5), .16, GRAPH, .02, [rrect(.56, .52, .02, -.32, .08), rrect(.56, .52, .02, .32, .08), rrect(1.2, .13, .02, 0, -.3)], seg=3)
@@ -382,12 +354,6 @@ def impresora(p):
         for i in range(3): p.box(.055, .012, .03, [CREAM, CREAM, GREEN][i], .24 + i * .07, .178, .2, .004)
         for i in range(7): p.box(.02, .06, .006, SHADE, -.36 + i * .032, .1, .239, .002)
         letrero(p, .2, .035, .02, .1, .242, STEEL)
-
-
-def planta(p):
-    with p.at(0, 0, 0, rx=-pi / 2): p.lathe([(.17, 0), (.24, .34), (.255, .36), (.255, .42), (.235, .42), (.225, .38), (0, .38)], CREAM, 40); [p.lathe([(.1936 + i * .00453, .1 + i * .022), (.1981 + i * .00453, .122 + i * .022)], m, 40) for i, m in enumerate(SIX)]
-    for k in range(17):
-        a = k * 2.4; r = .1 + k % 4 * .07; h = 1.15 - k % 5 * .1; hoja(p, [(math.cos(a) * .04, .38, math.sin(a) * .04), (math.cos(a) * r * .6, .38 + h * .75, math.sin(a) * r * .6), (math.cos(a) * r * 2.1, .38 + h * .8 - r * .5, math.sin(a) * r * 2.1)], .062)
 
 
 # ------------------------------------------------------------------ sala: suelo y paredes

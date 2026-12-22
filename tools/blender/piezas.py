@@ -60,6 +60,40 @@ def silla(p):                                                       # el respald
         with p.at(x * .29, .036, z * .29, ry=a + .5): p.cyl(.034, .03, RUBBER, 0, 0, 0, X, 16); p.cyl(.013, .05, STEEL, 0, .03, 0, Y, 10)
 
 
+def poli(pts):                                                      # contorno cualquiera; el bisel mete cada vértice hacia dentro
+    a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1])); P = [Vector(q) for q in (pts if a > 0 else pts[::-1])]; n = len(P)
+
+    def f(i, hole=False):
+        k, q = -i if hole else i, []
+        for j in range(n):
+            u, v = (P[j] - P[j - 1]).normalized(), (P[(j + 1) % n] - P[j]).normalized(); a, b = Vector((-u.y, u.x)), Vector((-v.y, v.x)); q.append(tuple(P[j] + (a + b) * (k / max(.35, 1 + a.dot(b)))))
+        return q[::-1] if hole else q
+    return f
+
+
+def letrero(p, w, h, x=0, y=0, z=0, m=STEEL):                       # marco fino para un rótulo que dibuja la web
+    with p.at(x, y, z): p.plate(rrect(w + .05, h + .05, .012), .012, m, .004, [rrect(w, h, .004)], seg=1); p.box(w + .01, h + .01, .004, SAND, 0, 0, -.007, .001)
+
+
+def hoja(p, pts, w, m=None):                                        # hoja con nervio: dos tiras que se abren y se cierran
+    m = m or [mat("#3F7A41", .55), mat("#2F6637", .55), mat("#55904B", .55)][int(abs(pts[-1][0] * 97)) % 3]; P = []; A = [Vector(q) for q in pts]; n = 7
+    for k in range(n + 1): t = k / n; P.append((A[0] * (1 - t) ** 2 + A[1] * 2 * t * (1 - t) + A[2] * t * t, w * math.sin(pi * min(1, .12 + t * .88)) + .002))
+    V, T = [], []
+    for k, (c, r) in enumerate(P):
+        d = (P[min(k + 1, n)][0] - P[max(k - 1, 0)][0]).normalized(); s = d.cross(Vector((0, 1, 0)));  s = (s if s.length > .05 else Vector((1, 0, 0))).normalized(); u = s.cross(d); V += [tuple(c - s * r + u * r * .35), tuple(c), tuple(c + s * r + u * r * .35)]
+    for k in range(n):
+        for j in (0, 1): a = k * 3 + j; T += [(a, a + 1, a + 4), (a, a + 4, a + 3), (a, a + 4, a + 1), (a, a + 3, a + 4)]
+    V2 = V + [tuple(Vector(v) - Vector((0, .0015, 0))) for v in V]; nv = len(V); T2 = []
+    for i, t in enumerate(T): T2.append(t if i % 4 < 2 else tuple(q + nv for q in t))
+    p.tris(V2, T2, m, 80)
+
+
+def planta(p):
+    with p.at(0, 0, 0, rx=-pi / 2): p.lathe([(.17, 0), (.24, .34), (.255, .36), (.255, .42), (.235, .42), (.225, .38), (0, .38)], CREAM, 40); [p.lathe([(.1936 + i * .00453, .1 + i * .022), (.1981 + i * .00453, .122 + i * .022)], m, 40) for i, m in enumerate(SIX)]
+    for k in range(17):
+        a = k * 2.4; r = .1 + k % 4 * .07; h = 1.15 - k % 5 * .1; hoja(p, [(math.cos(a) * .04, .38, math.sin(a) * .04), (math.cos(a) * r * .6, .38 + h * .75, math.sin(a) * r * .6), (math.cos(a) * r * 2.1, .38 + h * .8 - r * .5, math.sin(a) * r * 2.1)], .062)
+
+
 def grupo(name, fs, size=0, out=None, paso=2, margin=.0008, fuera=None, **bake):
     """varias piezas con una sola textura: se separan en fila, se despliegan juntas y cada una vuelve a su sitio"""
     g = Part(name); rango = []; g.fuera = None if fuera is None else np.array(fuera, float)
