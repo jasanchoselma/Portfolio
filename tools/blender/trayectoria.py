@@ -25,7 +25,7 @@ def mueble(p):
     letrero(p, .98, .1, -1.2, 3.02, FZ + .001, STEEL)
     with p.at(1.62, 3.02, FZ): p.lathe([(.05, 0), (.05, .012), (.042, .02), (0, .02)], CHROME, 26); p.box(.012, .04, .006, INK, 0, 0, .02, .001)
     for s in (-1, 1):
-        for i, m in enumerate(SIX): p.box(.012, .05, 1.3, m, s * 1.862, 2.9 - i * .05, -.02, 0)
+        p.box(.012, .12, 1.3, ORANGE2, s * 1.862, 2.84, -.02, 0)
 
 
 def terminalito(p):                                                 # índice del archivo, encima del mueble
@@ -54,7 +54,7 @@ def mochila(p):                                                     # apoyada en
     with p.at(0, .19, .2): p.plate(rrect(.36, .28, .09, seg=6), .1, NAVY2, .045, seg=4, bb=.01)
     with p.at(0, .43, .172): p.plate(rrect(.3, .1, .05, seg=5), .05, NAVY2, .018, seg=3)
     p.box(.24, .016, .014, BRASS, 0, .268, .2, .005); p.box(.03, .05, .012, AMBER, .09, .245, .207, .004)
-    with p.at(0, .15, .201): p.plate(circ(.062, seg=26), .012, CREAM, .004, seg=1); [p.box(.076, .013, .004, m, 0, .032 - i * .013, .001, .001) for i, m in enumerate(SIX)]
+    with p.at(0, .15, .201): p.plate(circ(.062, seg=26), .012, CREAM, .004, seg=1); p.box(.076, .03, .004, ORANGE, 0, 0, .001, .001)
     p.tube([(-.07, .56, .0), (-.06, .65, .0), (.06, .65, .0), (.07, .56, .0)], .016, INK, 9, 6)
     for s in (-1, 1): p.tube([(s * .13, .52, -.1), (s * .16, .5, -.2), (s * .17, .25, -.2), (s * .17, .06, -.1)], .022, NAVY2, 8, 5); p.box(.06, .14, .12, NAVY2, s * .225, .13, .02, .03, seg=2)
 
@@ -80,7 +80,7 @@ def cajas(p):
 
 
 def maceton(p):
-    with p.escala(1.75): planta(p)
+    with p.escala(1.75): planta(p, [ORANGE2] * 6)
 
 
 # ------------------------------------------------------------------ lo que se mueve: cajón, carpetas y expediente
@@ -185,7 +185,7 @@ def sistemas(p):                                                    # servidor, 
     with p.at(-.46, 0, .0), p.escala(.74):
         p.box(.32, .03, .38, INK, 0, .015, 0, .006)
         with p.at(0, .35, .19): p.plate(rrect(.34, .64, .03, seg=4), .38, CREAM, .014, [rrect(.25, .075, .01, 0, .23), rrect(.25, .075, .01, 0, .13)], seg=2, bb=.012); p.box(.27, .2, .01, GRAPH, 0, .18, -.03, .001); [p.box(.23, .055, .02, SAND, 0, y, -.012, .005) for y in (.23, .13)]
-        with p.at(0, .35, .19): p.box(.25, .07, .008, GRAPH, 0, .02, .001, .008); [p.box(.26, .03, .01, SHADE, 0, -.08 - i * .052, .0, .004) for i in range(4)]; [p.box(.07, .01, .004, m, -.07, .045 - i * .01, .006, .001) for i, m in enumerate(SIX)]
+        with p.at(0, .35, .19): p.box(.25, .07, .008, GRAPH, 0, .02, .001, .008); [p.box(.26, .03, .01, SHADE, 0, -.08 - i * .052, .0, .004) for i in range(4)]; p.box(.07, .022, .004, ORANGE, -.07, .02, .006, .001)
     for k, (y, m) in enumerate(((.0, BEIGE), (.17, CREAM))):
         with p.at(.3, y + .085, .0, ry=-.06 * k):
             p.box(.74, .15, .34, m, 0, 0, 0, .014, seg=2)
@@ -201,8 +201,10 @@ def proyector(p):                                                   # el sexto c
     for k in range(3): a = k * 2 * pi / 3 + .5; p.cyl(.016, .01, AMBER, math.sin(a) * .15, .058, math.cos(a) * .15, Y, 14)
 
 
-# ------------------------------------------------------------------ pared con la franja de colores, y suelo
-XC, YC, RC, AN = 3.3, 4.3, .8, .12                                     # franja: distancia al centro, altura, radio de la curva y ancho de cada color
+# ------------------------------------------------------------------ pared con la franja crema, y suelo
+XC, YC, RC, MA = 3.3, 4.3, .8, .36                                     # franja: distancia al centro, altura, radio de la curva y mitad del ancho
+ARENA, HONDO = mat("#C4B798", .6), mat("#1F474C", .7)
+FRANJA = ((-MA, .02, ARENA), (.02, .13, HONDO), (.13, MA, ARENA))        # de dentro a fuera: ancha, filete y estrecha
 
 
 def franja(p):                                                      # sale del suelo por delante, sube por la pared, pasa por encima del mueble y vuelve
@@ -210,17 +212,16 @@ def franja(p):                                                      # sale del s
         o = [(-(XC + d), .022, 3.0), (-(XC + d), .022, WZ + .022)]; n = 14; c, r = XC - RC, RC + d
         o += [(-c - r * math.cos(a), YC - RC + r * math.sin(a), WZ + .022) for a in [pi / 2 * k / n for k in range(n + 1)]]
         return o + [(-x, y, z) for x, y, z in o[::-1]]
-    L = [linea((i - 3) * AN) for i in range(7)]; n = len(L[0])
-    for i, m in enumerate(SIX):
-        V = L[5 - i + 1] + L[5 - i]; p.tris(V, [t for k in range(n - 1) for t in ((k, k + n, k + n + 1), (k, k + n + 1, k + 1))], m, 30)
-    for q, s in ((L[0], 1), (L[6], -1)):                              # canto de la franja
-        b = [(x, max(0, y - .022) if k in (0, 1, n - 1, n - 2) else y, z if k in (0, 1, n - 1, n - 2) else z - .024) for k, (x, y, z) in enumerate(q)]; T = [t for k in range(n - 1) for t in ((k, k + 1, k + n + 1), (k, k + n + 1, k + n))]; p.tris(q + b, T if s < 0 else [t[::-1] for t in T], SIX[5] if s > 0 else SIX[0], 30)
+    for a, b, m in FRANJA:
+        V = linea(b) + linea(a); n = len(V) // 2; p.tris(V, [t for k in range(n - 1) for t in ((k, k + n, k + n + 1), (k, k + n + 1, k + 1))], m, 30)
+    for q, s in ((linea(-MA), 1), (linea(MA), -1)):                              # canto de la franja
+        b = [(x, max(0, y - .022) if k in (0, 1, n - 1, n - 2) else y, z if k in (0, 1, n - 1, n - 2) else z - .024) for k, (x, y, z) in enumerate(q)]; T = [t for k in range(n - 1) for t in ((k, k + 1, k + n + 1), (k, k + n + 1, k + n))]; p.tris(q + b, T if s < 0 else [t[::-1] for t in T], ARENA, 30)
 
 
 def muro(p):
     A, H, r, n = 4.15, 5.05, 1.0, 10; arc = [(A - r + r * math.cos(a), H - r + r * math.sin(a)) for a in [pi / 2 * k / n for k in range(n + 1)]]
     with p.at(0, 0, WZ): p.plate(poli([(-A, 0), (A, 0)] + arc + [(-x, y) for x, y in arc[::-1]]), .16, PETROL, .03, seg=3, bb=.02)
-    for x0, x1 in ((-A + .02, -XC - 3 * AN - .01), (-XC + 3 * AN + .01, XC - 3 * AN - .01), (XC + 3 * AN + .01, A - .02)): p.box(x1 - x0, .24, .05, WOOD, (x0 + x1) / 2, .12, WZ + .025, .012, seg=2)
+    for x0, x1 in ((-A + .02, -XC - MA - .01), (-XC + MA + .01, XC - MA - .01), (XC + MA + .01, A - .02)): p.box(x1 - x0, .24, .05, WOOD, (x0 + x1) / 2, .12, WZ + .025, .012, seg=2)
     franja(p)
     with p.at(-2.42, 3.25, WZ + .03):                                  # banderín
         p.cyl(.022, .86, BRASS, 0, .4, .02, X, 12); [p.bola(.036, s * .44, .4, .02, BRASS) for s in (-1, 1)]; p.plate(poli([(-.36, .39), (-.36, -.32), (0, -.56), (.36, -.32), (.36, .39)]), .014, ORANGE, .004, seg=1)
@@ -235,7 +236,7 @@ def suelo(p):
         with p.at(0, 0, -.002): p.plate(rrect(8.36, 4.56, .16, seg=6), .2, mat("#8A5B36", .42), 0, seg=1)
         p.plate(rrect(8.6, 4.8, .26, seg=8), .28, mat("#4A3020", .6), .024, [rrect(8.3, 4.5, .14, seg=6)], seg=3)
     with p.at(0, 0, 1.36, rx=-pi / 2):                                 # alfombra: anillos seguidos, a la misma altura
-        R = [(0, .32, ORANGE), (.32, .62, AMBER), (.62, .95, mat("#C9BC9C", .95)), (.95, 1.22, ORANGE), (1.22, 1.4, mat("#C9BC9C", .95)), (1.4, 1.68, mat("#2C5A60", .9))]
+        R = [(0, .46, ORANGE), (.46, 1.2, mat("#C9BC9C", .95)), (1.2, 1.68, mat("#2C5A60", .9))]
         for a, b, m in R: p.lathe([(b, .03), (a, .03)] if b < 1.68 else [(1.7, 0), (1.7, .02), (1.68, .03), (a, .03)], (*m[:3], 240, 0), 72)
 
 

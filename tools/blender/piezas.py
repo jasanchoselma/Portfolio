@@ -88,8 +88,8 @@ def hoja(p, pts, w, m=None):                                        # hoja con n
     p.tris(V2, T2, m, 80)
 
 
-def planta(p):
-    with p.at(0, 0, 0, rx=-pi / 2): p.lathe([(.17, 0), (.24, .34), (.255, .36), (.255, .42), (.235, .42), (.225, .38), (0, .38)], CREAM, 40); [p.lathe([(.1936 + i * .00453, .1 + i * .022), (.1981 + i * .00453, .122 + i * .022)], m, 40) for i, m in enumerate(SIX)]
+def planta(p, bandas=SIX):
+    with p.at(0, 0, 0, rx=-pi / 2): p.lathe([(.17, 0), (.24, .34), (.255, .36), (.255, .42), (.235, .42), (.225, .38), (0, .38)], CREAM, 40); [p.lathe([(.1936 + i * .00453, .1 + i * .022), (.1981 + i * .00453, .122 + i * .022)], m, 40) for i, m in enumerate(bandas)]
     for k in range(17):
         a = k * 2.4; r = .1 + k % 4 * .07; h = 1.15 - k % 5 * .1; hoja(p, [(math.cos(a) * .04, .38, math.sin(a) * .04), (math.cos(a) * r * .6, .38 + h * .75, math.sin(a) * r * .6), (math.cos(a) * r * 2.1, .38 + h * .8 - r * .5, math.sin(a) * r * 2.1)], .062)
 

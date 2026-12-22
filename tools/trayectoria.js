@@ -52,7 +52,7 @@ function Bx(s) {
     const halo = bt("#FFB46A", 1.7, .13); halo.position.set(0, .42, .1); LA.add(halo);
 
     // --- pared: banderín del ciclo y tablón con idiomas y carnet; cajas con su etiqueta ---
-    const ahora = TIMELINE.find(q => q.type === "now"), band = ct(360, 420, (c, w) => { c.fillStyle = "#F1E6CC"; c.textAlign = "center"; c.font = "700 118px " + helv; c.fillText("ASIR", w / 2, 150); c.font = "700 38px " + mono; c.fillText(ahora ? String(tx(ahora.date)).replace(/\s/g, "") : "", w / 2, 216); ["#5FA944", "#E9B42C", "#E07E28", "#C93C36", "#84408F", "#1E8FC6"].forEach((k, i) => { c.fillStyle = k; c.fillRect(w / 2 - 78 + i * 26, 250, 26, 22); }); });
+    const ahora = TIMELINE.find(q => q.type === "now"), band = ct(360, 420, (c, w) => { c.fillStyle = "#F1E6CC"; c.textAlign = "center"; c.font = "700 118px " + helv; c.fillText("ASIR", w / 2, 150); c.font = "700 38px " + mono; c.fillText(ahora ? String(tx(ahora.date)).replace(/\s/g, "") : "", w / 2, 216); c.fillRect(w / 2 - 78, 254, 156, 12); });
     plano(.62, .72, papel(band.tex, { transparent: true, depthWrite: false }), -2.42, 3.26, WZ + .036, all);
     const notas = ct(430, 520, c => {
       [["#EFE6CF", 30, 26, 220, 126, -.05], ["#E8C766", 176, 186, 224, 126, .06], ["#A9CBD0", 34, 352, 230, 126, -.03]].forEach(([k, x, y, w, h, a], i) => { const [t, u] = (en() ? [["Valencian", "C1"], ["English", "B2"], ["Driving", "licence B"]] : [["Valenciano", "C1"], ["Inglés", "B2"], ["Carnet", "B"]])[i];
