@@ -25,9 +25,9 @@ export const LUZ = { libre: 1.2, trasTexto: .016, borde: [64, 124], fuera: .16 }
 
 // calidad: 0 = móvil o equipo justo, 1 = normal, 2 = todo
 export const CALIDAD = [
-  { dpr: 1, px: 1.0e6, msaa: 2, refl: 0, dof: 0, aire: 70, polvo: 0, tex: "-m" },
-  { dpr: 1, px: 2.1e6, msaa: 4, refl: .33, dof: 1, aire: 130, polvo: 40, tex: "" },
-  { dpr: 1.5, px: 3.0e6, msaa: 4, refl: .5, dof: 1, aire: 190, polvo: 70, tex: "" },
+  { dpr: 1, px: 1.0e6, msaa: 2, refl: 0, dof: 0, aire: 7, polvo: 0, tex: "-m" },
+  { dpr: 1, px: 2.1e6, msaa: 4, refl: .33, dof: 1, aire: 10, polvo: 40, tex: "" },
+  { dpr: 1.5, px: 3.0e6, msaa: 4, refl: .5, dof: 1, aire: 10, polvo: 70, tex: "" },
 ];
 
 // medidas compartidas con tools/blender/pc_piezas.py
@@ -45,6 +45,16 @@ export const CABLES = [
   [[-.72, .72, .55], [-.35, .80, .12], [-.2, 1.24, -.10], [.05, 2.0, -.2], [.34, 2.9, -.16], [.40, 3.24, .02], [.36, 3.26, .30], [.17, 3.26, .44]],
   [[-.72, .72, .75], [-.35, .84, .10], [-.25, 1.26, -.12], [-.6, 2.6, -.22], [-1.3, 4.0, -.22], [-1.6, 4.5, -.10], [-1.6, 4.50, .22], [-1.66, 4.28, .34]],
   [[-.72, .72, 1.1], [0, .74, 1.3], [.55, .82, 1.36], [.70, 1.12, 1.36], [.52, 1.36, 1.40], [0, 1.66, 1.64], [-.24, 1.98, 1.78], [-.34, 2.16, 1.70]]];
+
+// por dónde pasa el aire: entra por los tres ventiladores de delante y sale por arriba (el de arriba) y por detrás (el del medio, rodeando el procesador); el de abajo alimenta la gráfica.
+// Una línea por hilo, sin cruces; los equipos justos dibujan solo las primeras. sale = cuánto se templa al final
+const arriba = (y, z, x) => ({ sale: 1, via: [[4.7, y, z], [2.03, y, z], [x + .66, y + .03, z], [x + .06, 4.78, z], [x - .62, 6.3, z]] });
+const detras = (y, z, medio, fin) => ({ sale: 1, via: [[4.7, y, z], [2.03, y, z], [.05, y + (medio - y) * .42, z], [-1.2, medio, z], [-4.3, fin, z]] });
+const grafica = (y, z, x) => ({ sale: 0, via: [[4.7, y, z], [2.03, y, z], [x + .95, y - .10, z], [x + .26, y, z], [x, 2.12, z]] });
+export const AIRE = [
+  arriba(4.46, 1.02, 1.17), detras(3.14, 1.10, 4.00, 4.08), grafica(1.84, 1.08, .42), arriba(4.32, 1.02, -.05), detras(2.80, 1.10, 2.94, 3.56), grafica(1.66, 1.08, -.66), arriba(4.18, 1.02, -1.27),
+  detras(3.03, 1.10, 3.86, 3.92), detras(2.90, 1.10, 3.09, 3.72), grafica(1.48, 1.08, -1.74),
+];
 
 // recorrido de cámara: [momento 0-100, posición, a dónde mira, apertura vertical en grados, alejamiento extra en vertical (móvil)]
 export const CAMARA = [
