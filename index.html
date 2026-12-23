@@ -40,7 +40,7 @@
 <link rel="canonical" href="https://jasancho.com/">
 <link rel="author" href="/humans.txt">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="/vendor/lab3d.js?v=468b4078c5">
+<link rel="modulepreload" href="/vendor/lab3d.js?v=a14d673815">
 <link rel="preload" href="/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -141,24 +141,9 @@
   ::-webkit-scrollbar-thumb:hover{background:var(--vio)}
   ::selection{background:var(--vio);color:var(--ink)}
   body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  /* fondo · un carrete de cinta en CSS: lo primero que se ve, y lo que queda si no hay JavaScript o gráfica. Encima se enciende el lienzo de /fondo/ */
-  body::before,body::after{content:"";position:fixed;z-index:-3;pointer-events:none;left:74%;top:52%;width:97vh;height:97vh;margin:-48.5vh 0 0 -48.5vh;border-radius:50%}
-  body::before{background:
-     radial-gradient(closest-side,#141518 0 6%,#0C0D0F 6.4% 7.4%,#201F1B 8% 33%,#2B2A25 34%,transparent 34.6%),
-     radial-gradient(closest-side,transparent 41.5%,#1B1D20 42.2% 43%,transparent 43.6% 87.4%,#1B1D20 88% 99%,#2C2F33 99.6%),
-     conic-gradient(from 8deg,#1B1D20 0 52deg,transparent 52.4deg 120deg,#1B1D20 120.4deg 172deg,transparent 172.4deg 240deg,#1B1D20 240.4deg 292deg,transparent 292.4deg),
-     repeating-radial-gradient(closest-side,#16110F 0 1.2%,#1A1412 2% 2.6%,#16110F 3.4%)}
-  body::after{background:conic-gradient(from 20deg,transparent,rgba(190,200,215,.1) 40deg,transparent 84deg 180deg,rgba(190,200,215,.07) 222deg,transparent 262deg);mask-image:radial-gradient(closest-side,transparent 34.6%,#000 35%)}
-  @media (max-width:759px){ body::before,body::after{left:78%;top:36%;width:112vw;height:112vw;margin:-56vw 0 0 -56vw} }
-  @supports (animation-timeline:scroll()){ @media (prefers-reduced-motion:no-preference){
-    body::before{animation:bobina-gira 1ms linear both;animation-timeline:scroll(root)}      /* sin JavaScript también gira con el scroll, donde el navegador lo permite */
-    @keyframes bobina-gira{to{transform:rotate(1152deg)}}
-  } }
-  #fondo{position:fixed;inset:0 auto auto 0;width:100vw;height:100vh;height:100lvh;z-index:-2;pointer-events:none;opacity:0;transition:opacity 1.2s ease-out}
-  .bobina #fondo{opacity:1}
-  .bobina .spot{display:none}
-  .bobina body::before,.bobina body::after{animation:none;visibility:hidden;transition:visibility 0s 1.3s}
-  #fondo-cifras{position:fixed;left:12px;bottom:12px;z-index:9999;padding:6px 10px;border-radius:8px;background:#000;color:#fff;font:12px/1.4 var(--mono,monospace);pointer-events:none}
+  /* fondo · la misma luz de estudio que envuelve el recorrido por dentro del ordenador (#pc): quieta, sin nada que se mueva ni que pinte en cada fotograma */
+  body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+     radial-gradient(90vmax 60vmax at 84% -12%,rgba(108,138,176,.13),transparent 68%),radial-gradient(70vmax 60vmax at -8% 104%,rgba(63,110,170,.075),transparent 70%),linear-gradient(180deg,#0D0E10,#0A0B0D 55%,#0D0E11)}
   .spot{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(480px circle at var(--mx,50%) var(--my,30%),rgba(82,165,255,.09),transparent 60%)}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--warn);outline-offset:3px;border-radius:4px}
@@ -2433,6 +2418,57 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   .sd-bl .a{align-items:center} .sd-bl .a small{margin-left:auto;font:500 10.5px var(--mono);color:#7D828C}
   @media (max-width:700px){ .sd-tl{flex-wrap:wrap;padding:10px} .sd-tl .g{flex:1 1 100%} .sd-tl .cells a{height:18px} .sd-two{grid-template-columns:minmax(0,1fr)} .sd-lk{grid-template-columns:auto minmax(0,1fr) 44px auto;gap:8px} }
   @media (prefers-reduced-motion:reduce){ .sd-tl .cells a.on{animation:none} }
+
+  /* ===== v52 · recorrido por dentro del ordenador (#pc) ===== */
+  #pc{position:relative;padding:40px 0 20px}
+  .pc-fases{list-style:none;margin:0 auto;padding:0 32px;max-width:1240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px 40px}
+  .pc-fase img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;margin-bottom:20px;background:#0A0B0D}
+  .pc-n{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font:500 13px/1.3 var(--mono);color:#A9D2FF}
+  .pc-n b{font-weight:600;color:#fff}
+  #pc :is(h2,h3){margin:0;font:650 clamp(28px,3.4vw,50px)/1.04 var(--sans);letter-spacing:-.032em;color:#F8F8F9;text-wrap:balance}
+  .pc-x{margin:14px 0 0;max-width:40ch;color:#C3C8CF;text-wrap:pretty}
+  .pc-ir{margin:24px 0 0}
+  #pc canvas,.pc-ets,.pc-pie{display:none}
+  /* con 3D: la escena se queda fija (ScrollTrigger) y los textos se turnan sobre ella */
+  .pc-3d #pc{padding:0}
+  .pc-3d #pc::before,.pc-3d #pc::after{content:"";position:absolute;left:0;right:0;height:180px;z-index:-1;pointer-events:none}   /* la página se funde con la escena, sin corte */
+  .pc-3d #pc::before{bottom:100%;background:linear-gradient(rgba(13,14,16,0),#0D0E10)} .pc-3d #pc::after{top:100%;background:linear-gradient(#0D0E10,rgba(13,14,16,0))}
+  .pc-3d .pc-escena{position:relative;height:100vh;height:100lvh;overflow:hidden;background:#0D0E10;contain:layout paint}
+  .pc-3d #pc canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease-out}
+  .pc-3d #pc.pc-lista canvas{opacity:1}
+  .pc-3d .pc-escena::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0D0E10,transparent 13%,transparent 87%,#0D0E10)}
+  .pc-3d .pc-fase img{display:none}
+  .pc-3d .pc-fases{position:absolute;inset:0;display:block;max-width:none;padding:0;pointer-events:none;z-index:2}
+  .pc-3d .pc-fase{position:absolute;bottom:max(15vh,96px);width:min(400px,34vw)}
+  .pc-3d .pc-fase>*{opacity:0} .pc-3d .pc-ir{visibility:hidden}
+  .pc-3d .pc-fase a{pointer-events:auto}
+  .pc-3d .pc-i{left:max(32px,calc(50vw - 588px))} .pc-3d .pc-d{right:max(32px,calc(50vw - 588px))}
+  .pc-3d .pc-fase::before{content:"";position:absolute;z-index:-1;inset:-170px -190px -150px;pointer-events:none;background:radial-gradient(closest-side,rgba(8,9,11,.86),rgba(8,9,11,.8) 42%,rgba(8,9,11,.5) 66%,rgba(8,9,11,.16) 86%,transparent);opacity:var(--velo,0)}
+  .pc-3d .pc-ets{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+  .pc-et{position:absolute;left:0;top:0;visibility:hidden;will-change:transform}
+  .pc-et i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#EAF4FF;box-shadow:0 0 0 5px rgba(140,198,255,.2)}
+  .pc-et b{position:absolute;left:18px;top:-15px;white-space:nowrap;padding:6px 11px;border-radius:7px;background:rgba(10,12,15,.82);font:500 13px/1.4 var(--sans);color:#F0F3F7}
+  .pc-et.izq b{left:auto;right:18px}
+  .pc-3d .pc-pie{display:flex;align-items:center;justify-content:space-between;gap:20px;position:absolute;z-index:3;left:max(32px,calc(50vw - 588px));right:max(32px,calc(50vw - 588px));bottom:max(26px,env(safe-area-inset-bottom))}
+  .pc-nav{display:flex;gap:2px;margin-left:-6px;order:-1}
+  .pc-nav button{appearance:none;border:0;background:none;padding:14px 6px;cursor:pointer;border-radius:6px}
+  .pc-nav i{display:block;position:relative;overflow:hidden;width:34px;height:3px;border-radius:2px;background:#3A4049}
+  .pc-nav i::after{content:"";position:absolute;inset:0;border-radius:2px;background:#EAF4FF;transform-origin:0 50%;transform:scaleX(var(--k,0))}
+  .pc-nav button:hover i{background:#5C6572}
+  .pc-salta{font:500 14px/1 var(--sans);color:#C3C8CF;text-decoration:none;padding:14px 0}
+  .pc-salta:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+  .pc-cifras{position:absolute;z-index:4;left:12px;top:76px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.8);font:500 12px/1.4 var(--mono);color:#fff}
+  @media (max-width:759px){
+    .pc-fases{padding:0 18px;gap:44px}
+    .pc-3d .pc-fase,.pc-3d .pc-i,.pc-3d .pc-d{left:18px;right:18px;width:auto;bottom:max(92px,13vh)}
+    .pc-3d .pc-escena::after{background:linear-gradient(180deg,#0D0E10,transparent 13%,transparent 52%,rgba(9,10,12,.86) 80%,#0D0E10)}
+    .pc-3d .pc-fase::before{display:none}
+    .pc-x{margin-top:10px;font-size:16px;line-height:1.5}
+    .pc-3d .pc-pie{left:18px;right:18px;bottom:max(18px,env(safe-area-inset-bottom))}
+    .pc-nav button{padding:16px 3px} .pc-nav i{width:16px}
+    .pc-et b{font-size:12px;padding:5px 9px}
+  }
+  @media print{ #pc{display:none} }
 </style>
 <noscript><style>#boot{display:none}</style></noscript>
 </head>
@@ -2500,6 +2536,75 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
       </div>
     </figure>
   </div>
+
+  <!-- recorrido por dentro del ordenador: /pc/. Sin gráfica, sin JavaScript o con movimiento reducido se queda en estas nueve imágenes con su texto -->
+  <section id="pc" aria-labelledby="pc-t">
+    <div class="pc-escena">
+      <canvas aria-hidden="true"></canvas>
+      <ol class="pc-fases">
+        <li class="pc-fase pc-i" data-de="0" data-a="10.6">
+          <noscript><img src="/vendor/3d/pc/fase-1.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Torre de ordenador recién encendida, con los ventiladores y la refrigeración iluminados en azul"></noscript>
+          <p class="pc-n"><b>1</b><span data-en="Waking up">El despertar</span></p>
+          <h2 id="pc-t" data-en="It all starts with a button">Todo empieza con un botón</h2>
+          <p class="pc-x" data-en="One click, a point of light and seven fans start to spin.">Un clic, un punto de luz y siete ventiladores que echan a girar.</p>
+        </li>
+        <li class="pc-fase pc-i" data-de="16.4" data-a="22.6">
+          <noscript><img src="/vendor/3d/pc/fase-2.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Interior del ordenador con todos sus componentes a la vista"></noscript>
+          <p class="pc-n"><b>2</b><span data-en="Inside view">Arquitectura interna</span></p>
+          <h3 data-en="Every part in its place">Cada pieza, en su sitio</h3>
+          <p class="pc-x" data-en="Motherboard, processor, memory, graphics card, SSD and power supply: six parts that only make sense together.">Placa base, procesador, memoria, gráfica, SSD y fuente: seis piezas que solo tienen sentido juntas.</p>
+        </li>
+        <li class="pc-fase pc-d" data-de="25.4" data-a="36.6">
+          <noscript><img src="/vendor/3d/pc/fase-3.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Tarjeta gráfica despiezada: ventiladores, carcasa, disipador, placa y trasera"></noscript>
+          <p class="pc-n"><b>3</b><span data-en="GPU">GPU</span></p>
+          <h3 data-en="Graphics processing">Procesamiento gráfico</h3>
+          <p class="pc-x" data-en="Thousands of simple cores working at once. Memory surrounds the chip to feed it over the shortest path.">Miles de núcleos sencillos trabajando a la vez. La memoria rodea al chip para darle los datos por el camino más corto.</p>
+        </li>
+        <li class="pc-fase pc-d" data-de="40.6" data-a="47.6">
+          <noscript><img src="/vendor/3d/pc/fase-4.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Procesador en su zócalo con el bloque de refrigeración levantado"></noscript>
+          <p class="pc-n"><b>4</b><span data-en="CPU">CPU</span></p>
+          <h3 data-en="Central processing unit">Unidad central de procesamiento</h3>
+          <p class="pc-x" data-en="It hands out work along the board’s traces and sends its heat up, into the copper base of the block.">Reparte el trabajo por las pistas de la placa y suelta su calor hacia arriba, a la base de cobre del bloque.</p>
+        </li>
+        <li class="pc-fase pc-d" data-de="50.4" data-a="59.8">
+          <noscript><img src="/vendor/3d/pc/fase-5.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Circuito de refrigeración líquida: tubo caliente en ámbar y tubo frío en azul"></noscript>
+          <p class="pc-n"><b>5</b><span data-en="Liquid cooling">Refrigeración líquida</span></p>
+          <h3 data-en="Thermal control">Control térmico</h3>
+          <p class="pc-x" data-en="The coolant leaves the block hot, drops its heat in the radiator and comes back cold for another lap.">El líquido sale caliente del bloque, deja el calor en el radiador y vuelve frío a empezar otra vuelta.</p>
+        </li>
+        <li class="pc-fase pc-i" data-de="62.4" data-a="71.6">
+          <noscript><img src="/vendor/3d/pc/fase-6.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Aire fresco entrando por delante y saliendo caliente por arriba y por detrás"></noscript>
+          <p class="pc-n"><b>6</b><span data-en="Airflow">Sistema de ventilación</span></p>
+          <h3 data-en="Air circulation">Flujo de aire</h3>
+          <p class="pc-x" data-en="Fresh air comes in at the front, crosses the components and leaves warm at the top and back.">El aire fresco entra por delante, cruza los componentes y sale caliente por arriba y por detrás.</p>
+        </li>
+        <li class="pc-fase pc-d" data-de="73.8" data-a="82.4">
+          <noscript><img src="/vendor/3d/pc/fase-7.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Placa base de cerca: la memoria encendida y el SSD a la vista bajo su disipador levantado"></noscript>
+          <p class="pc-n"><b>7</b><span data-en="Motherboard, RAM and SSD">Placa base, RAM y SSD</span></p>
+          <h3 data-en="Traces are the roads">Las pistas son las carreteras</h3>
+          <p class="pc-x" data-en="Memory right next to the processor. The SSD under its heatsink. The chipset in charge of the rest.">La memoria, pegada al procesador. El SSD, bajo su disipador. El chipset, al cargo de todo lo demás.</p>
+        </li>
+        <li class="pc-fase pc-i" data-de="84.6" data-a="91.4">
+          <noscript><img src="/vendor/3d/pc/fase-8.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Corriente y datos circulando entre la fuente, la placa y los componentes"></noscript>
+          <p class="pc-n"><b>8</b><span data-en="Power and data">Energía y datos</span></p>
+          <h3 data-en="Everything connected">Todo conectado</h3>
+          <p class="pc-x" data-en="In amber, the current leaving the power supply. In blue, data between processor, memory, graphics and storage.">En ámbar, la corriente que sale de la fuente. En azul, los datos entre procesador, memoria, gráfica y disco.</p>
+        </li>
+        <li class="pc-fase pc-i" data-de="94" data-a="100">
+          <noscript><img src="/vendor/3d/pc/fase-9.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Torre completa encendida con la iluminación azul"></noscript>
+          <p class="pc-n"><b>9</b><span data-en="Complete system">Sistema completo</span></p>
+          <h3 data-en="This is what lies beneath">Esto es lo que hay debajo</h3>
+          <p class="pc-x" data-en="Under every server, network and service there is a machine like this. What I build on top are the projects.">Debajo de cada servidor, cada red y cada servicio hay una máquina como esta. Lo que monto encima son los proyectos.</p>
+          <p class="pc-ir"><a class="btn primary" href="#proyectos" data-en="See the projects">Ver los proyectos</a></p>
+        </li>
+      </ol>
+      <div class="pc-ets" aria-hidden="true"><span class="pc-et" data-et="placa"><i></i><b data-en="Motherboard">Placa base</b></span><span class="pc-et" data-et="cpu"><i></i><b data-en="CPU + pump">CPU + bomba</b></span><span class="pc-et" data-et="ram"><i></i><b data-en="RAM">Memoria RAM</b></span><span class="pc-et" data-et="gpu"><i></i><b data-en="Graphics card">Tarjeta gráfica</b></span><span class="pc-et" data-et="fuente"><i></i><b data-en="Power supply">Fuente de alimentación</b></span><span class="pc-et" data-et="radiador"><i></i><b data-en="Radiator">Radiador</b></span><span class="pc-et" data-et="frio"><i></i><b data-en="Returns cold">Vuelve frío</b></span><span class="pc-et" data-et="caliente"><i></i><b data-en="Leaves hot">Sale caliente</b></span><span class="pc-et" data-et="entra"><i></i><b data-en="Fresh air in">Entra aire fresco</b></span><span class="pc-et" data-et="sale"><i></i><b data-en="Out at the top">Sale por arriba</b></span><span class="pc-et" data-et="detras"><i></i><b data-en="Out at the back">Sale por detrás</b></span><span class="pc-et" data-et="ddr5"><i></i><b data-en="DDR5 RAM">RAM DDR5</b></span><span class="pc-et" data-et="nvme"><i></i><b data-en="NVMe SSD">SSD NVMe</b></span><span class="pc-et" data-et="chipset"><i></i><b data-en="Chipset">Chipset</b></span><span class="pc-et" data-et="sata"><i></i><b data-en="SATA">SATA</b></span></div>
+      <div class="pc-pie">
+        <a class="pc-salta" href="#proyectos" data-en="Skip the tour">Saltar el recorrido</a>
+        <nav class="pc-nav" aria-label="Fases del recorrido" data-en-label="Tour stages"><button type="button" data-ir="8" aria-label="1. El despertar" data-en-label="1. Waking up"><i></i></button><button type="button" data-ir="21.5" aria-label="2. Arquitectura interna" data-en-label="2. Inside view"><i></i></button><button type="button" data-ir="32" aria-label="3. GPU" data-en-label="3. GPU"><i></i></button><button type="button" data-ir="45" aria-label="4. CPU" data-en-label="4. CPU"><i></i></button><button type="button" data-ir="55.5" aria-label="5. Refrigeración líquida" data-en-label="5. Liquid cooling"><i></i></button><button type="button" data-ir="67" aria-label="6. Sistema de ventilación" data-en-label="6. Airflow"><i></i></button><button type="button" data-ir="75.5" aria-label="7. Placa base, RAM y SSD" data-en-label="7. Motherboard, RAM and SSD"><i></i></button><button type="button" data-ir="88.5" aria-label="8. Energía y datos" data-en-label="8. Power and data"><i></i></button><button type="button" data-ir="100" aria-label="9. Sistema completo" data-en-label="9. Complete system"><i></i></button></nav>
+      </div>
+    </div>
+  </section>
 
   <section class="block" id="proyectos" aria-labelledby="p-title">
     <div class="wrap">
@@ -2703,8 +2808,8 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
-<script type="module" src="/vendor/lab3d.js?v=468b4078c5"></script>
-<script type="module" src="/fondo/fondo.js"></script>
+<script type="module" src="/vendor/lab3d.js?v=a14d673815"></script>
+<script type="module" src="/vendor/pc.js?v=a36eda15f2"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 
@@ -4819,6 +4924,8 @@ function stageCaps(){
 function setLang(l, save){ setTimeout(()=>window.footStamp&&footStamp(),0);
   LANG=l; document.documentElement.lang=l; document.title=t("title");
   STATIC.forEach(([sel,es,en,html])=>{ const n=document.querySelector(sel); if(!n) return; const v=l==="en"?en:es; if(html) n.innerHTML=v; else n.textContent=v; });
+  document.querySelectorAll("#pc [data-en]").forEach(n=>{ n.dataset.es??=n.textContent; n.textContent=l==="en"?n.dataset.en:n.dataset.es; });
+  document.querySelectorAll("#pc [data-en-label]").forEach(n=>{ n.dataset.esLabel??=n.getAttribute("aria-label"); n.setAttribute("aria-label",l==="en"?n.dataset.enLabel:n.dataset.esLabel); });
   const b=$("#btn-lang"); b.textContent=t("langBtn"); b.setAttribute("aria-label",t("langLabel")); b.title=t("langLabel");
   $("#btn-term").title=t("termBtnLabel"); $("#btn-term").setAttribute("aria-label",t("termBtnLabel"));
   if(EMPRESA) $("#hello-t").textContent=t("hello")(EMPRESA);

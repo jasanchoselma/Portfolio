@@ -1,4 +1,4 @@
-// Qué sección se está viendo: pone su color de acento en la página. El fondo ya no se dibuja aquí: está en /fondo/.
+// Qué sección se está viendo: pone su color de acento en la página. El fondo de la página es una luz quieta hecha con CSS (index.html).
 function Fx() {
   const root = document.documentElement, secs = Br.map(([id, c]) => [document.getElementById(id), c, id]); let cur = -1;
   return () => {

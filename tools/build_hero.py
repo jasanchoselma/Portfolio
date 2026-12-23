@@ -1,7 +1,7 @@
 """Mete las escenas de tools/*.js en vendor/lab3d.js y actualiza el ?v= de index.html.
 
 Uso: python3 -I tools/build_hero.py [ruta/a/esbuild]   (sin esbuild se inserta sin minificar)
-Sustituye en el paquete la portada (Sx, con los modelos de tools/blender/portada.py), las escenas con modelos de Blender (modelos.js, rack_stack.js, proyectos.js, despliegue.js, auditoria.js y trayectoria.js, hasta "var Id=") y el aviso de sección (Fx, hasta "var __hd="; el fondo está aparte, en fondo/).
+Sustituye en el paquete la portada (Sx, con los modelos de tools/blender/portada.py), las escenas con modelos de Blender (modelos.js, rack_stack.js, proyectos.js, despliegue.js, auditoria.js y trayectoria.js, hasta "var Id=") y el aviso de sección (Fx, hasta "var __hd=").
 """
 import hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +23,7 @@ a, b = re.search(r"function Sx\(\w+\)\s*\{", s).start(), re.search(r"var Ri=|fun
 assert a < b, "no encuentro la escena de la portada"
 s = s[:a] + code + s[b:]
 # lectura de modelos y escenas de Stack, Proyectos, Despliegue, Auditoría y Trayectoria: de "function __m3mat(" (con el servidor antiguo, "var Ri=", la primera vez) a "var Id="
-mv = hashlib.sha256(b"".join(open(os.path.join(ROOT, "vendor", "3d", f), "rb").read() for f in sorted(os.listdir(os.path.join(ROOT, "vendor", "3d"))))).hexdigest()[:10]
+mv = hashlib.sha256(b"".join(open(os.path.join(ROOT, "vendor", "3d", f), "rb").read() for f in sorted(os.listdir(os.path.join(ROOT, "vendor", "3d"))) if f.count("."))).hexdigest()[:10]
 a, b = re.search(r"var Ri=|function __m3mat\(", s).start(), s.index("var Id=()=>")
 assert a < b, "no encuentro las escenas con modelos"
 s = s[:a] + "".join(build(os.path.join(ROOT, "tools", f)) for f in ("modelos.js", "rack_stack.js", "proyectos.js", "despliegue.js", "auditoria.js", "trayectoria.js")).replace("MODELOS_V", mv) + s[b:]
