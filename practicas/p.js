@@ -12,6 +12,12 @@
     setPh();
     if(lb) lb.addEventListener("click", function(){ de.lang = de.lang === "en" ? "es" : "en"; try { localStorage.setItem("lang", de.lang); } catch(_) {} setPh(); });
 
+    /* el canto de las tarjetas se enciende donde está el cursor */
+    if(matchMedia("(hover:hover) and (pointer:fine)").matches) document.addEventListener("pointermove", function(e){
+      var c = e.target.closest && e.target.closest(".pc,.ft,.blk,.others a"); if(!c) return;
+      var r = c.getBoundingClientRect(); c.style.setProperty("--gx", e.clientX - r.left + "px"); c.style.setProperty("--gy", e.clientY - r.top + "px");
+    }, { passive: true });
+
     var list = $("#list"); if(!list) return;
     var items = $$(".pc"), dlg = $("#fx"), body = $("#fx-body"), slug = document.body.dataset.slug || "", cur = -1, opener = null;
 

@@ -6,10 +6,21 @@ const M = 64, raiz = document.documentElement, V = typeof CR_V === "undefined" ?
 const cumple = q => matchMedia(q).matches, calma = cumple("(prefers-reduced-motion:reduce)"), raton = cumple("(hover:hover) and (pointer:fine)");
 const lee = n => parseFloat(getComputedStyle(raiz).getPropertyValue("--cristal-" + n));
 
-// silueta según el objeto. Medidas en px desde el centro (w y h = mitad de la tarjeta): partes que se funden con ella y huecos que la atraviesan
+// silueta según el objeto. Medidas en px desde el centro (w y h = mitad de la tarjeta), como [x, y, medio ancho, medio alto]:
+// cajas (las tarjetas; si no se dice, una sola), partes que se funden con ellas y huecos que las atraviesan
+const asoma = (el, px) => Math.max(0, Math.min(px, el.getBoundingClientRect().left - 3));      // lo que puede sobresalir por los lados sin salirse de la pantalla
+const cajasDe = el => [...el.querySelectorAll("[data-caja]")].slice(0, 3);
+const sitio = (n, el) => { let x = n.offsetWidth / 2, y = n.offsetHeight / 2; const m = [x, y]; for (let q = n; q && q !== el; q = q.offsetParent) { x += q.offsetLeft; y += q.offsetTop; } return [x, y, ...m]; };
 const FORMAS = {
   lisa: () => ({}),
   acreditacion: (w, h) => ({ partes: [[0, -h, 48, 14]], huecos: [[0, -h - 1, 17, 4]] }),
+  servidor: (w, h, el) => { const o = asoma(el, 15), y = 60 - h, x = w + o * .3; return { partes: [[0, y, w + o, 34]], huecos: [[-x, y, o * .3, 13], [x, y, o * .3, 13]] }; },      // orejas para atornillarlo al armario
+  expediente: (w, h) => ({ partes: [[76 - w, -h - 2, 64, 24]] }),                                                                                                               // pestaña de carpeta
+  puerta: (w, h, el) => { const o = asoma(el, 11); return { partes: [[-w, 92 - h, o, 30], [-w, h - 92, o, 30]] }; },                                                              // bisagras
+  // varias tarjetas [data-caja] en un mismo cristal, unidas por un cuello entre cada una y la siguiente
+  grupo: (w, h, el) => { const cajas = cajasDe(el).map(n => { const [x, y, a, b] = sitio(n, el); return a && b ? [x - w, y - h, a, b] : [1e5, 1e5, 1, 1]; });      // una caja oculta se va lejos
+    return { cajas, partes: cajas.slice(1).map((q, i) => { const p = cajas[i]; if (Math.max(Math.abs(q[0] - p[0]) - p[2] - q[2], Math.abs(q[1] - p[1]) - p[3] - q[3]) > 48) return [0, 0, 0, 0];      // lejos (u oculta): sin cuello
+      const junto = q[0] - q[2] >= p[0] + p[2] - 1; return junto ? [(p[0] + p[2] + q[0] - q[2]) / 2, Math.max(p[1] - p[3], q[1] - q[3]) + 86, (q[0] - q[2] - p[0] - p[2]) / 2 + 6, 26] : [Math.max(p[0] - p[2], q[0] - q[2]) + 86, (p[1] + p[3] + q[1] - q[3]) / 2, 40, Math.abs(q[1] - q[3] - p[1] - p[3]) / 2 + 6]; }) }; },
 };
 
 const BASE = `#version 300 es
@@ -24,29 +35,31 @@ vec2 punto(){ return vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) / dpr; }`;
 const F_LUZ = BASE + `
 void main(){ vec2 p = punto(); float a = velo(p); o = vec4(max(pow(foto(p) + .004, vec3(1. / 2.2)) + ruido(gl_FragCoord.xy) / 255., 0.) * a, a); }`;
 const F_CARTA = BASE + `
-uniform vec4 C, S[2], O[2], P; uniform vec3 A; uniform float radio, lente, borde, tinte, brillo, tope, pasa;
+uniform vec4 G, C[3], S[4], O[4], P; uniform vec3 A[3]; uniform int N; uniform float radio, lente, borde, tinte, brillo, tope, pasa;
 float caja(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r, m = max(q, 0.); return pow(pow(m.x, 2.6) + pow(m.y, 2.6), 1. / 2.6) + min(max(q.x, q.y), 0.) - r; }
 float une(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
-float carta(vec2 p){ float d = caja(p - C.xy, C.zw, radio);
-  for (int i = 0; i < 2; i++) if (S[i].z > 0.) d = une(d, caja(p - C.xy - S[i].xy, S[i].zw, min(12., min(S[i].z, S[i].w))), 26.);
-  for (int i = 0; i < 2; i++) if (O[i].z > 0.) d = max(d, -caja(p - C.xy - O[i].xy, O[i].zw, min(O[i].z, O[i].w)));
+float carta(vec2 p){ p -= G.xy; float d = 1e5; for (int i = 0; i < N; i++) d = min(d, caja(p - C[i].xy, C[i].zw, radio));
+  for (int i = 0; i < 4; i++) if (S[i].z > 0.) d = une(d, caja(p - S[i].xy, S[i].zw, min(12., min(S[i].z, S[i].w))), 26.);
+  for (int i = 0; i < 4; i++) if (O[i].z > 0.) d = max(d, -caja(p - O[i].xy, O[i].zw, min(O[i].z, O[i].w)));
   return d; }
 vec3 detras(vec2 p){ p += org; return mix(vec3(.004), foto(p), velo(p)); }
 void main(){
-  vec2 p = punto(), q = p - C.xy; float d = carta(p), fin = 1. - smoothstep(0., 58., d); fin *= fin;      // todo lo de fuera muere antes del borde del lienzo
- 
-  float som = caja(q - vec2(0., 18.), C.zw, radio), s = .62 * exp(-max(som, 0.) / 26.) * fin;                                                       // sombra, y la luz que el cristal deja caer debajo
-  vec3 cae = A * .05 * exp(-max(d, 0.) / 22.) * smoothstep(-.2, 1., q.y / C.w) * brillo; cae = pow(cae, vec3(1. / 2.2)) * .5 * fin; float sa = max(s, max(cae.r, max(cae.g, cae.b)));
+  vec2 p = punto(), q = p - G.xy; float d = carta(p), fin = 1. - smoothstep(0., 58., d); fin *= fin;      // todo lo de fuera muere antes del borde del lienzo
+  float som = 1e5, sube = 0., W = 0.; vec3 A0 = vec3(0.), esq = vec3(0.);                                                                             // con varias cajas, cada punto usa el color y la altura de la más cercana
+  for (int i = 0; i < N; i++) { vec2 b = q - C[i].xy; float k = exp(-max(caja(b, C[i].zw, radio), 0.) / 3.) + 1e-6; som = min(som, caja(b - vec2(0., 18.), C[i].zw, radio)); W += k; A0 += A[i] * k; sube += b.y / C[i].w * k; esq += A[i] * exp(-length((b - vec2(C[i].z, -C[i].w)) / vec2(230., 190.)) * 1.6) * k; }
+  A0 /= W; sube /= W; esq /= W;
+  float s = .62 * exp(-max(som, 0.) / 26.) * fin;                                                       // sombra, y la luz que el cristal deja caer debajo
+  vec3 cae = A0 * .05 * exp(-max(d, 0.) / 22.) * smoothstep(-.2, 1., sube) * brillo; cae = pow(cae, vec3(1. / 2.2)) * .5 * fin; float sa = max(s, max(cae.r, max(cae.g, cae.b)));
   vec4 fuera = vec4(cae, sa); if (d > 1.) { o = fuera; return; }
   vec2 n = normalize(vec2(carta(p + vec2(1., 0.)) - carta(p - vec2(1., 0.)), carta(p + vec2(0., 1.)) - carta(p - vec2(0., 1.))) + 1e-5);
   float hondo = -d, x = clamp(hondo / borde, 0., 1.), canto = 1. - x, des = canto * canto * lente;
   vec3 g = vec3(detras(p - n * des * .9).r, detras(p - n * des).g, detras(p - n * des * 1.1).b);                                                       // el canto dobla lo que hay detrás y separa un poco los colores
-  vec3 humo = mix(vec3(.0095, .0105, .0135), vec3(.017, .019, .024), clamp(.5 - q.y / C.w * .5, 0., 1.)), k = mix(g * 1.15, humo, tinte * mix(.55, 1., x));
-  k += A * .030 * exp(-length((q - vec2(C.z, -C.w)) / vec2(230., 190.)) * 1.6) * brillo;
+  vec3 humo = mix(vec3(.0095, .0105, .0135), vec3(.017, .019, .024), clamp(.5 - sube * .5, 0., 1.)), k = mix(g * 1.15, humo, tinte * mix(.55, 1., x));
+  k += esq * .030 * brillo;
   float t = mix(.10 + .24 * brillo, tope, smoothstep(0., min(.8, 18. / borde), x)), lum = dot(k, vec3(.2126, .7152, .0722)); k *= t / (t + lum);      // tope de luz bajo el texto: el contraste no depende de lo que haya detrás
   vec2 L = normalize(vec2(-.5, -.86)); float al = max(dot(n, L), 0.), co = max(dot(n, -L), 0.), cur = P.z * exp(-dot(p - P.xy, p - P.xy) / 26000.), hilo = smoothstep(1.7, .5, abs(hondo - .9)), bisel = canto * canto * canto;
-  k += vec3(.92, .96, 1.) * hilo * (.045 + .55 * pow(al, 2.) + .16 * pow(co, 3.) + .75 * cur) * brillo; k += (vec3(.8, .9, 1.) * .055 * al + A * .16 * cur + A * .05 * co) * bisel * brillo;
-  vec2 u = vec2(dot(q, vec2(.86, .5)), dot(q, vec2(-.5, .86))); float R = length(C.zw), v = u.x + u.y * u.y * .0011, r = v - mix(-C.z * .7, dot(P.xy - C.xy, vec2(.86, .5)), P.z * .55), w = v - mix(-R, R * 1.3, pasa);      // reflejo curvo que acompaña al cursor, y otro que cruza al cambiar el contenido
+  k += vec3(.92, .96, 1.) * hilo * (.045 + .55 * pow(al, 2.) + .16 * pow(co, 3.) + .75 * cur) * brillo; k += (vec3(.8, .9, 1.) * .055 * al + A0 * .16 * cur + A0 * .05 * co) * bisel * brillo;
+  vec2 u = vec2(dot(q, vec2(.86, .5)), dot(q, vec2(-.5, .86))); float R = length(G.zw), v = u.x + u.y * u.y * .0011, r = v - mix(-G.z * .7, dot(P.xy - G.xy, vec2(.86, .5)), P.z * .55), w = v - mix(-R, R * 1.3, pasa);      // reflejo curvo que acompaña al cursor, y otro que cruza al cambiar el contenido
   k += vec3(.75, .86, 1.) * (exp(-r * r / 5200.) * .0085 + exp(-(r - 74.) * (r - 74.) / 420.) * .0045 + (exp(-w * w / 3800.) * .012 + exp(-w * w / 3800.) * hilo * .5) * sin(pasa * 3.1416)) * min(brillo, .8);
   k = pow(max(k, 0.), vec3(1. / 2.2)) + ruido(gl_FragCoord.xy) / 255.; o = mix(fuera, vec4(k, 1.), smoothstep(.5, -.5, d * min(dpr, 1.5)));
 }`;
@@ -69,29 +82,31 @@ const textura = n => fotos.get(n) || fotos.set(n, new Promise((ok, mal) => { con
   for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT], [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); ok(t); }; im.onerror = mal; im.src = foto(n); })).get(n);
 
 // dibuja en el lienzo común y copia el resultado al de la tarjeta (o al de la luz)
-function vuelca(d, w, h, dpr, prog, pon) {
+function vuelca(d, w, h, dpr, prog, pon, zonas = [[0, 0, w, h]]) {
   const W = Math.round(w * dpr), H = Math.round(h * dpr); if (cv.width < W || cv.height < H) { cv.width = Math.max(cv.width, W); cv.height = Math.max(cv.height, H); }
-  gl.viewport(0, 0, W, H); gl.scissor(0, 0, W, H); gl.enable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(prog.p);
-  const u = prog.u; gl.uniform2f(u.res, W, H); gl.uniform1f(u.dpr, dpr); gl.uniform1f(u.luz, aj.luz); gl.uniform1f(u.alto, 170); pon(u); gl.drawArrays(gl.TRIANGLES, 0, 3);
-  if (d.width !== W || d.height !== H) { d.width = W; d.height = H; } else d.getContext("2d").clearRect(0, 0, W, H);
-  d.getContext("2d").drawImage(cv, 0, cv.height - H, W, H, 0, 0, W, H);
+  gl.viewport(0, 0, W, H); gl.enable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.useProgram(prog.p);
+  const u = prog.u; gl.uniform2f(u.res, W, H); gl.uniform1f(u.dpr, dpr); gl.uniform1f(u.luz, aj.luz); gl.uniform1f(u.alto, 170); pon(u);
+  const R = zonas.map(([x, y, a, b]) => { const x0 = Math.max(0, Math.floor(x * dpr)), y0 = Math.max(0, Math.floor(y * dpr)); return [x0, y0, Math.min(W, Math.ceil((x + a) * dpr)) - x0, Math.min(H, Math.ceil((y + b) * dpr)) - y0]; }).filter(z => z[2] > 0 && z[3] > 0);
+  for (const [x, y, a, b] of R) { gl.scissor(x, H - y - b, a, b); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  const g = d.getContext("2d"); if (d.width !== W || d.height !== H || d.zonas !== String(R)) { d.width = W; d.height = H; d.zonas = String(R); }
+  for (const [x, y, a, b] of R) { g.clearRect(x, y, a, b); g.drawImage(cv, x, cv.height - H + y, a, b, x, y, a, b); }
 }
 function dibuja(c) {
   if (!c.tex || gl.isContextLost()) return; gl.bindTexture(gl.TEXTURE_2D, c.tex);
   if (c.esLuz) { const w = c.cv.clientWidth, h = c.cv.clientHeight; if (w && h) vuelca(c.cv, w, h, 1, LUZ, u => gl.uniform2f(u.tam, w, h)); return; }
   const w = c.el.offsetWidth, h = c.el.offsetHeight; if (!w || !h) return;
-  const a = c.cv.getBoundingClientRect(), l = c.luz.cv.getBoundingClientRect(), F = (FORMAS[c.el.dataset.forma] || FORMAS.lisa)(w / 2, h / 2), junta = v => { const r = new Float32Array(8); (v || []).forEach((b, i) => r.set(b, i * 4)); return r; };
-  vuelca(c.cv, w + 2 * M, h + 2 * M, Math.min(devicePixelRatio || 1, 2), CARTA, u => { gl.uniform2f(u.tam, l.width, l.height); gl.uniform2f(u.org, a.left - l.left, a.top - l.top); gl.uniform4f(u.C, M + w / 2, M + h / 2, w / 2, h / 2); gl.uniform4fv(u.S, junta(F.partes)); gl.uniform4fv(u.O, junta(F.huecos));
-    gl.uniform3fv(u.A, c.col); gl.uniform4f(u.P, c.x + M, c.y + M, c.k, 0); gl.uniform1f(u.pasa, c.pasa); for (const n of ["radio", "lente", "borde", "tinte", "brillo", "tope"]) gl.uniform1f(u[n], aj[n]); });
+  const a = c.cv.getBoundingClientRect(), l = c.luz.cv.getBoundingClientRect(), F = (FORMAS[c.el.dataset.forma] || FORMAS.lisa)(w / 2, h / 2, c.el), cajas = F.cajas || [[0, 0, w / 2, h / 2]], junta = (v, n) => { const r = new Float32Array(n * 4); (v || []).forEach((b, i) => r.set(b, i * 4)); return r; };
+  vuelca(c.cv, w + 2 * M, h + 2 * M, Math.min(devicePixelRatio || 1, 2, Math.sqrt(5e6 / (w * h))), CARTA, u => { gl.uniform2f(u.tam, l.width, l.height); gl.uniform2f(u.org, a.left - l.left, a.top - l.top); gl.uniform4f(u.G, M + w / 2, M + h / 2, w / 2, h / 2); gl.uniform1i(u.N, cajas.length); gl.uniform4fv(u.C, junta(cajas, 3)); gl.uniform4fv(u.S, junta(F.partes, 4)); gl.uniform4fv(u.O, junta(F.huecos, 4));
+    gl.uniform3fv(u.A, c.col); gl.uniform4f(u.P, c.x + M, c.y + M, c.k, 0); gl.uniform1f(u.pasa, c.pasa); for (const n of ["radio", "lente", "borde", "tinte", "brillo", "tope"]) gl.uniform1f(u[n], aj[n]); }, c.zonas = cajas.map(([x, y, a, b]) => [w / 2 + x - a, h / 2 + y - b, 2 * a + 2 * M, 2 * b + 2 * M]));
 }
 
 const cae = () => { if (!pide) pide = requestAnimationFrame(paso); };
 function paso(ts) {
   pide = 0; let sigue = false; const quieto = calma || lento;
   for (const c of cartas) { if (!c.vis) continue; let toca = c.toca; c.toca = false;
-    if (movido && !lento) { const r = c.el.getBoundingClientRect(), dentro = mx > r.left - 60 && mx < r.right + 60 && my > r.top - 60 && my < r.bottom + 60; c.kt = dentro ? 1 : 0; if (dentro) { c.xt = mx - r.left; c.yt = my - r.top; if (c.k < .02) { c.x = c.xt; c.y = c.yt; } } }
+    if (movido && !lento) { const r = c.el.getBoundingClientRect(), dentro = (c.zonas || []).some(([x, y, a, b]) => mx > r.left + x - M && mx < r.left + x + a - M && my > r.top + y - M && my < r.top + y + b - M); c.kt = dentro ? 1 : 0; if (dentro) { c.xt = mx - r.left; c.yt = my - r.top; if (c.k < .02) { c.x = c.xt; c.y = c.yt; } } }
     for (const [a, b, v, min] of [["x", "xt", .2, .3], ["y", "yt", .2, .3], ["k", "kt", .12, .004]]) { const q = c[b] - c[a]; if (!q) continue; toca = true; if (Math.abs(q) > min && !quieto) { c[a] += q * v; sigue = true; } else c[a] = c[b]; }
-    for (let i = 0; i < 3; i++) { const q = c.colT[i] - c.col[i]; if (!q) continue; toca = true; if (Math.abs(q) > .004 && !quieto) { c.col[i] += q * .14; sigue = true; } else c.col[i] = c.colT[i]; }
+    for (let i = 0; i < c.col.length; i++) { const q = c.colT[i] - c.col[i]; if (!q) continue; toca = true; if (Math.abs(q) > .004 && !quieto) { c.col[i] += q * .14; sigue = true; } else c.col[i] = c.colT[i]; }
     if (c.t0) { if (c.t0 < 0) c.t0 = ts; const f = Math.min(1, (ts - c.t0) / 900); c.pasa = f < 1 ? f * f * (3 - 2 * f) : 0; toca = true; if (f < 1) sigue = true; else c.t0 = 0; }
     if (toca) dibuja(c); }
   movido = false; if (sigue) cae();
@@ -101,10 +116,11 @@ function monta() {
   for (const z of document.querySelectorAll("[data-luz]")) { if (z.__luz) continue; const n = document.createElement(gl ? "canvas" : "div"); n.className = "luz"; n.setAttribute("aria-hidden", "true"); if (!gl) n.style.backgroundImage = `url("${foto(z.dataset.luz)}")`; z.prepend(n);
     const l = z.__luz = { cv: n, esLuz: true, n: z.dataset.luz }; if (!gl) continue; luces.add(l); const pon = () => textura(l.n).then(t => { l.tex = t; dibuja(l); }).catch(() => {}); new IntersectionObserver((e, io) => { if (e.some(x => x.isIntersecting)) { io.disconnect(); pon(); new ResizeObserver(() => dibuja(l)).observe(n); } }, { rootMargin: "600px 0px" }).observe(z); }
   for (const el of document.querySelectorAll(".cristal")) { if (el.__cristal || !gl) continue; const z = el.closest("[data-luz]"); if (!z) continue; const n = document.createElement("canvas"); n.className = "cristal-l"; n.setAttribute("aria-hidden", "true");
-    const mira = () => color(getComputedStyle(el).getPropertyValue("--c")), col = mira(), c = el.__cristal = { el, cv: n, luz: z.__luz, col, colT: [...col], x: 0, y: 0, xt: 0, yt: 0, k: 0, kt: 0, pasa: 0, t0: 0, vis: false, toca: false };
+    const partes = el.dataset.forma === "grupo" ? cajasDe(el) : [el], mira = () => partes.flatMap(n => color(getComputedStyle(n).getPropertyValue("--c"))), col = mira(), c = el.__cristal = { el, cv: n, luz: z.__luz, col, colT: [...col], x: 0, y: 0, xt: 0, yt: 0, k: 0, kt: 0, pasa: 0, t0: 0, vis: false, toca: false };
     new IntersectionObserver(e => { c.vis = e[e.length - 1].isIntersecting; if (!c.vis) { c.kt = c.k = 0; return; }
       if (c.tex) { c.toca = true; cae(); return; } textura(z.dataset.luz).then(t => { c.tex = t; cartas.add(c); el.prepend(n); const a = performance.now(); dibuja(c); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); dibuja(c); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); if (performance.now() - a > 60) lento = true;      // sin aceleración gráfica: el cristal se queda quieto
-        el.classList.add("cr"); new ResizeObserver(() => dibuja(c)).observe(el); new MutationObserver(() => { c.colT = mira(); cae(); }).observe(el, { attributes: true, attributeFilter: ["style"] }); }).catch(() => {}); }, { rootMargin: "300px 0px" }).observe(el); }
+        el.classList.add("cr"); const medida = new ResizeObserver(() => { c.toca = true; cae(); }); new Set([el, ...partes]).forEach(p => medida.observe(p));
+        const cambios = new MutationObserver(() => { if (n.parentNode !== el) el.prepend(n); c.colT = mira(); cae(); }); cambios.observe(el, { childList: true, attributes: true, attributeFilter: ["style", "class"] }); for (const p of partes) if (p !== el) cambios.observe(p, { attributes: true, attributeFilter: ["style"] }); }).catch(() => {}); }, { rootMargin: "300px 0px" }).observe(el); }
 }
 
 try { if (cumple("(prefers-reduced-transparency:reduce)") || cumple("(forced-colors:active)") || !prepara()) gl = null; } catch (e) { console.warn("[cristal]", e.message); gl = null; }
