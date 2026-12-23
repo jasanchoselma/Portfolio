@@ -941,12 +941,7 @@
   .au-scorebox .au-bar{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;flex:1;min-width:0}
   .au-scorebox .au-prog{width:100%}
   .au-scorebox #au-status{font-size:10.5px}
-  .au-dots{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-  .au-dots button{all:unset;cursor:pointer;aspect-ratio:1;border-radius:9px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--dim);background:rgba(10,11,12,.5);transition:all .25s}
-  .au-dots button .ico{width:15px;height:15px}
-  .au-dots button.ok{color:var(--ok);border-color:rgba(79,224,166,.35)} .au-dots button.info{color:var(--warn);border-color:rgba(255,197,107,.35)}
-  .au-dots button[aria-pressed=true]{background:color-mix(in srgb,var(--vio) 22%,transparent);border-color:var(--vio);color:var(--text)}
-  .au-dots button:focus-visible{outline:2px solid var(--warn)}
+  .au-dots{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
   .scp .try{display:flex;gap:8px;margin:0} .scp .try input{flex:1;min-width:0}
   .scp .act{align-self:flex-start}
 
@@ -1022,7 +1017,7 @@
   .glowdesk{position:absolute;left:50%;top:50%;width:760px;height:300px;margin:-150px 0 0 -380px;border-radius:50%;background:radial-gradient(ellipse,rgba(82,165,255,.25),transparent 70%);transform:translateY(205px) rotateX(90deg);pointer-events:none}
 
   @media (max-width:1100px){ .scene{grid-template-columns:1fr} .tr{grid-template-columns:1fr!important} }
-  @media (max-width:700px){ .iso{--H:380px!important} .au-dots{grid-template-columns:repeat(6,1fr)} .iso-hint{display:none} }
+  @media (max-width:700px){ .iso{--H:380px!important} .iso-hint{display:none} }
   @media (prefers-reduced-motion:reduce){ .ib,.beam{transition:none} .rk-u em,.srv-f .bays u::after,.floor-svg path{animation:none} }
 
   .pc3d.pc-flat{height:auto!important;perspective:none}
@@ -1052,7 +1047,7 @@
   #hero-stage .l3d.hn>span{top:26px}
   #hero-stage .l3d.hn.on>b{transform:translate(-50%,0) scale(1.08)}
   .l3d.au-l>.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);font-size:10.5px;white-space:nowrap}
-  .l3d.au-l>.tag .ico{width:12px;height:12px}
+  .l3d.au-l>.tag .ico{width:20px;height:20px;margin:-3px 0;padding:2px;border-radius:5px}
   .l3d.au-l.on>.tag,.l3d.au-l.hv>.tag{border-color:var(--vio);transform:translate(-50%,-112%) scale(1.08);background:rgba(50,54,62,.9)}
   .l3d.dp-l>.dl{position:absolute;left:0;bottom:0;transform:translate(-50%,-10px);text-align:center;white-space:nowrap;font:400 10.5px/1.55 var(--mono);color:var(--muted);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .l3d.dp-l>.dl>*{display:block}
@@ -2389,7 +2384,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   .cristal:not(.cr,[data-forma=grupo]),[data-forma=grupo]:not(.cr) [data-caja]{background:radial-gradient(320px 240px at 100% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent 70%),linear-gradient(118deg,transparent 30%,rgba(214,230,255,.04) 43%,transparent 52%,rgba(214,230,255,.02) 58%,transparent 64%),linear-gradient(180deg,rgba(31,34,41,.96),rgba(16,18,22,.96));box-shadow:0 34px 60px -28px rgba(0,0,0,.85),inset 0 0 22px rgba(190,215,255,.05)}
   .cristal:not(.cr,[data-forma=grupo])::before,[data-forma=grupo]:not(.cr) [data-caja]::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(220px circle at var(--gx,20%) var(--gy,-10%),rgba(235,244,255,.75),transparent 70%),var(--canto);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
   @media (prefers-reduced-transparency:reduce){ .cristal:not(.cr,[data-forma=grupo]),[data-forma=grupo]:not(.cr) [data-caja]{background:#1B1D22} div.luz{display:none} }
-  @media (forced-colors:active){ .cristal:not([data-forma=grupo]),[data-forma=grupo] [data-caja]{border:1px solid CanvasText;background:Canvas!important} .cristal :is(.scp-face,.au-dots,.sk-map,.tl-dots,.lm,.mchip,.wf-note,.pd-k div,.map-foot){background:Canvas!important} .cristal button{color:ButtonText!important;border:1px solid ButtonText!important} .luz{display:none} }
+  @media (forced-colors:active){ .cristal:not([data-forma=grupo]),[data-forma=grupo] [data-caja]{border:1px solid CanvasText;background:Canvas!important} .cristal :is(.scp-face,.au-dots,.sk-map,.tl-dots,.lm,.mchip,.wf-note,.pd-k div,.map-foot){background:Canvas!important} .cristal button{color:ButtonText!important;border:1px solid ButtonText!important} #au-panel .au-dots button[aria-pressed=true]{outline:3px solid Highlight} .luz{display:none} }
   /* ventanas (fichas, documentos, terminal y correo): por dentro son opacas; del cristal llevan el canto, el radio y la luz que cae debajo */
   :is(dialog#dlg,dialog.viewer,.term-win,.cmail){--fondo:#17181B;border:1px solid transparent;border-radius:calc(var(--cristal-radio)*1px);background:linear-gradient(var(--fondo),var(--fondo)) padding-box,var(--canto) border-box;
     box-shadow:0 50px 110px -34px rgba(0,0,0,.95),0 26px 80px -34px color-mix(in srgb,var(--dc,#2997FF) 55%,transparent)}
@@ -2414,11 +2409,16 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   #au-panel .act2,#au-panel .au-go .act{border:0;border-radius:9px;color:#E6E9EE;background:linear-gradient(180deg,#34363B,#232428);box-shadow:inset 0 -3px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6);padding:9px 12px 11px;font:500 11.5px/1.2 var(--mono);white-space:nowrap}
   #au-panel :is(.act2,.au-go .act):hover{color:#fff;background:linear-gradient(180deg,#3E4147,#2A2C31)} #au-panel :is(.act2,.au-go .act):active{box-shadow:inset 0 -1px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12)}
   #au-panel .au-dots{gap:5px;padding:6px;border-radius:14px}
-  #au-panel{container-type:inline-size} @container (min-width:560px){ #au-panel .au-dots{grid-template-columns:repeat(12,1fr)} }      /* tableta: las doce en una fila */
-  #au-panel .au-dots button{border:0;border-radius:9px;background:rgba(255,255,255,.045);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:background .25s,color .25s}
-  #au-panel .au-dots button:hover{background:rgba(255,255,255,.11)}
-  #au-panel .au-dots button[aria-pressed=true]{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 62%,#1A1D22),color-mix(in srgb,var(--c) 34%,#101215));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 14px -4px var(--c)}
-  #au-panel .au-dots button:focus-visible{outline:2px solid var(--warn);outline-offset:1px}
+  #au-panel{container-type:inline-size} @container (min-width:560px){ #au-panel .au-dots{grid-template-columns:repeat(12,minmax(0,1fr))} }      /* tableta: las doce en una fila */
+  /* cada comprobación es una tecla con su piloto: apagada hasta que el escaneo la aprueba; la elegida queda hundida y con el borde encendido */
+  #au-panel .au-dots button{all:unset;position:relative;box-sizing:border-box;min-width:0;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:linear-gradient(180deg,#F7F3EA,#DDD3BB);box-shadow:inset 0 -3px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.95),0 2px 3px rgba(0,0,0,.55);transition:filter .35s,box-shadow .15s}
+  #au-panel .au-dots button:not(.ok,.info){filter:grayscale(1) brightness(.5)}
+  #au-panel .au-dots .ico.logo{position:absolute;inset:0 0 3px;margin:auto;width:62%;height:62%;padding:0;border-radius:0;background:none;box-shadow:none}
+  #au-panel .au-dots button::after{content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:50%;background:#1E9E62;box-shadow:0 0 0 1px rgba(60,48,20,.35)}
+  #au-panel .au-dots button.info::after{background:#D98A12} #au-panel .au-dots button:not(.ok,.info)::after{background:#6E6754}
+  #au-panel .au-dots button:hover{box-shadow:inset 0 -2px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(0,0,0,.55);filter:none}
+  #au-panel .au-dots button[aria-pressed=true]{filter:none;box-shadow:inset 0 2px 3px rgba(90,74,36,.4),0 0 0 2px var(--c),0 0 14px -1px var(--c)}
+  #au-panel .au-dots button:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
   #au-panel h3{font-size:22px!important;text-wrap:balance}
   #au-panel .scp-act .scp-n{margin-left:0;margin-right:auto} #au-panel .au-go{margin-top:auto;padding-top:4px} #au-panel .au-go+.scp-act{margin-top:0}
   #au-panel .try input{border:0;border-radius:9px;background:rgba(3,4,6,.55);box-shadow:inset 0 1px 4px rgba(0,0,0,.9),0 1px 0 var(--filo)} #au-panel .try input:focus-visible{outline:2px solid var(--warn)} #au-panel .try button{border-radius:9px}
@@ -3504,28 +3504,20 @@ const ICONS={
  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
  cloud:'<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>',
  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
- edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
- cert:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',
  work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
- dns:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h8"/>',
  file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
  terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
- printer:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
  lang:'<circle cx="12" cy="12" r="9"/><path d="M8 9h8M12 7v2M10 9c0 3 2 6 5 7M14 9c0 3-2 6-5 7"/>',
  a11y:'<circle cx="12" cy="4.5" r="1.5"/><path d="M5 8l7 1 7-1M12 9v5l-3 7M12 14l3 7"/>',
- eyeoff:'<path d="M3 3l18 18"/><path d="M10.5 6.2A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 6.6C4.3 8.2 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1"/>',
- code:'<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
  route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
- bug:'<path d="M8 8a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z"/><path d="M4 12h4M16 12h4M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2"/>',
  heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
  browser:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
- git:'<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 6.5c5 0 8 2 8.5 3.8"/>',
  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
 };
-/* logotipos oficiales a color: sprite externo /vendor/logos.svg */
-const LOGO_V="c7b453cc6f", LOGOSET=new Set(["amazonec2", "apache", "aws", "carbonio", "clonezilla", "cloudflare", "cloudflarepages", "dbeaver", "debian", "docker", "dovecot", "ejabberd", "ffmpeg", "filezilla", "github", "glpi", "icecast", "kopia", "letsencrypt", "linux", "mailcow", "mariadb", "microsoft", "minio", "moodle", "mysql", "nextcloud", "nginx", "nginxproxymanager", "nmap", "odoo", "onlyoffice", "openssl", "openvpn", "pfsense", "pgadmin", "php", "postfix", "postgresql", "samba", "snort", "squid", "suricata", "teleport", "ubuntu", "vaultwarden", "virustotal", "wazuh", "windows", "wireguard", "wordpress", "xmpp", "yara"]);
+/* logotipos oficiales a color y dibujos propios (d-…): sprite externo /vendor/logos.svg */
+const LOGO_V="b3f9d62bcb", LOGOSET=new Set(["amazonec2", "apache", "aws", "carbonio", "clonezilla", "cloudflare", "cloudflarepages", "d-acceso", "d-asir", "d-cabeceras", "d-candado", "d-cesta", "d-empresa", "d-f12", "d-idiomas", "d-pizarra", "d-robot", "d-salud", "d-securitytxt", "d-sincookies", "d-terminal", "d-triste", "dbeaver", "debian", "docker", "dovecot", "ejabberd", "ffmpeg", "filezilla", "github", "glpi", "icecast", "kopia", "letsencrypt", "linkedin", "linux", "mailcow", "mariadb", "microsoft", "minio", "moodle", "mysql", "nextcloud", "nginx", "nginxproxymanager", "nmap", "odoo", "onlyoffice", "openssl", "openvpn", "owasp", "pfsense", "pgadmin", "php", "postfix", "postgresql", "samba", "snort", "squid", "suricata", "teleport", "ubuntu", "vaultwarden", "virustotal", "wazuh", "windows", "wireguard", "wordpress", "xmpp", "yara"]);
 const LOGO=(n,cls="")=>`<svg class="ico logo${cls?" "+cls:""}" aria-hidden="true"><use href="/vendor/logos.svg?v=${LOGO_V}#${n}"/></svg>`;
 const PLOGO={sri:"ubuntu",samba:"samba",docker:"docker",aws:"aws",pfsense:"pfsense",wazuh:"wazuh"};
 const ICON=n=>LOGOSET.has(n)?LOGO(n):`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
@@ -3719,7 +3711,7 @@ function fillLive(){
 $("#dp-replay").addEventListener("click",()=>{ runJourney(); if(window.cristal) window.cristal.pasa($(".dp-row")); });
 
 /* ---- auditoría: escaneo animado, nota y visor de archivos ---- */
-const AU_ICON={TLS:"lock",DNS:"dns","RFC 9116":"shield",OWASP:"bug",UX:"route",web:"heart",CLI:"terminal",CSS:"printer",i18n:"lang",a11y:"a11y",privacy:"eyeoff",F12:"code"};
+const AU_ICON={TLS:"d-candado",DNS:"cloudflare","RFC 9116":"d-securitytxt",HTTP:"d-cabeceras",OWASP:"owasp",UX:"d-triste",web:"d-robot",CLI:"d-terminal",i18n:"d-idiomas",a11y:"d-acceso",privacy:"d-sincookies",F12:"d-f12"};
 const FILES={
  "/.well-known/security.txt":"# Política de divulgación de vulnerabilidades de jasancho.com (RFC 9116)\n# ¿Has encontrado un fallo en esta web? Gracias por avisar antes de publicarlo.\nContact: https://jasancho.com/#contacto\nExpires: 2027-11-06T00:00:00.000Z\nPreferred-Languages: es, en\nCanonical: https://jasancho.com/.well-known/security.txt",
  "/humans.txt":"/* TEAM */\n  Sysadmin, diseño y código: José Antonio Sancho Selma\n  Contacto: formulario en jasancho.com/#contacto\n  LinkedIn: linkedin.com/in/jose-antonio-sancho-selma-705a4b368\n  GitHub: github.com/jasanchoselma\n  Desde: Valencia, España\n\n/* THANKS */\n  Al profesorado de ASIR del CEP Sorolla, por las prácticas que dan contenido a esta web.\n\n/* SITE */\n  Idioma: español\n  Estándares: HTML5, CSS3, JavaScript sin frameworks\n  Librerías: three.js, GSAP y Lenis (autoalojadas)\n  Tipografías: Martian Mono, Geist (autoalojadas, licencia OFL)\n  Alojamiento: Cloudflare Pages (código en GitHub) · DNS en Cloudflare\n\n/* PRIVACIDAD */\n  Analítica: Cloudflare Web Analytics (sin cookies, sin datos personales)",
@@ -3813,14 +3805,13 @@ function stackPlain(){ return STACK.map(c=>`[${c.name[LANG]}]\n  ${c.items.map(t
 /* ---- trayectoria ---- */
 const TL_COLORS={next:"#FFC56B",now:"#52A5FF",cert:"#4FE0A6",work:"#5EC8F2",edu:"#52A5FF"};
 const TL_LABEL={next:{es:"próximo",en:"next"},now:{es:"en curso",en:"current"},cert:{es:"certificaciones",en:"certifications"},work:{es:"experiencia",en:"experience"},edu:{es:"formación",en:"education"}};
-const TL_ICON={next:"flag",now:"edu",cert:"cert",work:"work",edu:"edu"};
 const TIMELINE=[
- {type:"next",date:{es:"mar – jul 2027",en:"Mar – Jul 2027"},title:{es:"Formación en empresa (FCT)",en:"Work placement (FCT internship)"},sub:{es:"Buscando empresa de sistemas o ciberseguridad",en:"Looking for a systems or cybersecurity company"},countdown:"2027-03-01"},
- {type:"now",date:"2025 – 2027",title:{es:"CFGS Administración de Sistemas Informáticos en Red",en:"Higher VET Diploma in Network Systems Administration (ASIR)"},sub:"CEP Sorolla, Valencia",progress:["2025-09-15","2027-06-30"]},
- {type:"cert",date:"LinkedIn",title:{es:"Certificaciones",en:"Certifications"},sub:{es:"Están todas en mi perfil de LinkedIn, siempre al día.",en:"They’re all on my LinkedIn profile, always up to date."},link:"https://www.linkedin.com/in/jose-antonio-sancho-selma-705a4b368"},
- {type:"work",date:{es:"jun – sep 2025",en:"Jun – Sep 2025"},title:{es:"Atención al cliente",en:"Customer service"},sub:"Consum Cooperativa Valenciana",note:{es:"Jornada completa · trato con cliente y trabajo en equipo",en:"Full time · customer care and teamwork"}},
- {type:"edu",date:"2022 – 2024",title:{es:"Bachillerato de Ciencias de la Salud",en:"High school diploma, Health Sciences"},sub:"Maristas Valencia"},
- {type:"work",date:"2022 – 2023",title:{es:"Profesor particular",en:"Private tutor"},sub:{es:"Matemáticas, física, química y biología",en:"Maths, physics, chemistry and biology"},note:{es:"Explicar con paciencia a quien no es técnico",en:"Explaining patiently to non-technical people"}}
+ {type:"next",ico:"d-empresa",date:{es:"mar – jul 2027",en:"Mar – Jul 2027"},title:{es:"Formación en empresa (FCT)",en:"Work placement (FCT internship)"},sub:{es:"Buscando empresa de sistemas o ciberseguridad",en:"Looking for a systems or cybersecurity company"},countdown:"2027-03-01"},
+ {type:"now",ico:"d-asir",date:"2025 – 2027",title:{es:"CFGS Administración de Sistemas Informáticos en Red",en:"Higher VET Diploma in Network Systems Administration (ASIR)"},sub:"CEP Sorolla, Valencia",progress:["2025-09-15","2027-06-30"]},
+ {type:"cert",ico:"linkedin",date:"LinkedIn",title:{es:"Certificaciones",en:"Certifications"},sub:{es:"Están todas en mi perfil de LinkedIn, siempre al día.",en:"They’re all on my LinkedIn profile, always up to date."},link:"https://www.linkedin.com/in/jose-antonio-sancho-selma-705a4b368"},
+ {type:"work",ico:"d-cesta",date:{es:"jun – sep 2025",en:"Jun – Sep 2025"},title:{es:"Atención al cliente",en:"Customer service"},sub:"Consum Cooperativa Valenciana",note:{es:"Jornada completa · trato con cliente y trabajo en equipo",en:"Full time · customer care and teamwork"}},
+ {type:"edu",ico:"d-salud",date:"2022 – 2024",title:{es:"Bachillerato de Ciencias de la Salud",en:"High school diploma, Health Sciences"},sub:"Maristas Valencia"},
+ {type:"work",ico:"d-pizarra",date:"2022 – 2023",title:{es:"Profesor particular",en:"Private tutor"},sub:{es:"Matemáticas, física, química y biología",en:"Maths, physics, chemistry and biology"},note:{es:"Explicar con paciencia a quien no es técnico",en:"Explaining patiently to non-technical people"}}
 ];
 let tlIO=null;
 function renderTimeline(){
@@ -3834,7 +3825,7 @@ function renderTimeline(){
     if(e.link) extra+=`<a class="btn primary tl-link" href="${esc(e.link)}" target="_blank" rel="noopener">${en?"View on LinkedIn":"Ver en LinkedIn"} ↗</a>`;
     if(e.progress){ const a=new Date(e.progress[0]), b=new Date(e.progress[1]), p=Math.max(0,Math.min(100,(Date.now()-a)/(b-a)*100)); extra+=`<div class="tl-prog"><div class="bar"><i style="--p:${p.toFixed(1)}%"></i></div><span>${p.toFixed(0)}% ${en?"completed":"completado"}</span></div>`; }
     if(e.countdown){ const d=Math.ceil((new Date(e.countdown+"T00:00:00")-Date.now())/864e5); if(d>0) extra+=`<div class="tl-count"><b>${d}</b>${en?"days to go":"días para empezar"}</div>`; }
-    return `<li class="tl-it tl-${e.type}" style="--c:${TL_COLORS[e.type]}"><span class="tl-node">${ICON(TL_ICON[e.type])}</span><div class="tl-card gc"><div class="tl-top"><span class="tl-type">${esc(TL_LABEL[e.type][LANG])}</span><time>${esc(tx(e.date))}</time></div><b>${esc(tx(e.title))}</b><span>${esc(tx(e.sub))}</span>${extra}</div></li>`; }).join("");
+    return `<li class="tl-it tl-${e.type}" style="--c:${TL_COLORS[e.type]}"><span class="tl-node">${ICON(e.ico)}</span><div class="tl-card gc"><div class="tl-top"><span class="tl-type">${esc(TL_LABEL[e.type][LANG])}</span><time>${esc(tx(e.date))}</time></div><b>${esc(tx(e.title))}</b><span>${esc(tx(e.sub))}</span>${extra}</div></li>`; }).join("");
   const items=[...list.children];
   if(reduce||!("IntersectionObserver" in window)) items.forEach(x=>x.classList.add("in"));
   else { if(tlIO) tlIO.disconnect(); tlIO=new IntersectionObserver(es=>es.forEach(en2=>{ if(en2.isIntersecting){ setTimeout(()=>en2.target.classList.add("in"),(+en2.target.dataset.k||0)*90); tlIO.unobserve(en2.target); } }),{threshold:.25}); items.forEach((x,k)=>{ x.dataset.k=k; tlIO.observe(x); }); }
@@ -4202,10 +4193,12 @@ function drawAudit(){
   $("#au-fill").style.width=auScanned?"100%":"0%";
   drawScore(false); auDots(); auShow(auSel,true);
 }
-function auDots(){
+function auDots(){      // las teclas se crean una vez; durante el escaneo solo cambia su estado
   const box=$("#au-dots"); if(!box) return;
-  box.innerHTML=AUDIT.map((c,i)=>{ const done=auScanned||c._done, cls=done?(auditStatus(c)[1]==="info"?"info":"ok"):""; return `<button type="button" class="${cls}" data-i="${i}" aria-pressed="${i===auSel}" aria-label="${esc(c[LANG][0])}" title="${esc(c[LANG][0])}">${ICON(AU_ICON[c.tag]||"shield")}</button>`; }).join("");
-  box.querySelectorAll("button").forEach(b=>b.onclick=()=>auShow(+b.dataset.i));
+  if(!box.childElementCount){ box.innerHTML=AUDIT.map((c,i)=>`<button type="button" data-i="${i}">${ICON(AU_ICON[c.tag]||"shield")}</button>`).join(""); box.querySelectorAll("button").forEach(b=>b.onclick=()=>auShow(+b.dataset.i)); }
+  [...box.children].forEach((b,i)=>{ const c=AUDIT[i], done=auScanned||c._done, info=auditStatus(c)[1]==="info";
+    b.className=done?(info?"info":"ok"):""; b.title=c[LANG][0]; b.setAttribute("aria-pressed",i===auSel);
+    b.setAttribute("aria-label",`${c[LANG][0]}: ${done?(info?"LOCAL":"PASS"):(LANG==="en"?"pending":"pendiente")}`); });
 }
 function auShow(i){
   auSel=i; const c=AUDIT[i], en=LANG==="en", [title,desc]=c[LANG], det=$("#au-detail"); if(!det) return;
@@ -4676,7 +4669,7 @@ function tlShow(i, fly = true){
   const col = TL_COLORS[e.type]; panel.style.setProperty("--c", col);
   const order = TIMELINE.length - i;
   panel.innerHTML = `<span class="pestana" aria-hidden="true">${en ? "file" : "expediente"}</span><div class="scp">
-    <div class="scp-top"><span class="scp-ico">${ICON(TL_ICON[e.type])}</span><div class="scp-plate"><small><b>${window.TL_MODE === "board" ? "CHIP JA-" : (en ? "FILE " : "EXP. ")}${String(order).padStart(2, "0")}</b> · ${esc(TL_LABEL[e.type][LANG])}</small><small>${esc(tx(e.date))}</small></div><span class="au-st" style="color:${col};border-color:${col}55;background:${col}12">${esc(TL_LABEL[e.type][LANG])}</span></div>
+    <div class="scp-top"><span class="scp-ico">${ICON(e.ico)}</span><div class="scp-plate"><small><b>${window.TL_MODE === "board" ? "CHIP JA-" : (en ? "FILE " : "EXP. ")}${String(order).padStart(2, "0")}</b> · ${esc(TL_LABEL[e.type][LANG])}</small><small>${esc(tx(e.date))}</small></div><span class="au-st" style="color:${col};border-color:${col}55;background:${col}12">${esc(TL_LABEL[e.type][LANG])}</span></div>
     <h3 id="tl-h"></h3><p>${esc(tx(e.sub))}</p>${extra}
     <div class="tl-dots">${TIMELINE.map((x, k) => `<button type="button" data-i="${k}" style="--c:${TL_COLORS[x.type]}" aria-pressed="${k === i}" aria-label="${esc(tx(x.title))}"></button>`).reverse().join("")}</div>
     <div class="scp-act"><span class="scp-n"><b>${String(order).padStart(2, "0")}</b>/${String(TIMELINE.length).padStart(2, "0")}</span><button type="button" class="scp-nav" id="tl-prev" aria-label="${en ? "Previous" : "Anterior"}">${ARW_L}</button><button type="button" class="scp-nav" id="tl-next" aria-label="${en ? "Next" : "Siguiente"}">${ARW_R}</button></div>
