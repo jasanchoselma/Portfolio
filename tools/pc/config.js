@@ -5,24 +5,23 @@ export const RUTA = "/vendor/3d/pc/", V = typeof PC_V === "undefined" ? "dev" : 
 
 export const COLOR = { hielo: "#8CC6FF", frio: "#3F9BFF", calor: "#FF7A2E", energia: "#FFB25C", blanco: "#EAF3FF" };
 
-// el viaje: en qué momento de la película (0-100) está cada sección al entrar en pantalla. dentro = a qué altura de la sección (0-1); fija = imagen que se ve sin 3D
+// el viaje: cada sección se abre con una portada (.pt) y la película solo avanza mientras hay una a la vista. Momentos (0-100) al empezar a asomar,
+// con la portada llenando la pantalla y al irse. Mientras manda el contenido, la escena espera apagada en el momento en el que quedó. fija = imagen sin 3D
 export const VIAJE = [
-  { id: "", t: 11, fija: 1 },                      // portada: la torre se enciende sola al abrir la web
-  { id: "map", dentro: .35, t: 17, fija: 2 },      // mapa: se entra en ella
-  { id: "proyectos", t: 24, fija: 3 },             // gráfica
-  { id: "despliegue", t: 39, fija: 4 },            // procesador
-  { id: "auditoria", t: 49.5, fija: 5 },           // refrigeración líquida
-  { id: "stack", t: 61, fija: 6 },                 // aire
-  { id: "trayectoria", t: 72.6, fija: 7 },         // placa, memoria y SSD
-  { id: "trayectoria", dentro: .55, t: 83, fija: 8 },   // energía y datos
-  { id: "contacto", t: 91.5, fija: 9 },            // la torre entera
+  { id: "", entra: 12.4, cima: 12.4, sale: 23.5, fija: 1 },          // inicio: la torre se enciende sola al abrir la web y al bajar se entra en ella
+  { id: "proyectos", entra: 23.5, cima: 31, sale: 38.5, fija: 2 },   // gráfica
+  { id: "despliegue", entra: 38.5, cima: 45, sale: 49, fija: 3 },    // procesador
+  { id: "auditoria", entra: 49, cima: 55, sale: 60.5, fija: 4 },     // refrigeración líquida
+  { id: "stack", entra: 60.5, cima: 66.5, sale: 72.5, fija: 5 },     // aire
+  { id: "trayectoria", entra: 72.5, cima: 85.4, sale: 90, fija: 6 },   // placa y energía
+  { id: "contacto", entra: 90, cima: 96, sale: 100, fija: 7 },       // la torre entera
 ];
 export const SUAVE = .7;                           // segundos que tarda la escena en alcanzar al scroll
 export const ENCIENDE = 3.6;                       // segundos del encendido, al abrir la web por la portada
 export const REPOSO = 9;                           // segundos sin tocar nada hasta que los ventiladores se paran y deja de dibujar
-export const MARCO = { lado: .24, arriba: .06, cabecera: -.03 };   // cuánto se aparta la torre del centro (escritorio: a la derecha; móvil: hacia arriba)
-// luz: libre = tope de brillo donde no hay nada encima · trasTexto = tope detrás de los textos (más de 0.024 deja de cumplir el contraste AA) · borde = píxeles que tarda en apagarse alrededor (mínimo, máximo)
-export const LUZ = { libre: 1.2, trasTexto: .016, borde: [64, 124], escenas: ".stage,#dp-stage,#hero-stage,#tl-stage", trasEscena: .35 };
+export const MARCO = { lado: .34, arriba: .2, cabecera: -.03 };   // cuánto se aparta la torre del centro (escritorio: a la derecha; móvil: hacia arriba)
+// luz: libre = tope de brillo en las portadas · trasTexto = tope detrás de los textos (más de 0.024 deja de cumplir el contraste AA) · borde = píxeles que tarda en apagarse alrededor (mínimo, máximo) · fuera = cuánta luz queda mientras manda el contenido
+export const LUZ = { libre: 1.2, trasTexto: .016, borde: [64, 124], fuera: .16 };
 
 // calidad: 0 = móvil o equipo justo, 1 = normal, 2 = todo
 export const CALIDAD = [

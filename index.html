@@ -1102,7 +1102,7 @@
   #dp-stage{--H:470px;margin:0 -20px}
   .dp-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
   .dp-row #dp-journey{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(13,14,16,.6);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:10px}
-  .dp-row .dj-log{flex:1;min-height:150px}
+  .dp-row .dj-log{flex:1;min-height:196px}                /* sus ocho líneas: si creciera al escribir, movería toda la página */
   .dp-row .dp-card{margin:0}
 
   /* trayectoria */
@@ -2423,12 +2423,31 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   #fondo{position:fixed;inset:0 auto auto 0;width:100vw;height:100vh;height:100lvh;z-index:-2;pointer-events:none;overflow:hidden}
   canvas#fondo{opacity:0;transition:opacity 1.4s ease-out} .pc-3d canvas#fondo{opacity:1}
   .pc-3d .spot{display:none}
+  /* sin 3D: la misma pieza en una imagen por sección, que se apaga cuando pasa la portada */
+  div#fondo{opacity:.12;transition:opacity .8s ease-out} div#fondo.luz{opacity:1}
   div#fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease-out} div#fondo img.on{opacity:1}
-  @media (max-aspect-ratio:1/1){ div#fondo img{object-position:64% 50%} }
+  div#fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.93) 46%,rgba(13,14,16,0) 74%)}
+  /* portadas: cada sección se abre con su título y una pieza del ordenador, sin nada encima */
+  section.block,section.block#contacto{padding-top:0;scroll-margin-top:-84px}   /* la portada llega hasta arriba: compensa el scroll-padding de la cabecera */
+  .pt{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:96px 0 64px}
+  section.block :is(.sec-head,.au-head){display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;margin-bottom:40px}
+  section.block .pt~*{justify-self:start}
+  #inicio .pt h2.title{font-size:clamp(46px,7.2vw,104px)!important;line-height:.98;letter-spacing:-.045em;max-width:9ch;text-wrap:balance}
+  #inicio .pt :is(.lead,.ct-lead){font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:34ch;margin:22px 0 0}
+  .ct-head.pt{gap:34px}
+  #pt-inicio{display:flex;min-height:calc(100vh - 118px);min-height:calc(100svh - 118px);padding:0 0 24px;margin-bottom:20px}
+  #pt-inicio::before{display:none} #inicio #pt-inicio>*{align-self:flex-start}
+  #pt-inicio h1{font-size:clamp(44px,6.1vw,88px);line-height:1;letter-spacing:-.045em} #pt-inicio .role{max-width:36ch}
+  #pt-inicio .stats{margin:0 0 24px;display:flex;flex-wrap:wrap;gap:18px 34px} #pt-inicio .status{margin:0 0 26px} #pt-inicio .hint{margin:22px 0 0}
+  @media (max-aspect-ratio:1/1){
+    div#fondo img{height:58%;object-position:72% 50%} div#fondo::after{background:linear-gradient(180deg,rgba(13,14,16,0) 22%,rgba(13,14,16,.95) 52%,#0D0E10)}
+    .pt{justify-content:flex-end;padding:0 0 max(9vh,64px)}
+    #pt-inicio{min-height:0;padding:40vh 0 0;padding-top:40svh} #pt-inicio .actions{order:1;margin-bottom:30px} #pt-inicio .stats{order:2;gap:16px;flex-wrap:nowrap} #pt-inicio .stats>*{flex:1 1 0;min-width:0} #pt-inicio .status{order:3} #pt-inicio .hint{order:4}
+  }
   #fondo-cifras{position:fixed;z-index:9999;left:12px;bottom:12px;padding:6px 10px;border-radius:8px;background:#000;color:#fff;font:500 12px/1.4 var(--mono);pointer-events:none}
   @media print{ #fondo,#fondo-cifras{display:none!important} }
 </style>
-<noscript><style>#boot{display:none}</style></noscript>
+<noscript><style>#boot{display:none} .pt{min-height:0!important;padding:110px 0 0!important}</style></noscript>
 </head>
 <body>
 <div class="spot" id="spot"></div>
@@ -2462,7 +2481,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 
 <main id="inicio">
   <div class="wrap hero">
-    <div>
+    <div class="pt" id="pt-inicio">
       <p class="prompt"><span>jasancho@soc</span>:~$ whoami<i class="cur" aria-hidden="true"></i></p>
       <h1 aria-label="José Antonio Sancho Selma"><span class="l1" data-scramble aria-hidden="true">José Antonio</span><span class="l2" data-scramble aria-hidden="true">Sancho Selma</span></h1>
       <p class="role">Monto, conecto y protejo servicios: Linux, Docker, AWS y Active Directory. Cada tecla del mapa es una práctica de mi laboratorio.</p>
@@ -2498,7 +2517,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   <section class="block" id="proyectos" aria-labelledby="p-title">
     <div class="wrap">
       <div class="sec-head">
-        <div>
+        <div class="pt">
           <p class="path">~/proyectos</p>
           <h2 class="title" id="p-title" data-scramble>Proyectos</h2>
           <p class="lead">Cada rack es un bloque de prácticas del curso, montado desde cero. Abre uno para ver lo más importante, o entra en su página para ver todas las prácticas.</p>
@@ -2514,7 +2533,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   <section class="block" id="despliegue" aria-labelledby="d-title">
     <div class="wrap">
       <div class="sec-head">
-        <div>
+        <div class="pt">
           <p class="path">~/despliegue</p>
           <h2 class="title" id="d-title" data-scramble>Cómo está desplegada esta web</h2>
           <p class="lead">Un portfolio de sistemas también es un sistema. Este es el camino que ha seguido tu petición para llegar hasta aquí.</p>
@@ -2535,7 +2554,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   <section class="block" id="auditoria" aria-labelledby="a-title">
     <div class="wrap">
       <div class="au-head">
-        <div>
+        <div class="pt">
           <p class="path">~/auditoria</p>
           <h2 class="title" id="a-title" data-scramble>Auditoría de esta web</h2>
           <p class="lead">Detalles que no se ven a simple vista, pero que cualquier técnico revisaría. Cada uno tiene su porqué.</p>
@@ -2549,14 +2568,14 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 
   <section class="block" id="stack" aria-labelledby="s-title">
     <div class="wrap">
-      <div class="sec-head"><div><p class="path">~/stack</p><h2 class="title" id="s-title" data-scramble>Stack</h2><p class="lead">Lo que he configurado con mis manos en prácticas, no una lista de palabras clave.</p></div></div>
+      <div class="sec-head"><div class="pt"><p class="path">~/stack</p><h2 class="title" id="s-title" data-scramble>Stack</h2><p class="lead">Lo que he configurado con mis manos en prácticas, no una lista de palabras clave.</p></div></div>
       <div class="stk" id="stk"></div>
     </div>
   </section>
 
   <section class="block" id="trayectoria" aria-labelledby="t-title">
     <div class="wrap">
-      <div class="sec-head"><div><p class="path">~/trayectoria</p><h2 class="title" id="t-title" data-scramble>Trayectoria</h2><p class="lead" id="tr-lead"></p></div></div>
+      <div class="sec-head"><div class="pt"><p class="path">~/trayectoria</p><h2 class="title" id="t-title" data-scramble>Trayectoria</h2><p class="lead" id="tr-lead"></p></div></div>
       <div class="scene sc3 tl-scene"><div class="stage" id="tl-stage" style="--H:600px" data-bleed="70"></div><aside class="sc-panel" id="tl-panel" aria-live="polite"></aside></div>
       <div class="tr2">
         <div class="tr-prof">
@@ -2574,7 +2593,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 
   <section class="block" id="contacto" aria-labelledby="c-title">
     <div class="wrap">
-      <div class="ct-head">
+      <div class="ct-head pt">
         <div>
           <p class="path">~/contacto</p>
           <h2 class="title" id="c-title" data-scramble>¿Hablamos?</h2>
@@ -2698,7 +2717,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
 <script type="module" src="/vendor/lab3d.js?v=a14d673815"></script>
-<script type="module" src="/vendor/pc.js?v=b5f04fa6ff"></script>
+<script type="module" src="/vendor/pc.js?v=a7a07dd7e5"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 
@@ -3997,7 +4016,7 @@ function initMotion(){
   document.querySelectorAll("section.block").forEach(s=>{
     const head=s.querySelector(".sec-head")||s.querySelector(".ct-head > div:first-child")||s.querySelector(".wrap > div");
     const parts=head?head.querySelectorAll(".path,h2.title,.lead,.filters,p:not(.path)"):[];
-    if(parts.length) gsap.from(parts,{y:46,opacity:0,duration:1,ease:"power4.out",stagger:.09,scrollTrigger:{trigger:head,start:"top 85%"}});
+    if(parts.length) gsap.from(parts,{y:46,opacity:0,duration:1,ease:"power4.out",stagger:.09,scrollTrigger:{trigger:head.querySelector(".path")||head,start:"top 88%"}});
     const g=s.querySelector(".ghost"); if(g) gsap.fromTo(g,{xPercent:8},{xPercent:-14,ease:"none",scrollTrigger:{trigger:s,start:"top bottom",end:"bottom top",scrub:true}});
   });
   // tarjetas y filas aparecen en cascada
