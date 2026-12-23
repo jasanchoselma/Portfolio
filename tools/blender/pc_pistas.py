@@ -1,4 +1,4 @@
-"""Textura de la placa base (#pc): R = pistas y pads, G = serigrafía, B = distancia a lo largo de la pista (para que los datos corran por ella)."""
+"""Textura de la placa base: R = pistas y pads, G = serigrafía, B = distancia a lo largo de la pista (para que los datos corran por ella)."""
 import math, random, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

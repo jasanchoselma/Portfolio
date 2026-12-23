@@ -105,7 +105,6 @@ export async function mundo(T, rend, cal, aviso = () => {}) {
       if (!rtR || e.suelo < .02) return; const m = cam.matrixWorld.elements; camR.position.set(cam.position.x, -cam.position.y, cam.position.z); v.set(cam.position.x - m[8], -(cam.position.y - m[9]), cam.position.z - m[10]); camR.lookAt(v); camR.updateMatrixWorld(); camR.projectionMatrix.copy(cam.projectionMatrix);
       suelo.material.uniforms.vp.value.multiplyMatrices(camR.projectionMatrix, camR.matrixWorldInverse.copy(camR.matrixWorld).invert()); suelo.visible = telon.visible = false; const c = cristal.visible; cristal.visible = false; const bg = esc.background; esc.background = null; rend.setRenderTarget(rtR); rend.setClearColor(0, 1); rend.clear(); rend.render(esc, camR); rend.setRenderTarget(null); esc.background = bg; suelo.visible = telon.visible = true; cristal.visible = c;
     },
-    proyecta(p, o) { v.set(...p).project(cam); o.x = v.x * .5 + .5; o.y = .5 - v.y * .5; o.v = v.z < 1; return o; },
     fuera() { esc.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) m?.dispose?.(); }); [f1, f2, m1, m2, v1, s1, s2, pistas, tp, ...txt, esc.environment].forEach(t => t.dispose()); rtR?.dispose(); },
   };
 }

@@ -1,4 +1,4 @@
-"""Montaje del ordenador (#pc): vistas de prueba, horneado de la luz por grupos y exportación.
+"""Montaje del ordenador del fondo: vistas de prueba, horneado de la luz por grupos y exportación.
 
   python pc.py vista <salida.png> <px,py,pz> <tx,ty,tz> [focal mm] [abierto 0-1] [ancho] [muestras]
 """

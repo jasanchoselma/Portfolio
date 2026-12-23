@@ -1,4 +1,4 @@
-"""El ordenador del recorrido (sección #pc): todas sus piezas, a escala real. 1 unidad = 10 cm.
+"""El ordenador del fondo de la web: todas sus piezas, a escala real. 1 unidad = 10 cm.
 
 x: trasera (-) → frontal (+) · y: arriba · z: de la bandeja de la placa (0) hacia el cristal lateral (+).
 Medidas de referencia: placa ATX 305 × 244 mm, ventiladores de 120 × 25, radiador de 360, ranuras a 20,32 mm, módulos de 133 mm, SSD 2280.

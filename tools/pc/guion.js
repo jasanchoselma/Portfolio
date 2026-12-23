@@ -13,19 +13,23 @@ export const estado = () => ({
   datos: { ram: 0, gpu: 0, ssd: 0, chip: 0 },
 });
 
-/** Trayectoria de la cámara: curva con velocidad continua por todos los puntos (nada de frenazos entre fases). */
-export function camara(K = CAMARA) {
-  const N = K.map(([t, p, m, f]) => ({ t, v: [...p, ...m, f] })), n = N.length;
-  const D = N.map((k, i) => k.v.map((v, j) => {
-    if (!i || i === n - 1) return 0;                                                  // arranca y termina parada
-    const a = N[i - 1], b = N[i + 1], h0 = k.t - a.t, h1 = b.t - k.t, d0 = (v - a.v[j]) / h0, d1 = (b.v[j] - v) / h1;
-    return d0 * d1 <= 0 ? 0 : 3 * (h0 + h1) / ((2 * h1 + h0) / d0 + (h1 + 2 * h0) / d1);      // sin pasarse de largo: la cámara no atraviesa piezas
+/** Curva suave por una lista de puntos [x, …valores], con velocidad continua y sin pasarse de largo. ini = velocidad al empezar (0 = parada). */
+export function curva(N, ini = 0) {
+  const n = N.length, V = N.map(k => k.slice(1)), D = V.map((k, i) => k.map((v, j) => {
+    if (!i) return ini * (V[1][j] - v) / (N[1][0] - N[0][0]); if (i === n - 1) return 0;
+    const h0 = N[i][0] - N[i - 1][0], h1 = N[i + 1][0] - N[i][0], d0 = (v - V[i - 1][j]) / h0, d1 = (V[i + 1][j] - v) / h1;
+    return d0 * d1 <= 0 ? 0 : 3 * (h0 + h1) / ((2 * h1 + h0) / d0 + (h1 + 2 * h0) / d1);
   }));
-  return (t, e) => {
-    let i = 0; while (i < n - 2 && t > N[i + 1].t) i++;
-    const a = N[i], b = N[i + 1], h = b.t - a.t, s = Math.min(1, Math.max(0, (t - a.t) / h)), s2 = s * s, s3 = s2 * s, r = a.v.map((v, j) => (2 * s3 - 3 * s2 + 1) * v + (s3 - 2 * s2 + s) * h * D[i][j] + (3 * s2 - 2 * s3) * b.v[j] + (s3 - s2) * h * D[i + 1][j]);
-    e.cam.x = r[0]; e.cam.y = r[1]; e.cam.z = r[2]; e.mira.x = r[3]; e.mira.y = r[4]; e.mira.z = r[5]; e.fov = r[6];
+  return x => {
+    let i = 0; while (i < n - 2 && x > N[i + 1][0]) i++;
+    const h = N[i + 1][0] - N[i][0], s = Math.min(1, Math.max(0, (x - N[i][0]) / h)), s2 = s * s, s3 = s2 * s;
+    return V[i].map((v, j) => (2 * s3 - 3 * s2 + 1) * v + (s3 - 2 * s2 + s) * h * D[i][j] + (3 * s2 - 2 * s3) * V[i + 1][j] + (s3 - s2) * h * D[i + 1][j]);
   };
+}
+/** Trayectoria de la cámara: arranca y termina parada, y no atraviesa piezas. */
+export function camara(K = CAMARA) {
+  const f = curva(K.map(([t, p, m, a]) => [t, ...p, ...m, a]));
+  return (t, e) => { const r = f(t); e.cam.x = r[0]; e.cam.y = r[1]; e.cam.z = r[2]; e.mira.x = r[3]; e.mira.y = r[4]; e.mira.z = r[5]; e.fov = r[6]; };
 }
 
 const FASES = {

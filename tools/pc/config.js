@@ -1,19 +1,34 @@
-// El recorrido por dentro del ordenador (#pc): todo lo que se puede retocar está aquí.
+// El fondo de la web, un viaje por dentro del ordenador: todo lo que se puede retocar está aquí.
 // Unidades: 1 = 10 cm. x: trasera (-) → frontal (+) · y: arriba · z: de la placa hacia el cristal lateral (+).
 /* global PC_V */
 export const RUTA = "/vendor/3d/pc/", V = typeof PC_V === "undefined" ? "dev" : PC_V;       // PC_V lo pone tools/build_pc.py
 
 export const COLOR = { hielo: "#8CC6FF", frio: "#3F9BFF", calor: "#FF7A2E", energia: "#FFB25C", blanco: "#EAF3FF" };
 
-export const LARGO = { escritorio: 11, movil: 8.5 };                       // pantallas de scroll que dura el recorrido
-export const MARCO = { lado: .27, arriba: .17, cabecera: -.045 };                         // cuánto se aparta el ordenador para dejar sitio al texto (escritorio: a un lado; móvil: hacia arriba)
-export const SUAVE = .7;                                                    // segundos que tarda la escena en alcanzar al scroll
+// el viaje: en qué momento de la película (0-100) está cada sección al entrar en pantalla. dentro = a qué altura de la sección (0-1); fija = imagen que se ve sin 3D
+export const VIAJE = [
+  { id: "", t: 11, fija: 1 },                      // portada: la torre se enciende sola al abrir la web
+  { id: "map", dentro: .35, t: 17, fija: 2 },      // mapa: se entra en ella
+  { id: "proyectos", t: 24, fija: 3 },             // gráfica
+  { id: "despliegue", t: 39, fija: 4 },            // procesador
+  { id: "auditoria", t: 49.5, fija: 5 },           // refrigeración líquida
+  { id: "stack", t: 61, fija: 6 },                 // aire
+  { id: "trayectoria", t: 72.6, fija: 7 },         // placa, memoria y SSD
+  { id: "trayectoria", dentro: .55, t: 83, fija: 8 },   // energía y datos
+  { id: "contacto", t: 91.5, fija: 9 },            // la torre entera
+];
+export const SUAVE = .7;                           // segundos que tarda la escena en alcanzar al scroll
+export const ENCIENDE = 3.6;                       // segundos del encendido, al abrir la web por la portada
+export const REPOSO = 9;                           // segundos sin tocar nada hasta que los ventiladores se paran y deja de dibujar
+export const MARCO = { lado: .24, arriba: .06, cabecera: -.03 };   // cuánto se aparta la torre del centro (escritorio: a la derecha; móvil: hacia arriba)
+// luz: libre = tope de brillo donde no hay nada encima · trasTexto = tope detrás de los textos (más de 0.024 deja de cumplir el contraste AA) · borde = píxeles que tarda en apagarse alrededor (mínimo, máximo)
+export const LUZ = { libre: 1.2, trasTexto: .016, borde: [64, 124], escenas: ".stage,#dp-stage,#hero-stage,#tl-stage", trasEscena: .35 };
 
 // calidad: 0 = móvil o equipo justo, 1 = normal, 2 = todo
 export const CALIDAD = [
-  { dpr: 1, msaa: 2, refl: 0, dof: 0, aire: 70, polvo: 0, tex: "-m" },
-  { dpr: 1.25, msaa: 4, refl: .33, dof: 1, aire: 130, polvo: 40, tex: "" },
-  { dpr: 1.75, msaa: 4, refl: .5, dof: 1, aire: 190, polvo: 70, tex: "" },
+  { dpr: 1, px: 1.0e6, msaa: 2, refl: 0, dof: 0, aire: 70, polvo: 0, tex: "-m" },
+  { dpr: 1, px: 2.1e6, msaa: 4, refl: .33, dof: 1, aire: 130, polvo: 40, tex: "" },
+  { dpr: 1.5, px: 3.0e6, msaa: 4, refl: .5, dof: 1, aire: 190, polvo: 70, tex: "" },
 ];
 
 // medidas compartidas con tools/blender/pc_piezas.py
@@ -59,12 +74,4 @@ export const CAMARA = [
   [86, [2.2, 2.5, 8.6], [-.05, 2.55, .5], 35],
   [92, [4.6, 2.7, 9.8], [.05, 2.6, .7], 31],
   [100, [6.9, 3.1, 11.0], [.15, 2.62, .75], 28],
-];
-
-// etiquetas que siguen a su pieza: [id, punto, desde, hasta, lado, solo por ese lado]
-export const ETIQUETAS = [
-  ["placa", [.12, 1.40, .12], 19.5, 23.5, 1], ["cpu", [-1.52, 3.44, .62], 19.5, 23.5, -1, true], ["ram", [-.45, 4.02, .52], 19.5, 23.5, 1], ["gpu", [.5, 2.47, 1.62], 19.5, 23.5, 1], ["fuente", [-1.35, .75, 1.9], 19.5, 23.5, 1], ["radiador", [-1.2, 4.82, 1.63], 19.5, 23.5, -1],
-  ["frio", [.55, 3.63, 1.52], 53, 58, 1], ["caliente", [.55, 4.02, 1.28], 53, 58, 1],
-  ["entra", [3.0, 2.95, .93], 63, 72, 1], ["sale", [-.05, 5.7, 1.02], 63, 72, 1], ["detras", [-3.2, 3.8, 1.1], 63, 72, -1],
-  ["ddr5", [-.40, 3.75, .55], 73.5, 76.2, 1], ["nvme", [-1.0, 2.83, .30], 76.6, 79.6, 1], ["chipset", [-.08, 1.74, .26], 79.8, 83.4, 1], ["sata", [.2, 1.5, .24], 79.8, 83.4, 1],
 ];
