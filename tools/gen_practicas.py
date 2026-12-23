@@ -162,12 +162,16 @@ def card(p, b, k):
   </div>
 </article>'''
 
+# el proyecto propio (EXTRA, Cloudflare) sale en la lista, pero no cuenta como práctica de clase: igual que en la portada
+def cuenta(ps):
+    return sum(p["code"] != "EXTRA" for p in ps)
+
 def block_page(b):
     path = f"/practicas/{b['slug']}/"
     ps = b["practices"]
     techs = sorted({t for p in ps for t in p["tags"]}, key=lambda t: (-sum(t in p["tags"] for p in ps), t.lower()))
     title = f"{b['title']['es']} · Prácticas · José Antonio Sancho Selma"
-    desc = f"{len(ps)} prácticas del bloque {b['name']['es']}: {b['intro']['es'][:110]}…"
+    desc = f"{cuenta(ps)} prácticas del bloque {b['name']['es']}: {b['intro']['es'][:110]}…"
     h = head(title, desc, path, b["color"]).replace("{CRUMB}", f"<span>/{e(b['slug'])}</span>").replace("SLUG", b["slug"])
     stars = [p for p in ps if p["star"]]
     feat = "".join(f'''<a class="ft" href="#{p['code'].lower().replace('.', '-')}" data-open>
@@ -175,7 +179,7 @@ def block_page(b):
       <span class="tg">{e(' · '.join(p['tags'][:3]))}</span></a>''' for p in stars)
     chips = "".join(f'<button type="button" class="chip" data-t="{e(t)}">{e(t)}</button>' for t in techs
                     if sum(t in p["tags"] for p in ps) > 1)
-    others = "".join(f'<a href="/practicas/{o["slug"]}/" style="--c:{o["color"]}"><i></i>{L(o["name"])}<small>{len(o["practices"])}</small></a>'
+    others = "".join(f'<a href="/practicas/{o["slug"]}/" style="--c:{o["color"]}"><i></i>{L(o["name"])}<small>{cuenta(o["practices"])}</small></a>'
                      for o in BLOCKS if o is not b)
     return h + f'''<main>
 <section class="hero">
@@ -183,7 +187,7 @@ def block_page(b):
   <h1>{L(b['title'])}</h1>
   <p class="intro">{L(b['intro'])}</p>
   <dl class="stats">
-    <div><dt><span data-l="es">prácticas</span><span data-l="en">practicals</span></dt><dd>{len(ps)}</dd></div>
+    <div><dt><span data-l="es">prácticas</span><span data-l="en">practicals</span></dt><dd>{cuenta(ps)}</dd></div>
     <div><dt><span data-l="es">destacadas</span><span data-l="en">highlights</span></dt><dd>{len(stars)}</dd></div>
     <div><dt><span data-l="es">tecnologías</span><span data-l="en">technologies</span></dt><dd>{len(techs)}</dd></div>
   </dl>
@@ -220,12 +224,12 @@ def block_page(b):
 
 def index_page():
     path = "/practicas/"
-    tot = sum(len(b["practices"]) for b in BLOCKS)
+    tot = sum(cuenta(b["practices"]) for b in BLOCKS)
     h = head("Prácticas de ASIR · José Antonio Sancho Selma",
              f"Todas mis prácticas de ASIR, agrupadas por bloque: {', '.join(b['name']['es'] for b in BLOCKS)}.",
              path, "#52A5FF").replace("{CRUMB}", "").replace(' data-slug="SLUG"', "")
     cards = "".join(f'''<a class="blk" href="/practicas/{b['slug']}/" style="--c:{b['color']}">
-      <span class="code">{e(b['prefix'])} · {len(b['practices'])} <span data-l="es">prácticas</span><span data-l="en">practicals</span></span>
+      <span class="code">{e(b['prefix'])} · {cuenta(b['practices'])} <span data-l="es">prácticas</span><span data-l="en">practicals</span></span>
       <b>{L(b['title'])}</b><small>{L(b['intro'])}</small>
       <span class="tg">{e(' · '.join(sorted({t for p in b['practices'] if p['star'] for t in p['tags'][:2]})))}</span></a>''' for b in BLOCKS)
     return h + f'''<main>
