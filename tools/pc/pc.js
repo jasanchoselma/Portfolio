@@ -8,9 +8,9 @@ import { revelado, ZONAS } from "./revelado.js";
 const raiz = document.documentElement, { gsap, ScrollTrigger } = window, q = new URLSearchParams(location.search), forzada = q.get("pc");
 const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, tactil = matchMedia("(pointer:coarse)").matches, ahorra = !!navigator.connection?.saveData, estrecho = () => innerWidth < 760;
 /** las portadas de la página, con su sitio en ella */
-const portadas = () => VIAJE.map(v => { const n = document.querySelector(v.id ? `#${v.id} .pt` : "#pt-inicio"), r = n?.getBoundingClientRect(); return n && { ...v, y: v.id ? r.top + scrollY : 0, h: v.id ? r.height : r.bottom + scrollY }; }).filter(Boolean);
+const portadas = () => VIAJE.map(v => { const n = document.querySelector(v.id ? `#${v.id}${v.luz ? "" : " .pt"}` : "#pt-inicio"), r = n?.getBoundingClientRect(); return n && { ...v, y: v.id ? r.top + scrollY : 0, h: v.id ? r.height : r.bottom + scrollY }; }).filter(Boolean);
 /** cuánta portada hay a la vista, de 0 (manda el contenido) a 1 */
-function alumbra(P) { const y = scrollY, vh = innerHeight; let m = 0, cual = P[0]; for (const p of P) { const k = (Math.min(p.y + p.h, y + vh) - Math.max(p.y, y)) / Math.min(vh, p.h); if (k > m) { m = k; cual = p; } } const s = Math.min(1, Math.max(0, (m - .24) / .46)); return [s * s * (3 - 2 * s), cual]; }
+function alumbra(P) { const y = scrollY, vh = innerHeight; let m = 0, cual = P[0]; for (const p of P) { const k = (Math.min(p.y + p.h, y + vh) - Math.max(p.y, y)) / Math.min(vh, p.h); if (k > m) { m = k; cual = p; } } const s = Math.min(1, Math.max(0, (m - .24) / .46)); return [s * s * (3 - 2 * s) * (cual.luz || 1), cual]; }
 
 /** ¿hay gráfica de verdad? Con una emulada por software iría a tirones: se queda la versión en imágenes */
 function hayGrafica() { if (forzada) return true; try { const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!g) return false; g.getExtension("WEBGL_lose_context")?.loseContext(); return true; } catch { return false; } }
@@ -19,7 +19,7 @@ function hayGrafica() { if (forzada) return true; try { const g = document.creat
 function imagenes() {
   const marco = document.createElement("div"); marco.id = "fondo"; marco.setAttribute("aria-hidden", "true"); document.body.prepend(marco); let va = 0;
   const pon = n => { if (n === va) return; va = n; const i = new Image(); i.alt = ""; i.decoding = "async"; i.src = `${RUTA}fase-${n}.webp?v=${V}`; i.decode().catch(() => { }).then(() => { if (va !== n) return; marco.append(i); requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add("on"))); setTimeout(() => { while (marco.firstChild !== i && marco.contains(i)) marco.firstChild.remove(); }, 1300); }); };
-  let pend = 0; const mira = () => { pend = 0; const [k, v] = alumbra(portadas()); marco.classList.toggle("luz", k > .4); if (k > 0) pon(v.fija); };
+  let pend = 0; const mira = () => { pend = 0; const [k, v] = alumbra(portadas()); marco.classList.toggle("luz", k > .4 && !v.luz); marco.classList.toggle("media", k > .2 && !!v.luz); if (k > 0) pon(v.fija); };
   addEventListener("scroll", () => { pend ||= requestAnimationFrame(mira); }, { passive: true }); addEventListener("resize", mira); mira(); return null;
 }
 

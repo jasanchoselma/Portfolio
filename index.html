@@ -2424,17 +2424,17 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   canvas#fondo{opacity:0;transition:opacity 1.4s ease-out} .pc-3d canvas#fondo{opacity:1}
   .pc-3d .spot{display:none}
   /* sin 3D: la misma pieza en una imagen por sección, que se apaga cuando pasa la portada */
-  div#fondo{opacity:.12;transition:opacity .8s ease-out} div#fondo.luz{opacity:1}
+  div#fondo{opacity:.12;transition:opacity .8s ease-out} div#fondo.luz{opacity:1} div#fondo.media{opacity:.4}
   div#fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease-out} div#fondo img.on{opacity:1}
   div#fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.93) 46%,rgba(13,14,16,0) 74%)}
   /* portadas: cada sección se abre con su título y una pieza del ordenador, sin nada encima */
-  section.block,section.block#contacto{padding-top:0;scroll-margin-top:-84px}   /* la portada llega hasta arriba: compensa el scroll-padding de la cabecera */
+  section.block{scroll-margin-top:-84px}               /* la portada llega hasta arriba: compensa el scroll-padding de la cabecera */
+  section.block:not(#contacto){padding-top:0}          /* Contacto no lleva portada: título, disponibilidad y correo entran juntos en una pantalla */
   .pt{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:96px 0 64px}
   section.block :is(.sec-head,.au-head){display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;margin-bottom:40px}
-  section.block .pt~*{justify-self:start}
+  :is(.sec-head,.au-head)>.pt~*{justify-self:start}
   #inicio .pt h2.title{font-size:clamp(46px,7.2vw,104px)!important;line-height:.98;letter-spacing:-.045em;max-width:9ch;text-wrap:balance}
-  #inicio .pt :is(.lead,.ct-lead){font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:34ch;margin:22px 0 0}
-  .ct-head.pt{gap:34px}
+  #inicio .pt .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:34ch;margin:22px 0 0}
   #pt-inicio{display:flex;min-height:calc(100vh - 118px);min-height:calc(100svh - 118px);padding:0 0 24px;margin-bottom:20px}
   #pt-inicio::before{display:none} #inicio #pt-inicio>*{align-self:flex-start}
   #pt-inicio h1{font-size:clamp(44px,6.1vw,88px);line-height:1;letter-spacing:-.045em} #pt-inicio .role{max-width:36ch}
@@ -2593,7 +2593,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 
   <section class="block" id="contacto" aria-labelledby="c-title">
     <div class="wrap">
-      <div class="ct-head pt">
+      <div class="ct-head">
         <div>
           <p class="path">~/contacto</p>
           <h2 class="title" id="c-title" data-scramble>¿Hablamos?</h2>
@@ -2717,7 +2717,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
 <script type="module" src="/vendor/lab3d.js?v=a14d673815"></script>
-<script type="module" src="/vendor/pc.js?v=ef6cdad68c"></script>
+<script type="module" src="/vendor/pc.js?v=05e5940b7e"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 

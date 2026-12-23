@@ -14,7 +14,7 @@ export const VIAJE = [
   { id: "auditoria", entra: 49, cima: 55, sale: 60.5, fija: 4 },     // refrigeración líquida
   { id: "stack", entra: 60.5, cima: 66.5, sale: 72.5, fija: 5 },     // aire
   { id: "trayectoria", entra: 72.5, cima: 85.4, sale: 90, fija: 6 },   // placa y energía
-  { id: "contacto", entra: 90, cima: 96, sale: 100, fija: 7 },       // la torre entera
+  { id: "contacto", entra: 90, cima: 96, sale: 100, fija: 7, luz: .4 },       // la torre entera, a media luz: aquí no hay portada, el formulario manda desde el principio
 ];
 export const SUAVE = .7;                           // segundos que tarda la escena en alcanzar al scroll
 export const ENCIENDE = 3.6;                       // segundos del encendido, al abrir la web por la portada
