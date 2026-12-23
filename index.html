@@ -939,7 +939,6 @@
   .beam .p{left:2px;top:0;width:180px;height:100%;transform-origin:0 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,rgba(82,165,255,.35),rgba(82,165,255,0));}
 
   /* --- auditoría: panel --- */
-  .au-scene .sc-panel{gap:12px}
   .au-scorebox{position:relative;z-index:2;display:flex;align-items:center;gap:14px}
   .au-scorebox .au-score{width:92px;height:92px;flex:none;position:relative}
   .au-scorebox .au-score svg{width:100%;height:100%}
@@ -1072,7 +1071,8 @@
   .l3d.dp-l.resp em{border-color:rgba(79,224,166,.5);color:var(--ok)}
   .sc3 .stage{min-width:0}
   .scene.sc3{grid-template-columns:minmax(0,1fr) 340px;align-items:center}
-  .scene.sc3 .sc-panel{align-self:center;min-height:420px;backdrop-filter:blur(10px);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 12%,rgba(27,29,34,.82)),rgba(13,14,16,.78) 60%)}
+  .scene.sc3 .sc-panel{align-self:center;min-height:420px}
+  .scene.sc3 .sc-panel:not(.cristal){background:linear-gradient(165deg,color-mix(in srgb,var(--c) 12%,rgba(27,29,34,.82)),rgba(13,14,16,.78) 60%)}
   .scp-sub{color:var(--muted)!important;font-size:13.5px!important}
   .scp-lbl{font:400 11px var(--mono);color:var(--dim)}
   .scp .cur{display:inline-block;width:8px;height:16px;background:var(--c);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
@@ -1175,7 +1175,7 @@
   .path{color:color-mix(in srgb,var(--acc) 75%,#fff)}
   .stage-cap b{color:var(--acc)}
   /* paneles: casi opacos, un filo de luz arriba, sin brillos de cristal */
-  .scene.sc3 .sc-panel{backdrop-filter:blur(8px);background:rgba(11,12,13,.86);border:1px solid rgba(255,255,255,.07);
+  .scene.sc3 .sc-panel:not(.cristal){background:rgba(11,12,13,.86);border:1px solid rgba(255,255,255,.07);
      box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c) 55%,transparent),0 30px 80px -30px rgba(0,0,0,.8)}
   .scene.sc3 .sc-panel::after{display:none}
   /* transición entre secciones: una línea de escaneo que se dibuja con el scroll */
@@ -1222,7 +1222,7 @@
   html.bgw *,html.bgw *::before,html.bgw *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   html.bgw header.top{background:rgba(8,9,10,.94)}
   html.bgw .map .kpis{background:rgba(14,15,18,.92)!important}
-  html.bgw .scene.sc3 .sc-panel{background:rgba(11,12,13,.94)}
+  html.bgw .scene.sc3 .sc-panel:not(.cristal){background:rgba(11,12,13,.94)}
   html::before{animation:none;mix-blend-mode:normal;opacity:.035;inset:0}
 
   /* ===== v13 · accesibilidad (WCAG 2.2 AA) ===== */
@@ -1250,7 +1250,7 @@
   html .btn.primary{background:#0071e3;border-color:#0071e3;color:#fff}
   html .btn-cv{border-radius:980px;background:#f5f5f7;color:#1d1d1f}
   html .hdr-btn,html .filters button,html .status{border-radius:980px}
-  html .scene.sc3 .sc-panel,html .dp-card,html .dp-journey{background:#1d1d1f;border:0;border-radius:18px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0}
+  html .scene.sc3 .sc-panel:not(.cristal),html .dp-card,html .dp-journey{background:#1d1d1f;border:0;border-radius:18px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0}
   html .scp h3{font-family:var(--disp);font-weight:600;letter-spacing:-.01em}
 
   /* titulares grandes en SF; la monoespaciada queda solo para lo técnico (rutas, IPs, registros) */
@@ -1381,33 +1381,34 @@
   @media (prefers-reduced-motion:reduce){ .map .kpis::after,.map .kpis .lamp,.map .syslog::after,.map .syslog>div:last-child{animation:none} }
   /* ===================== v24 · fichas de proyecto: Mac clásico pasado por Apple ===================== */
   /* --- tarjeta lateral de Proyectos: frontal de equipo --- */
-  :is(#pr-panel,#rk-panel,#tl-panel){padding:22px 22px 0!important;background:linear-gradient(180deg,#232529 0%,#17181B 100%)!important;border:1px solid rgba(255,255,255,.09)!important;
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel){padding:22px 22px 0!important}
+  :is(#pr-panel,#rk-panel,#tl-panel){background:linear-gradient(180deg,#232529 0%,#17181B 100%)!important;border:1px solid rgba(255,255,255,.09)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px -40px rgba(0,0,0,.9)!important;backdrop-filter:none!important}
   :is(#pr-panel,#rk-panel,#tl-panel)::before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.7;box-shadow:0 0 12px var(--c)}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-ico{width:50px;height:50px;border-radius:14px;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff 10%),color-mix(in srgb,var(--c) 55%,#000));
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-ico{width:50px;height:50px;border-radius:14px;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff 10%),color-mix(in srgb,var(--c) 55%,#000));
     border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,0,0,.25),0 6px 16px -6px var(--c)}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-plate{padding:7px 12px 7px 14px;border-radius:7px;background:linear-gradient(180deg,#D4D5D8,#A9ABAF);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.6);position:relative}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-plate::before,:is(#pr-panel,#rk-panel,#tl-panel) .scp-plate::after{content:"";position:absolute;left:5px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#6d6f73);box-shadow:0 0 0 .5px rgba(0,0,0,.4)}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-plate::before{top:5px} :is(#pr-panel,#rk-panel,#tl-panel) .scp-plate::after{bottom:5px}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-plate small{white-space:nowrap;color:#3A3C40;font:500 10px/1.45 var(--mono);letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,255,255,.45)}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-plate small b{font-weight:700;color:#1C1D20}
-  :is(#pr-panel,#rk-panel,#tl-panel) h3{font-size:24px!important;letter-spacing:-.02em!important;margin-top:4px}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-sub{border-left:2px solid color-mix(in srgb,var(--c) 60%,transparent);padding-left:12px}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate{padding:7px 12px 7px 14px;border-radius:7px;background:linear-gradient(180deg,#D4D5D8,#A9ABAF);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.6);position:relative}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate::before,:is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate::after{content:"";position:absolute;left:5px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#6d6f73);box-shadow:0 0 0 .5px rgba(0,0,0,.4)}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate::before{top:5px} :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate::after{bottom:5px}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate small{white-space:nowrap;color:#3A3C40;font:500 10px/1.45 var(--mono);letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate small b{font-weight:700;color:#1C1D20}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) h3{font-size:24px!important;letter-spacing:-.02em!important;margin-top:4px}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-sub{border-left:2px solid color-mix(in srgb,var(--c) 60%,transparent);padding-left:12px}
   /* chips como teclas del Apple Extended Keyboard */
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-chips span,.dlg-body .pj-keys .tags span{font:500 11px var(--mono);color:#2B2A26;border:0;border-radius:6px;padding:5px 10px 7px;
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-chips span,.dlg-body .pj-keys .tags span{font:500 11px var(--mono);color:#2B2A26;border:0;border-radius:6px;padding:5px 10px 7px;
     background:linear-gradient(180deg,#E9E3D2,#CFC6AE);box-shadow:inset 0 -3px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-chips span:hover,.dlg-body .pj-keys .tags span:hover{transform:translateY(2px);box-shadow:inset 0 -1px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.8),0 1px 1px rgba(0,0,0,.5)}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-chips span:hover,.dlg-body .pj-keys .tags span:hover{transform:translateY(2px);box-shadow:inset 0 -1px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.8),0 1px 1px rgba(0,0,0,.5)}
   /* contador estilo display ámbar del panel de operador */
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-n{font:500 12px var(--mono);color:rgba(255,181,71,.45);background:#0D0B07;padding:6px 9px;border-radius:6px;box-shadow:inset 0 1px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06);letter-spacing:.08em}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-n b{color:#FFB547;font-weight:600;text-shadow:0 0 6px rgba(255,181,71,.7)}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-nav{background:linear-gradient(180deg,#34363B,#232428);border:0;box-shadow:inset 0 -3px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6);transition:transform .12s,box-shadow .12s,color .2s}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-nav:hover{color:#fff} :is(#pr-panel,#rk-panel,#tl-panel) .scp-nav:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12)}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-n{font:500 12px var(--mono);color:rgba(255,181,71,.45);background:#0D0B07;padding:6px 9px;border-radius:6px;box-shadow:inset 0 1px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06);letter-spacing:.08em}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-n b{color:#FFB547;font-weight:600;text-shadow:0 0 6px rgba(255,181,71,.7)}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-nav{background:linear-gradient(180deg,#34363B,#232428);border:0;box-shadow:inset 0 -3px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6);transition:transform .12s,box-shadow .12s,color .2s}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-nav:hover{color:#fff} :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-nav:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12)}
   /* frontal inferior: pilotos, rejilla y chapa de modelo */
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-face{display:flex;align-items:center;gap:8px;margin:14px -22px 0;padding:11px 22px;border-top:1px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);background:#131417;border-radius:0 0 20px 20px}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-face .led{width:6px;height:6px;border-radius:50%;background:#3DDC84;box-shadow:0 0 6px #3DDC84;animation:lampBlink 2.2s steps(1) infinite}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-face .led.a{background:#FFB547;box-shadow:0 0 6px #FFB547;animation-duration:.7s}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-face .scp-vent{flex:1;height:10px;margin:0 6px;background:repeating-linear-gradient(90deg,#08090A 0 3px,transparent 3px 7px);border-radius:2px;opacity:.9}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-face .scp-badge{font:600 9px var(--mono);letter-spacing:.16em;color:#6E727A;text-transform:uppercase}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-face{display:flex;align-items:center;gap:8px;margin:14px -22px 0;padding:11px 22px;border-top:1px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);background:#131417;border-radius:0 0 20px 20px}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-face .led{width:6px;height:6px;border-radius:50%;background:#3DDC84;box-shadow:0 0 6px #3DDC84;animation:lampBlink 2.2s steps(1) infinite}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-face .led.a{background:#FFB547;box-shadow:0 0 6px #FFB547;animation-duration:.7s}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-face .scp-vent{flex:1;height:10px;margin:0 6px;background:repeating-linear-gradient(90deg,#08090A 0 3px,transparent 3px 7px);border-radius:2px;opacity:.9}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-face .scp-badge{font:600 9px var(--mono);letter-spacing:.16em;color:#6E727A;text-transform:uppercase}
 
   /* --- ficha (diálogo): ventana de Mac clásico en grafito --- */
   dialog#dlg{border-radius:16px;border:1px solid rgba(255,255,255,.12);background:#17181B;box-shadow:0 50px 120px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -1547,8 +1548,8 @@
   .rear-label .rl-copy{font-size:10px;color:#6E7075}
   @media (max-width:860px){ .rear{grid-template-columns:1fr;padding:20px 18px} .rear-ports{justify-content:center} .rear-fan{width:52px;height:52px} .rear-label{transform:none} }
   @media (prefers-reduced-motion:reduce){ .rear-fan,.rear-fan i,.port.rj b{animation:none} }
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-plate{min-width:0;flex:1 1 auto} :is(#pr-panel,#rk-panel,#tl-panel) .scp-plate small{overflow:hidden;text-overflow:ellipsis}
-  :is(#pr-panel,#rk-panel,#tl-panel) .scp-top>.pill,:is(#pr-panel,#rk-panel,#tl-panel) .scp-top>.au-st{flex:none}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate{min-width:0;flex:1 1 auto} :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-plate small{overflow:hidden;text-overflow:ellipsis}
+  :is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-top>.pill,:is(#pr-panel,#rk-panel,#tl-panel,#au-panel) .scp-top>.au-st{flex:none}
   .rear-ports{align-content:center;align-self:center;position:relative;padding-top:26px}
   .rear-ports::before{content:"REAR I/O  ·  JASANCHO@SOC";position:absolute;left:0;top:0;font:600 9.5px var(--mono);letter-spacing:.22em;color:#5D6168;text-shadow:0 1px 0 rgba(0,0,0,.8)}
   .rear-vent{height:34px}
@@ -2427,6 +2428,45 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   div#fondo{opacity:.12;transition:opacity .8s ease-out} div#fondo.luz{opacity:1} div#fondo.media{opacity:.4}
   div#fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease-out} div#fondo img.on{opacity:1}
   div#fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.93) 46%,rgba(13,14,16,0) 74%)}
+  /* ===== cristal: el material de las tarjetas (motor en tools/cristal.js) =====
+     Todo se ajusta aquí. radio, lente (cuánto dobla el canto) y borde (ancho del canto) van en px · tinte: 0 transparente, 1 ahumado · brillo de filos y reflejos ·
+     tope: luz máxima detrás del texto (más de .021 deja de cumplir el contraste AA) · luz: fuerza de la luz ambiental de la sección.
+     Uso: [data-luz="N"] en la escena y .cristal en la tarjeta, con data-forma si lleva silueta propia. --c es el color de cada tarjeta: solo tiñe la luz. */
+  :root{--cristal-radio:22;--cristal-lente:38;--cristal-borde:26;--cristal-tinte:.6;--cristal-brillo:1;--cristal-tope:.0205;--cristal-luz:.8;--pozo:rgba(4,5,7,.36);--filo:rgba(255,255,255,.07)}
+  [data-luz]{position:relative}
+  .luz{position:absolute;z-index:-2;left:50%;top:-120px;width:100vw;height:calc(100% + 240px);margin-left:-50vw;pointer-events:none}
+  div.luz{opacity:.55;background:center/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 170px,#000 calc(100% - 170px),transparent);mask:linear-gradient(transparent,#000 170px,#000 calc(100% - 170px),transparent)}
+  .cristal{--c:#52A5FF;position:relative;isolation:isolate;overflow:visible;border:0;border-radius:calc(var(--cristal-radio)*1px)}
+  .cristal>.cristal-l{position:absolute;z-index:-1;left:-64px;top:-64px;width:calc(100% + 128px);height:calc(100% + 128px);max-width:none;pointer-events:none}
+  /* versión ligera: sin WebGL, con menos transparencia en el sistema o mientras carga */
+  .cristal:not(.cr){background:radial-gradient(320px 240px at 100% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent 70%),linear-gradient(118deg,transparent 30%,rgba(214,230,255,.04) 43%,transparent 52%,rgba(214,230,255,.02) 58%,transparent 64%),linear-gradient(180deg,rgba(31,34,41,.96),rgba(16,18,22,.96));box-shadow:0 34px 60px -28px rgba(0,0,0,.85),inset 0 0 22px rgba(190,215,255,.05)}
+  .cristal:not(.cr)::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(220px circle at var(--gx,20%) var(--gy,-10%),rgba(235,244,255,.75),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 34%,rgba(255,255,255,.05) 66%,rgba(255,255,255,.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  @media (prefers-reduced-transparency:reduce){ .cristal:not(.cr){background:#1B1D22} div.luz{display:none} }
+  @media (forced-colors:active){ .cristal{border:1px solid CanvasText;background:Canvas!important} .cristal .scp-face,.cristal .au-dots{background:Canvas!important} .cristal button{color:ButtonText!important;border:1px solid ButtonText!important} .luz{display:none} }
+  /* piezas montadas en el cristal: los huecos se hunden y el pie deja pasar la luz */
+  .cristal .scp-face{background:var(--pozo)!important;border-top-color:var(--filo)!important;box-shadow:none!important}
+
+  /* Auditoría: una acreditación colgada, con su ranura arriba */
+  #au-panel{padding-top:30px!important;gap:14px;min-height:620px!important} @media (min-width:1101px){ #au-panel{min-height:630px!important} .au-scene{min-height:672px} }      /* altura fija: las flechas no se mueven al pasar de una comprobación a otra */
+  @media (min-width:701px) and (max-width:1100px){ #au-panel{min-height:470px!important} }
+  #au-panel p{line-height:1.5} #au-panel .scp-face{margin-top:10px}
+  #au-panel .au-score{border-radius:50%;background:radial-gradient(circle at 50% 34%,#15181D,#07080A 72%);box-shadow:inset 0 2px 7px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.12)}
+  #au-panel .au-score svg{filter:none} #au-panel .au-score circle{stroke-width:7} #au-panel .au-score .bg{stroke:rgba(255,255,255,.09)}
+  #au-panel .au-score .lbl b{font:600 27px/1 var(--disp)} #au-panel .au-score .lbl span{font:500 10px/1 var(--mono);letter-spacing:-.02em;margin-top:5px;color:#A9AEB8} #au-panel .au-score .lbl i{display:none}
+  #au-panel .au-prog{height:6px;border-radius:3px;background:rgba(0,0,0,.5);box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.07)} #au-panel .au-prog i{box-shadow:none;border-radius:3px}
+  #au-panel #au-status{font:500 10.5px/1.45 var(--mono);color:#B4B9C2}
+  #au-panel .act2,#au-panel .au-go .act{border:0;border-radius:9px;color:#E6E9EE;background:linear-gradient(180deg,#34363B,#232428);box-shadow:inset 0 -3px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6);padding:9px 12px 11px;font:500 11.5px/1.2 var(--mono);white-space:nowrap}
+  #au-panel :is(.act2,.au-go .act):hover{color:#fff;background:linear-gradient(180deg,#3E4147,#2A2C31)} #au-panel :is(.act2,.au-go .act):active{box-shadow:inset 0 -1px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12)}
+  #au-panel .au-dots{gap:5px;padding:6px;border-radius:14px;background:var(--pozo);box-shadow:inset 0 1px 4px rgba(0,0,0,.8),0 1px 0 var(--filo)}
+  #au-panel{container-type:inline-size} @container (min-width:560px){ #au-panel .au-dots{grid-template-columns:repeat(12,1fr)} }      /* tableta: las doce en una fila */
+  #au-panel .au-dots button{border:0;border-radius:9px;background:rgba(255,255,255,.045);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:background .25s,color .25s}
+  #au-panel .au-dots button:hover{background:rgba(255,255,255,.11)}
+  #au-panel .au-dots button[aria-pressed=true]{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 62%,#1A1D22),color-mix(in srgb,var(--c) 34%,#101215));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 14px -4px var(--c)}
+  #au-panel .au-dots button:focus-visible{outline:2px solid var(--warn);outline-offset:1px}
+  #au-panel h3{font-size:22px!important;text-wrap:balance}
+  #au-panel .scp-act .scp-n{margin-left:0;margin-right:auto} #au-panel .au-go{margin-top:auto;padding-top:4px} #au-panel .au-go+.scp-act{margin-top:0}
+  #au-panel .try input{border:0;border-radius:9px;background:rgba(3,4,6,.55);box-shadow:inset 0 1px 4px rgba(0,0,0,.9),0 1px 0 var(--filo)} #au-panel .try input:focus-visible{outline:2px solid var(--warn)} #au-panel .try button{border-radius:9px}
+  #au-panel .au-go .act{width:100%;padding:12px 12px 14px;text-align:center}
   /* portadas: cada sección se abre con su título y una pieza del ordenador, sin nada encima */
   section.block{scroll-margin-top:-84px}               /* la portada llega hasta arriba: compensa el scroll-padding de la cabecera */
   section.block:not(#contacto){padding-top:0}          /* Contacto no lleva portada: título, disponibilidad y correo entran juntos en una pantalla */
@@ -2717,6 +2757,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
 <script type="module" src="/vendor/lab3d.js?v=a14d673815"></script>
+<script type="module" src="/vendor/cristal.js?v=af963a316a"></script>
 <script type="module" src="/vendor/pc.js?v=05e5940b7e"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
@@ -3723,7 +3764,7 @@ let auScanned=false, auRunning=false;
 function auPass(){ return AUDIT.filter(c=>auditStatus(c)[1]!=="info").length; }
 function drawScore(animated){
   const pass=auPass(), tot=AUDIT.length, R=58, Cc=2*Math.PI*R, grade=pass===tot?"A+":pass>=tot-1?"A":"B";
-  $("#au-score").innerHTML=`<svg viewBox="0 0 140 140"><defs><linearGradient id="auGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52A5FF"/><stop offset="1" stop-color="#4FE0A6"/></linearGradient></defs><circle class="bg" cx="70" cy="70" r="${R}"/><circle class="fg" id="au-ring" cx="70" cy="70" r="${R}" stroke-dasharray="${Cc.toFixed(1)}" stroke-dashoffset="${(auScanned&&!animated?Cc*(1-pass/tot):Cc).toFixed(1)}"/></svg><div class="lbl"><b id="au-grade">${auScanned?grade:"—"}</b><span>${auScanned?`${pass}/${tot} checks`:(LANG==="en"?"pending":"pendiente")}</span></div>`;
+  $("#au-score").innerHTML=`<svg viewBox="0 0 140 140"><defs><linearGradient id="auGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52A5FF"/><stop offset="1" stop-color="#4FE0A6"/></linearGradient></defs><circle class="bg" cx="70" cy="70" r="${R}"/><circle class="fg" id="au-ring" cx="70" cy="70" r="${R}" stroke-dasharray="${Cc.toFixed(1)}" stroke-dashoffset="${(auScanned&&!animated?Cc*(1-pass/tot):Cc).toFixed(1)}"/></svg><div class="lbl"><b id="au-grade">${auScanned?grade:"—"}</b><span>${auScanned?`${pass}/${tot}<i> checks</i>`:(LANG==="en"?"pending":"pendiente")}</span></div>`;
   if(animated) requestAnimationFrame(()=>requestAnimationFrame(()=>{ $("#au-ring").style.strokeDashoffset=(Cc*(1-pass/tot)).toFixed(1); }));
 }
 function drawAudit(){
@@ -4418,8 +4459,9 @@ function drawAudit(){
   if(!$("#au-stage")){
     box.className = "scene sc3 au-scene";
     const bar = $(".au-bar"), score = $("#au-score");
-    box.innerHTML = `${stageEl("au-stage", 640, 70)}<aside class="sc-panel"><div class="au-scorebox" id="au-sb"></div><div class="au-dots" id="au-dots" role="group"></div><div id="au-detail" aria-live="polite" style="display:flex;flex:1"></div></aside>`;
-    $("#au-sb").append(score, bar);
+    box.dataset.luz = "4";
+    box.innerHTML = `${stageEl("au-stage", 640, 70)}<aside class="sc-panel cristal" id="au-panel" data-forma="acreditacion"><div class="au-scorebox" id="au-sb"></div><div class="au-dots" id="au-dots" role="group"></div><div id="au-detail" aria-live="polite" style="display:flex;flex:1"></div></aside>`;
+    $("#au-sb").append(score, bar); if(window.cristal) window.cristal.monta();
   }
   $("#au-dots").setAttribute("aria-label", en ? "Checks" : "Comprobaciones");
   $("#au-status").textContent = auScanned ? (en ? `scan complete · ${auPass()}/${AUDIT.length} passed` : `escaneo completado · ${auPass()}/${AUDIT.length} superados`) : (en ? "waiting to scan…" : "esperando escaneo…");
@@ -4433,10 +4475,13 @@ function auShow(i, fly = true){
   det.closest(".sc-panel").style.setProperty("--c", done ? col : "#52A5FF");
   let act = ""; if(c.act && c.act.href) act = `<button type="button" class="act" data-href="${c.act.href}">${esc(c.act[LANG])}</button>`; else if(c.act && c.act.fn) act = `<button type="button" class="act" data-fn="${c.act.fn}">${esc(c.act[LANG])}</button>`;
   det.innerHTML = `<div class="scp">
-    <div class="scp-top"><span class="scp-ico">${ICON(AU_ICON[c.tag] || "shield")}</span><div><small>check ${String(i + 1).padStart(2, "0")}/${AUDIT.length}</small><small>${esc(c.tag)}</small></div><span class="au-st ${done ? (info ? "info" : "pass") : "pend"}">${done ? (info ? "LOCAL" : "PASS") : (en ? "pending" : "pendiente")}</span></div>
+    <div class="scp-top"><span class="scp-ico">${ICON(AU_ICON[c.tag] || "shield")}</span><div class="scp-plate"><small><b>CHECK ${String(i + 1).padStart(2, "0")}</b></small><small>${esc(c.tag)}</small></div><span class="au-st ${done ? (info ? "info" : "pass") : "pend"}">${done ? (info ? "LOCAL" : "PASS") : (en ? "pending" : "pendiente")}</span></div>
     <h3>${esc(title)}</h3><p>${esc(desc)}</p>
     ${c.tryit ? `<form class="try" id="try-form"><input id="try-in" type="text" maxlength="120" placeholder="${en ? "Your company" : "Tu empresa"}" aria-label="${en ? "Company name" : "Nombre de la empresa"}"><button type="submit">${en ? "Test" : "Probar"}</button></form><div class="try-out" id="try-out" aria-live="polite"></div>` : ""}
-    <div class="scp-act">${act}<span class="scp-n"></span><button type="button" class="scp-nav" id="au-prev" aria-label="${en ? "Previous" : "Anterior"}">${ARW_L}</button><button type="button" class="scp-nav" id="au-next" aria-label="${en ? "Next" : "Siguiente"}">${ARW_R}</button></div></div>`;
+    ${act ? `<div class="au-go">${act}</div>` : ""}
+    <div class="scp-act"><span class="scp-n"><b>${String(i + 1).padStart(2, "0")}</b>/${AUDIT.length}</span><button type="button" class="scp-nav" id="au-prev" aria-label="${en ? "Previous" : "Anterior"}">${ARW_L}</button><button type="button" class="scp-nav" id="au-next" aria-label="${en ? "Next" : "Siguiente"}">${ARW_R}</button></div>
+    <div class="scp-face" aria-hidden="true"><i class="led"></i><i class="led a"></i><span class="scp-vent"></span><span class="scp-badge">JASANCHO · ${en ? "AUDIT" : "AUDITORÍA"}</span></div></div>`;
+  if(fly && window.cristal) window.cristal.pasa($("#au-panel"));
   $("#au-prev").onclick = () => auShow((i - 1 + AUDIT.length) % AUDIT.length);
   $("#au-next").onclick = () => auShow((i + 1) % AUDIT.length);
   det.querySelectorAll("[data-fn]").forEach(b => b.addEventListener("click", () => { const f = b.dataset.fn;
@@ -4456,11 +4501,11 @@ function auShow(i, fly = true){
 }
 function runScan(){
   if(auRunning) return; auRunning = true; auScanned = false; AUDIT.forEach(c => c._done = false); drawAudit();
-  const en = LANG === "en", tot = AUDIT.length, lab = LABX(), xs = lab && lab.au ? lab.au.objX() : AUDIT.map((_, i) => i);
+  const tot = AUDIT.length, lab = LABX(), xs = lab && lab.au ? lab.au.objX() : AUDIT.map((_, i) => i);
   const order = [...AUDIT.keys()].sort((a, b) => xs[a] - xs[b]);
   if(lab && lab.au){ lab.au.home(); lab.au.beam(-5.4, true); }
-  let k = 0; const step = () => {
-    if(k >= tot){ auScanned = true; auRunning = false; const L2 = LABX(); if(L2 && L2.au) L2.au.beam(5.4, false);
+  let k = 0; const step = () => { const en = LANG === "en";
+    if(k >= tot){ auScanned = true; auRunning = false; const L2 = LABX(); if(L2 && L2.au) L2.au.beam(5.4, false); if(window.cristal) window.cristal.pasa($("#au-panel"));
       $("#au-status").textContent = en ? `scan complete · ${auPass()}/${tot} passed` : `escaneo completado · ${auPass()}/${tot} superados`; drawScore(true); auShow(auSel, false); auReport(); return; }
     const i = order[k], c = AUDIT[i]; c._done = true; const L2 = LABX();
     if(L2 && L2.au){ L2.au.beam(xs[i] + .3, true); L2.au.flash(i); L2.au.setTag(i, auTag(i, true)); if(L2.au.fail) L2.au.fail(i, auFail(c)); }
