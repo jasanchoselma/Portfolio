@@ -6,7 +6,7 @@ import { mundo as crea } from "./mundo.js";
 import { revelado } from "./revelado.js";
 
 const zona = document.getElementById("pc"), raiz = document.documentElement, { gsap, ScrollTrigger } = window, q = new URLSearchParams(location.search), forzada = q.get("pc");
-const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, tactil = matchMedia("(pointer:coarse)").matches, estrecho = () => innerWidth < 760;
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, tactil = matchMedia("(pointer:coarse)").matches, ahorra = !!navigator.connection?.saveData, estrecho = () => innerWidth < 760;
 
 /** ¿hay gráfica de verdad? Con una emulada por software el recorrido iría a tirones: se queda la versión en imágenes */
 function hayGrafica() { if (forzada) return true; try { const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!g) return false; g.getExtension("WEBGL_lose_context")?.loseContext(); return true; } catch { return false; } }
@@ -15,9 +15,9 @@ function hayGrafica() { if (forzada) return true; try { const g = document.creat
 function imagenes() { zona?.querySelectorAll(".pc-fase noscript").forEach(n => { n.insertAdjacentHTML("afterend", n.textContent); n.remove(); }); return null; }
 
 export function monta() {
-  if (!zona) return null; if (!gsap || !ScrollTrigger || quieto || !hayGrafica()) return imagenes();
+  if (!zona) return null; if (!gsap || !ScrollTrigger || quieto || ahorra || !hayGrafica()) return imagenes();
   gsap.registerPlugin(ScrollTrigger); raiz.classList.add("pc-3d");
-  const escena = zona.querySelector(".pc-escena"), lienzo = zona.querySelector("canvas"), marcas = [...zona.querySelectorAll(".pc-nav button")], fichas = [...zona.querySelectorAll(".pc-fase")], ets = ETIQUETAS.map(([id, p, a, b, l]) => ({ p, a, b, l, n: zona.querySelector(`[data-et="${id}"]`), o: {} })).filter(x => x.n); ets.forEach(x => x.n.classList.toggle("izq", x.l < 0));
+  const escena = zona.querySelector(".pc-escena"), lienzo = zona.querySelector("canvas"), marcas = [...zona.querySelectorAll(".pc-nav button")], fichas = [...zona.querySelectorAll(".pc-fase")], ets = ETIQUETAS.map(([id, p, a, b, l, solo]) => ({ p, a, b, l, solo, n: zona.querySelector(`[data-et="${id}"]`), o: {} })).filter(x => x.n); ets.forEach(x => x.n.classList.toggle("izq", x.l < 0));
   const e = estado(), tl = guion(gsap, e); let nivel = forzada && +forzada >= 0 ? +forzada : tactil || estrecho() ? 0 : (navigator.hardwareConcurrency || 4) >= 8 && devicePixelRatio <= 2 ? 2 : 1, rend, mundo, rev, W = 0, H = 0, activa = false, cargando = null, antes = 0, dprK = 1, vivo = true, fallos = 0;
 
   // textos: cada fase trae los suyos; entran y salen con la misma línea de tiempo, y el ordenador se aparta para dejarles sitio
@@ -44,10 +44,12 @@ export function monta() {
   };
   const ve = y => desliza ? desliza(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: "smooth" });
   marcas.forEach(m => m.addEventListener("click", () => ve(st.start + (st.end - st.start) * m.dataset.ir / 100)));
-  // la portada va primero: el recorrido se pide con la página ya cargada y el navegador libre (o en cuanto el visitante llega a él)
-  const pronto = () => { const v = () => window.requestIdleCallback ? requestIdleCallback(() => vivo && carga(), { timeout: 2500 }) : setTimeout(() => vivo && carga(), 600); document.readyState === "complete" ? v() : addEventListener("load", v, { once: true }); };
+  // la portada va primero: el recorrido (1,3 MB) se pide con la página cargada y tras el primer gesto del visitante; quien solo asoma no lo descarga
+  const GESTOS = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown", "scroll"], olvida = () => GESTOS.forEach(g => removeEventListener(g, gesto, true));
+  function gesto() { olvida(); const v = () => window.requestIdleCallback ? requestIdleCallback(() => vivo && carga(), { timeout: 2000 }) : setTimeout(() => vivo && carga(), 400); if (document.readyState === "complete") v(); else addEventListener("load", v, { once: true }); }
+  const pronto = () => scrollY > 40 ? gesto() : GESTOS.forEach(g => addEventListener(g, gesto, { capture: true, passive: true }));
   // cerca de la sección se carga; a la vista se dibuja
-  const cerca = ScrollTrigger.create({ trigger: escena, start: "top bottom+=120%", endTrigger: st.pin.parentNode, end: "bottom top-=60%", refreshPriority: 9, onToggle: s => { if (s.isActive) pronto(); } });
+  const cerca = ScrollTrigger.create({ trigger: escena, start: "top bottom+=220%", endTrigger: st.pin.parentNode, end: "bottom top-=60%", refreshPriority: 9, onToggle: s => { if (s.isActive) pronto(); } });
   const vista = ScrollTrigger.create({ trigger: st.pin.parentNode, start: "top bottom", end: "bottom top", refreshPriority: 9, onToggle: s => { activa = s.isActive; antes = 0; if (activa) queueMicrotask(carga); } });
 
   async function carga() {
@@ -62,7 +64,11 @@ export function monta() {
   function tres() { return new Promise((si, no) => { let n = 0; const m = () => window.__3d ? si(window.__3d) : ++n > 400 ? no(Error("three.js no ha cargado")) : setTimeout(m, 50); m(); }); }
 
   function talla(fuerza) { const w = escena.clientWidth, h = escena.clientHeight; if (!rend || !w || !h || (!fuerza && w === W && h === H)) return; W = w; H = h; const d = Math.min(devicePixelRatio, CALIDAD[nivel].dpr, Math.sqrt(3.4e6 / (w * h))) * dprK; rend.setPixelRatio(d); rend.setSize(w, h, false); rev.tam(Math.round(w * d), Math.round(h * d)); mundo.tam(w, h, d); }
-  function etiquetas() { const t = e.t; for (const x of ets) { const k = Math.min(1, Math.max(0, Math.min((t - x.a) / .9, (x.b - t) / .9))); if (k <= 0) { if (x.on) { x.n.style.visibility = "hidden"; x.on = false; } continue; } mundo.proyecta(x.p, x.o); x.on = true; x.n.style.cssText = `visibility:visible;opacity:${k.toFixed(3)};transform:translate3d(${(x.o.x * W).toFixed(1)}px,${(x.o.y * H).toFixed(1)}px,0)`; } }
+  function etiquetas() { const t = e.t; for (const x of ets) { const k = Math.min(1, Math.max(0, Math.min((t - x.a) / .9, (x.b - t) / .9))); if (k <= 0) { if (x.on) { x.n.style.visibility = "hidden"; x.on = false; } continue; }
+      if (!x.on) { x.w = x.n.lastElementChild.offsetWidth + 26; x.iz = x.l < 0; x.n.classList.toggle("izq", x.iz); }
+      mundo.proyecta(x.p, x.o); x.on = true; let pie = W < H ? Math.min(1, Math.max(0, (.6 - x.o.y) / .05)) : 1;      // en vertical el texto va debajo: ahí no se ponen etiquetas
+      const px = x.o.x * W, cabeD = px + x.w < W, cabeI = px - x.w > 0; if (x.solo) { if (x.iz ? !cabeI : !cabeD) pie = 0; } else if (x.iz ? !cabeI && cabeD : !cabeD && cabeI) { x.iz = !x.iz; x.n.classList.toggle("izq", x.iz); }      // si no cabe por ese lado, por el otro
+      x.n.style.cssText = `visibility:visible;opacity:${(k * pie).toFixed(3)};transform:translate3d(${(x.o.x * W).toFixed(1)}px,${(x.o.y * H).toFixed(1)}px,0)`; } }
   function dibuja(dt) { rend.info.reset(); tl.camara(); avance(); mundo.pon(e, dt); mundo.refleja(e); rev.dibuja(mundo.esc, mundo.cam, e); etiquetas(); }
 
   // si el equipo no llega se baja la resolución, de un escalón en uno; manda la mediana, para que un tirón suelto no cuente
@@ -79,7 +85,7 @@ export function monta() {
     api.fuera(); raiz.classList.remove("pc-3d"); zona.classList.remove("pc-lista"); imagenes(); ScrollTrigger.refresh(); const pon = v => window.v7lenis ? (window.v7lenis.resize(), window.v7lenis.scrollTo(v, { immediate: true, force: true })) : scrollTo({ top: v, behavior: "instant" });
     if (dentro) pon(fase.getBoundingClientRect().top + scrollY - 90); else if (tras && sig) pon(sig.getBoundingClientRect().top + scrollY - antesY);
   }
-  const api = { e, tl, st, carga, get info() { return rend?.info; }, get nivel() { return nivel; }, dibuja: () => dibuja(0), pon(t) { tl.time(t); }, fuera() { vivo = false; gsap.ticker.remove(tic); ro.disconnect(); removeEventListener("resize", encuadre); if (lz) lz.scrollTo = desliza; ScrollTrigger.removeEventListener("refreshInit", guarda); ScrollTrigger.removeEventListener("refresh", vuelve); cerca.kill(); vista.kill(); st.kill(true); tl.kill(); if (fichas.length) gsap.set(fichas.flatMap(f => [...f.children]), { clearProps: "all" }); rev?.fuera(); mundo?.fuera(); rend?.dispose(); } };
+  const api = { e, tl, st, carga, get info() { return rend?.info; }, get nivel() { return nivel; }, get mundo() { return mundo; }, dibuja: () => dibuja(0), pon(t) { tl.time(t); }, fuera() { vivo = false; olvida(); gsap.ticker.remove(tic); ro.disconnect(); removeEventListener("resize", encuadre); if (lz) lz.scrollTo = desliza; ScrollTrigger.removeEventListener("refreshInit", guarda); ScrollTrigger.removeEventListener("refresh", vuelve); cerca.kill(); vista.kill(); st.kill(true); tl.kill(); if (fichas.length) gsap.set(fichas.flatMap(f => [...f.children]), { clearProps: "all" }); rev?.fuera(); mundo?.fuera(); rend?.dispose(); } };
   e.marco.y = 0; const encuadre = () => { e.marco.y = innerWidth / innerHeight < 1 ? MARCO.arriba : MARCO.cabecera; }; encuadre(); addEventListener("resize", encuadre);
   ScrollTrigger.sort(); ScrollTrigger.refresh(); avance(); return api;
 }

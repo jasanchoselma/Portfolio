@@ -46,6 +46,9 @@ export function materiales(T, tex) {
       s.fragmentShader = FRAG + (extra.__f || "") + s.fragmentShader
         .replace("#include <map_fragment>", `
           float metal = step(.5, vC.a), rug = vC.a * 2. - metal; diffuseColor.rgb = pow(vC.rgb, vec3(mix(2.2, mix(1.45, 2.15, smoothstep(.22, .6, vC.g)), metal))); vec3 brilla = vec3(0.);
+          #ifdef FIJO
+            if (vW.x < -2.3 && length(vW.zy - vec2(1.17, 3.8)) < .6) { diffuseColor.rgb *= .1; rug = .95; }          // la rejilla de detrás del ventilador, casi a oscuras: entre aspas en marcha parpadearía
+          #endif
           #ifdef PCB
             vec2 q = vec2((vW.x - ${PLACA.x.toFixed(3)}) / ${PLACA.w.toFixed(3)}, (${PLACA.y.toFixed(3)} - vW.y) / ${PLACA.h.toFixed(3)}); vec3 pi = texture2D(tPista, q).rgb; float cara = smoothstep(.09, .099, vW.z);
             pi.rg *= cara; diffuseColor.rgb = mix(mix(vec3(.0065, .0075, .009), vec3(.028, .032, .038), pi.r), vec3(.42), pi.g * .8); rug = mix(.44, .3, pi.r); metal = pi.r * .6;
@@ -58,6 +61,13 @@ export function materiales(T, tex) {
             float pulso = smoothstep(.0, .42, fract(f)) * smoothstep(1., .72, fract(f)); brilla = uAcento * pi.r * on * (.32 + 3.4 * pulso * pulso);
           #endif`)
         .replace("#include <roughnessmap_fragment>", "float roughnessFactor = clamp(rug, .05, 1.);").replace("#include <metalnessmap_fragment>", "float metalnessFactor = metal;")
+        .replace("#include <normal_fragment_maps>", `
+          #ifdef FIJO
+            { // los biseles de las lamas miden menos que un píxel de lejos y sus brillos se encenderían y apagarían al moverse: ahí toman la cara de la lama
+              float px = length(fwidth(vW)); vec3 nx = normalize((viewMatrix * vec4(1., 0., 0., 0.)).xyz), ny = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz); float lejos = smoothstep(.0025, .0065, px);
+              normal = normalize(mix(normal, nx, step(2.30, vW.x) * lejos * smoothstep(.15, .5, dot(normal, nx)))); normal = normalize(mix(normal, ny, step(5.04, vW.y) * lejos * smoothstep(.15, .5, dot(normal, ny))));
+            }
+          #endif`)
         .replace("#include <emissivemap_fragment>", `totalEmissiveRadiance += brilla; ${emis}`)
         .replace("#include <aomap_fragment>", `
           vec3 a = vec3(1.), irr; float cav = 1., ciel = 1.;

@@ -142,7 +142,7 @@ def caja(p):
     for x in (1.72, 1.86): 
         with p.at(x, YB, 1.55, rx=-pi / 2): p.box(.075, .032, .006, NEGRO2, 0, 0, 0, .003, r=.012)
     for x in (XA + .1, XB - .21):                                                    # tornillos del cristal
-        for y in (YA + .1, YB - .1): p.cyl(.055, .05, ACERO, x, y, ZB + .045, seg=20, bevel=.01)
+        for y in (YA + .1, YB - .1): p.cyl(.055, .05, mat("#4E535B", .46, 1), x, y, ZB + .045, seg=20, bevel=.01)
 
 
 def luz_boton(p):

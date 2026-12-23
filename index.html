@@ -2455,7 +2455,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   .pc-nav i{display:block;position:relative;overflow:hidden;width:34px;height:3px;border-radius:2px;background:#3A4049}
   .pc-nav i::after{content:"";position:absolute;inset:0;border-radius:2px;background:#EAF4FF;transform-origin:0 50%;transform:scaleX(var(--k,0))}
   .pc-nav button:hover i{background:#5C6572}
-  .pc-salta{font:500 14px/1 var(--sans);color:#C3C8CF;text-decoration:none;padding:14px 0}
+  .pc-salta{white-space:nowrap;font:500 14px/1 var(--sans);color:#C3C8CF;text-decoration:none;padding:14px 0}
   .pc-salta:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
   .pc-cifras{position:absolute;z-index:4;left:12px;top:76px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.8);font:500 12px/1.4 var(--mono);color:#fff}
   @media (max-width:759px){
@@ -2465,7 +2465,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
     .pc-3d .pc-fase::before{display:none}
     .pc-x{margin-top:10px;font-size:16px;line-height:1.5}
     .pc-3d .pc-pie{left:18px;right:18px;bottom:max(18px,env(safe-area-inset-bottom))}
-    .pc-nav button{padding:16px 3px} .pc-nav i{width:16px}
+    .pc-nav button{padding:16px 3px} .pc-nav i{width:clamp(11px,4.1vw - 0px,20px)}
     .pc-et b{font-size:12px;padding:5px 9px}
   }
   @media print{ #pc{display:none} }
@@ -2543,55 +2543,55 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
       <canvas aria-hidden="true"></canvas>
       <ol class="pc-fases">
         <li class="pc-fase pc-i" data-de="0" data-a="10.6">
-          <noscript><img src="/vendor/3d/pc/fase-1.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Torre de ordenador recién encendida, con los ventiladores y la refrigeración iluminados en azul"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-1.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Torre de ordenador recién encendida, con los ventiladores y la refrigeración iluminados en azul"></noscript>
           <p class="pc-n"><b>1</b><span data-en="Waking up">El despertar</span></p>
           <h2 id="pc-t" data-en="It all starts with a button">Todo empieza con un botón</h2>
           <p class="pc-x" data-en="One click, a point of light and seven fans start to spin.">Un clic, un punto de luz y siete ventiladores que echan a girar.</p>
         </li>
         <li class="pc-fase pc-i" data-de="16.4" data-a="22.6">
-          <noscript><img src="/vendor/3d/pc/fase-2.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Interior del ordenador con todos sus componentes a la vista"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-2.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Interior del ordenador con todos sus componentes a la vista"></noscript>
           <p class="pc-n"><b>2</b><span data-en="Inside view">Arquitectura interna</span></p>
           <h3 data-en="Every part in its place">Cada pieza, en su sitio</h3>
           <p class="pc-x" data-en="Motherboard, processor, memory, graphics card, SSD and power supply: six parts that only make sense together.">Placa base, procesador, memoria, gráfica, SSD y fuente: seis piezas que solo tienen sentido juntas.</p>
         </li>
         <li class="pc-fase pc-d" data-de="25.4" data-a="36.6">
-          <noscript><img src="/vendor/3d/pc/fase-3.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Tarjeta gráfica despiezada: ventiladores, carcasa, disipador, placa y trasera"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-3.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Tarjeta gráfica despiezada: ventiladores, carcasa, disipador, placa y trasera"></noscript>
           <p class="pc-n"><b>3</b><span data-en="GPU">GPU</span></p>
           <h3 data-en="Graphics processing">Procesamiento gráfico</h3>
           <p class="pc-x" data-en="Thousands of simple cores working at once. Memory surrounds the chip to feed it over the shortest path.">Miles de núcleos sencillos trabajando a la vez. La memoria rodea al chip para darle los datos por el camino más corto.</p>
         </li>
         <li class="pc-fase pc-d" data-de="40.6" data-a="47.6">
-          <noscript><img src="/vendor/3d/pc/fase-4.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Procesador en su zócalo con el bloque de refrigeración levantado"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-4.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Procesador en su zócalo con el bloque de refrigeración levantado"></noscript>
           <p class="pc-n"><b>4</b><span data-en="CPU">CPU</span></p>
           <h3 data-en="Central processing unit">Unidad central de procesamiento</h3>
           <p class="pc-x" data-en="It hands out work along the board’s traces and sends its heat up, into the copper base of the block.">Reparte el trabajo por las pistas de la placa y suelta su calor hacia arriba, a la base de cobre del bloque.</p>
         </li>
         <li class="pc-fase pc-d" data-de="50.4" data-a="59.8">
-          <noscript><img src="/vendor/3d/pc/fase-5.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Circuito de refrigeración líquida: tubo caliente en ámbar y tubo frío en azul"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-5.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Circuito de refrigeración líquida: tubo caliente en ámbar y tubo frío en azul"></noscript>
           <p class="pc-n"><b>5</b><span data-en="Liquid cooling">Refrigeración líquida</span></p>
           <h3 data-en="Thermal control">Control térmico</h3>
           <p class="pc-x" data-en="The coolant leaves the block hot, drops its heat in the radiator and comes back cold for another lap.">El líquido sale caliente del bloque, deja el calor en el radiador y vuelve frío a empezar otra vuelta.</p>
         </li>
         <li class="pc-fase pc-i" data-de="62.4" data-a="71.6">
-          <noscript><img src="/vendor/3d/pc/fase-6.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Aire fresco entrando por delante y saliendo caliente por arriba y por detrás"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-6.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Aire fresco entrando por delante y saliendo caliente por arriba y por detrás"></noscript>
           <p class="pc-n"><b>6</b><span data-en="Airflow">Sistema de ventilación</span></p>
           <h3 data-en="Air circulation">Flujo de aire</h3>
           <p class="pc-x" data-en="Fresh air comes in at the front, crosses the components and leaves warm at the top and back.">El aire fresco entra por delante, cruza los componentes y sale caliente por arriba y por detrás.</p>
         </li>
         <li class="pc-fase pc-d" data-de="73.8" data-a="82.4">
-          <noscript><img src="/vendor/3d/pc/fase-7.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Placa base de cerca: la memoria encendida y el SSD a la vista bajo su disipador levantado"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-7.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Placa base de cerca: la memoria encendida y el SSD a la vista bajo su disipador levantado"></noscript>
           <p class="pc-n"><b>7</b><span data-en="Motherboard, RAM and SSD">Placa base, RAM y SSD</span></p>
           <h3 data-en="Traces are the roads">Las pistas son las carreteras</h3>
           <p class="pc-x" data-en="Memory right next to the processor. The SSD under its heatsink. The chipset in charge of the rest.">La memoria, pegada al procesador. El SSD, bajo su disipador. El chipset, al cargo de todo lo demás.</p>
         </li>
         <li class="pc-fase pc-i" data-de="84.6" data-a="91.4">
-          <noscript><img src="/vendor/3d/pc/fase-8.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Corriente y datos circulando entre la fuente, la placa y los componentes"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-8.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Corriente y datos circulando entre la fuente, la placa y los componentes"></noscript>
           <p class="pc-n"><b>8</b><span data-en="Power and data">Energía y datos</span></p>
           <h3 data-en="Everything connected">Todo conectado</h3>
           <p class="pc-x" data-en="In amber, the current leaving the power supply. In blue, data between processor, memory, graphics and storage.">En ámbar, la corriente que sale de la fuente. En azul, los datos entre procesador, memoria, gráfica y disco.</p>
         </li>
         <li class="pc-fase pc-i" data-de="94" data-a="100">
-          <noscript><img src="/vendor/3d/pc/fase-9.webp?v=a36eda15f2" width="1280" height="720" loading="lazy" decoding="async" alt="Torre completa encendida con la iluminación azul"></noscript>
+          <noscript><img src="/vendor/3d/pc/fase-9.webp?v=0c3962ae59" width="1280" height="720" loading="lazy" decoding="async" alt="Torre completa encendida con la iluminación azul"></noscript>
           <p class="pc-n"><b>9</b><span data-en="Complete system">Sistema completo</span></p>
           <h3 data-en="This is what lies beneath">Esto es lo que hay debajo</h3>
           <p class="pc-x" data-en="Under every server, network and service there is a machine like this. What I build on top are the projects.">Debajo de cada servidor, cada red y cada servicio hay una máquina como esta. Lo que monto encima son los proyectos.</p>
@@ -2809,7 +2809,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
 <script type="module" src="/vendor/lab3d.js?v=a14d673815"></script>
-<script type="module" src="/vendor/pc.js?v=a36eda15f2"></script>
+<script type="module" src="/vendor/pc.js?v=0c3962ae59"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 
