@@ -33,9 +33,10 @@ float carta(vec2 p){ float d = caja(p - C.xy, C.zw, radio);
   return d; }
 vec3 detras(vec2 p){ p += org; return mix(vec3(.004), foto(p), velo(p)); }
 void main(){
-  vec2 p = punto(), q = p - C.xy; float d = carta(p), fin = smoothstep(0., 26., min(min(p.x, p.y), min(res.x / dpr - p.x, res.y / dpr - p.y)));
+  vec2 p = punto(), q = p - C.xy; float d = carta(p), fin = 1. - smoothstep(0., 58., d); fin *= fin;      // todo lo de fuera muere antes del borde del lienzo
+ 
   float som = caja(q - vec2(0., 18.), C.zw, radio), s = .62 * exp(-max(som, 0.) / 26.) * fin;                                                       // sombra, y la luz que el cristal deja caer debajo
-  vec3 cae = A * .05 * exp(-max(d, 0.) / 22.) * smoothstep(-.2, 1., q.y / C.w) * brillo * fin; cae = pow(cae, vec3(1. / 2.2)) * .5; float sa = max(s, max(cae.r, max(cae.g, cae.b)));
+  vec3 cae = A * .05 * exp(-max(d, 0.) / 22.) * smoothstep(-.2, 1., q.y / C.w) * brillo; cae = pow(cae, vec3(1. / 2.2)) * .5 * fin; float sa = max(s, max(cae.r, max(cae.g, cae.b)));
   vec4 fuera = vec4(cae, sa); if (d > 1.) { o = fuera; return; }
   vec2 n = normalize(vec2(carta(p + vec2(1., 0.)) - carta(p - vec2(1., 0.)), carta(p + vec2(0., 1.)) - carta(p - vec2(0., 1.))) + 1e-5);
   float hondo = -d, x = clamp(hondo / borde, 0., 1.), canto = 1. - x, des = canto * canto * lente;
