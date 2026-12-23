@@ -2385,7 +2385,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
   div.luz{opacity:.55;background:center/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 170px,#000 calc(100% - 170px),transparent);mask:linear-gradient(transparent,#000 170px,#000 calc(100% - 170px),transparent)}
   .cristal{--c:#52A5FF;position:relative;isolation:isolate;overflow:visible;min-width:0;border:0;border-radius:calc(var(--cristal-radio)*1px)}
   .cristal>.cristal-l{position:absolute;z-index:-1;left:-64px;top:-64px;width:calc(100% + 128px);height:calc(100% + 128px);max-width:none;pointer-events:none}
-  /* versión ligera: sin WebGL, con menos transparencia en el sistema o mientras carga */
+  /* versión ligera: sin tarjeta gráfica, con menos transparencia en el sistema o mientras carga */
   .cristal:not(.cr,[data-forma=grupo]),[data-forma=grupo]:not(.cr) [data-caja]{background:radial-gradient(320px 240px at 100% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent 70%),linear-gradient(118deg,transparent 30%,rgba(214,230,255,.04) 43%,transparent 52%,rgba(214,230,255,.02) 58%,transparent 64%),linear-gradient(180deg,rgba(31,34,41,.96),rgba(16,18,22,.96));box-shadow:0 34px 60px -28px rgba(0,0,0,.85),inset 0 0 22px rgba(190,215,255,.05)}
   .cristal:not(.cr,[data-forma=grupo])::before,[data-forma=grupo]:not(.cr) [data-caja]::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(220px circle at var(--gx,20%) var(--gy,-10%),rgba(235,244,255,.75),transparent 70%),var(--canto);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
   @media (prefers-reduced-transparency:reduce){ .cristal:not(.cr,[data-forma=grupo]),[data-forma=grupo]:not(.cr) [data-caja]{background:#1B1D22} div.luz{display:none} }
@@ -2722,7 +2722,7 @@ a.mon-go:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
 <script type="module" src="/vendor/lab3d.js?v=a14d673815"></script>
-<script type="module" src="/vendor/cristal.js?v=21caa6a801"></script>
+<script type="module" src="/vendor/cristal.js?v=b22d7a2c24"></script>
 <script type="module" src="/vendor/pc.js?v=05e5940b7e"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */

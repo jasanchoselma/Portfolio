@@ -1,6 +1,6 @@
 // El cristal de las tarjetas. Cada tarjeta .cristal lleva dentro su propio lienzo, así que se mueve con ella y no hay que redibujar al hacer scroll.
 // Solo se dibuja cuando algo cambia: el tamaño, el color de la tarjeta o el cursor encima. Los ajustes están en index.html (variables --cristal-*).
-// Detrás va una luz ambiental por sección ([data-luz="4"] → vendor/3d/luz/4.webp), que se pinta una vez. Sin WebGL 2 queda la versión ligera, solo con CSS.
+// Detrás va una luz ambiental por sección ([data-luz="4"] → vendor/3d/luz/4.webp), que se pinta una vez. Sin WebGL 2 o sin tarjeta gráfica queda la versión ligera, solo con CSS.
 /* global CR_V */
 const M = 64, raiz = document.documentElement, V = typeof CR_V === "undefined" ? "dev" : CR_V, foto = n => `/vendor/3d/luz/${n}.webp?v=${V}`;
 const cumple = q => matchMedia(q).matches, calma = cumple("(prefers-reduced-motion:reduce)"), raton = cumple("(hover:hover) and (pointer:fine)");
@@ -64,22 +64,28 @@ void main(){
   k = pow(max(k, 0.), vec3(1. / 2.2)) + ruido(gl_FragCoord.xy) / 255.; o = mix(fuera, vec4(k, 1.), smoothstep(.5, -.5, d * min(dpr, 1.5)));
 }`;
 
-let gl, cv, LUZ, CARTA; const fotos = new Map(), cartas = new Set(), luces = new Set(), aj = {}; let pide = 0, lento = false, mx = -9999, my = -9999, movido = false;
+let gl, cv, LUZ, CARTA, lista, medido = false; const fotos = new Map(), cartas = new Set(), luces = new Set(), aj = {}; let pide = 0, lento = false, mx = -9999, my = -9999, movido = false;
 const pinta = document.createElement("canvas").getContext("2d"), color = s => { pinta.fillStyle = "#52a5ff"; pinta.fillStyle = s.trim(); const h = parseInt(pinta.fillStyle.slice(1), 16); return [h >> 16 & 255, h >> 8 & 255, h & 255].map(v => (v / 255) ** 2.2); };
 
 function programa(fs) {
   const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, "#version 300 es\nin vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }"], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
-  gl.bindAttribLocation(p, 0, "a"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) || "cristal");
-  const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n.replace("[0]", "")] = gl.getUniformLocation(p, n); } return { p, u };
+  gl.bindAttribLocation(p, 0, "a"); gl.linkProgram(p); return { p };
+}
+// compilar tarda: se deja a la gráfica y se pregunta cuando ha terminado, sin parar la página. Mientras, las tarjetas enseñan la versión ligera
+async function compila() {
+  const x = gl.getExtension("KHR_parallel_shader_compile"), P = [LUZ, CARTA]; do await new Promise(r => x ? setTimeout(r, 30) : (window.requestIdleCallback || setTimeout)(r, { timeout: 900 })); while (x && !P.every(q => gl.getProgramParameter(q.p, x.COMPLETION_STATUS_KHR)));
+  for (const q of P) { if (!gl.getProgramParameter(q.p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(q.p) || "cristal"); const u = {}; for (let i = gl.getProgramParameter(q.p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(q.p, i).name; u[n.replace("[0]", "")] = gl.getUniformLocation(q.p, n); } q.u = u; }
 }
 function prepara() {
   cv = document.createElement("canvas"); gl = cv.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false }); if (!gl) return false;
-  LUZ = programa(F_LUZ); CARTA = programa(F_CARTA); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  cv.addEventListener("webglcontextlost", e => e.preventDefault()); cv.addEventListener("webglcontextrestored", () => { fotos.clear(); try { if (prepara()) for (const c of [...luces, ...cartas]) dibuja(c); } catch (e) { /* las tarjetas conservan su último dibujo */ } });
+  const x = gl.getExtension("WEBGL_debug_renderer_info");      // sin tarjeta gráfica (la dibuja el procesador) basta la versión ligera; con ?cristal=1 se fuerza para hacer pruebas
+  if (/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) && !/[?&]cristal=1/.test(location.search)) return false;
+  LUZ = programa(F_LUZ); CARTA = programa(F_CARTA); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); lista = compila(); lista.catch(e => console.warn("[cristal]", e.message));
+  cv.addEventListener("webglcontextlost", e => e.preventDefault()); cv.addEventListener("webglcontextrestored", () => { fotos.clear(); if (prepara()) for (const c of [...luces, ...cartas]) if (c.tex) textura(c.luz ? c.luz.n : c.n).then(t => { c.tex = t; dibuja(c); }).catch(() => {}); });
   return true;
 }
-const textura = n => fotos.get(n) || fotos.set(n, new Promise((ok, mal) => { const im = new Image(); im.onload = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-  for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT], [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); ok(t); }; im.onerror = mal; im.src = foto(n); })).get(n);
+const textura = n => lista.then(() => fotos.get(n) || fotos.set(n, new Promise((ok, mal) => { const im = new Image(); im.onload = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT], [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); ok(t); }; im.onerror = mal; im.src = foto(n); })).get(n));
 
 // dibuja en el lienzo común y copia el resultado al de la tarjeta (o al de la luz)
 function vuelca(d, w, h, dpr, prog, pon, zonas = [[0, 0, w, h]]) {
@@ -91,8 +97,13 @@ function vuelca(d, w, h, dpr, prog, pon, zonas = [[0, 0, w, h]]) {
   const g = d.getContext("2d"); if (d.width !== W || d.height !== H || d.zonas !== String(R)) { d.width = W; d.height = H; d.zonas = String(R); }
   for (const [x, y, a, b] of R) { g.clearRect(x, y, a, b); g.drawImage(cv, x, cv.height - H + y, a, b, x, y, a, b); }
 }
+// con una gráfica muy justa el cristal se dibuja una vez y se queda quieto. Se mide solo con la primera tarjeta
+function estrena(c) {
+  dibuja(c); if (medido) return; medido = true;
+  const lee1 = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); lee1(); const a = performance.now(); dibuja(c); lee1(); lento = performance.now() - a > 40;
+}
 function dibuja(c) {
-  if (!c.tex || gl.isContextLost()) return; gl.bindTexture(gl.TEXTURE_2D, c.tex);
+  if (!c.tex || !CARTA.u || gl.isContextLost()) return; gl.bindTexture(gl.TEXTURE_2D, c.tex);
   if (c.esLuz) { const w = c.cv.clientWidth, h = c.cv.clientHeight; if (w && h) vuelca(c.cv, w, h, 1, LUZ, u => gl.uniform2f(u.tam, w, h)); return; }
   const w = c.el.offsetWidth, h = c.el.offsetHeight; if (!w || !h) return;
   const a = c.cv.getBoundingClientRect(), l = c.luz.cv.getBoundingClientRect(), F = (FORMAS[c.el.dataset.forma] || FORMAS.lisa)(w / 2, h / 2, c.el), cajas = F.cajas || [[0, 0, w / 2, h / 2]], junta = (v, n) => { const r = new Float32Array(n * 4); (v || []).forEach((b, i) => r.set(b, i * 4)); return r; };
@@ -118,7 +129,7 @@ function monta() {
   for (const el of document.querySelectorAll(".cristal")) { if (el.__cristal || !gl) continue; const z = el.closest("[data-luz]"); if (!z) continue; const n = document.createElement("canvas"); n.className = "cristal-l"; n.setAttribute("aria-hidden", "true");
     const partes = el.dataset.forma === "grupo" ? cajasDe(el) : [el], mira = () => partes.flatMap(n => color(getComputedStyle(n).getPropertyValue("--c"))), col = mira(), c = el.__cristal = { el, cv: n, luz: z.__luz, col, colT: [...col], x: 0, y: 0, xt: 0, yt: 0, k: 0, kt: 0, pasa: 0, t0: 0, vis: false, toca: false };
     new IntersectionObserver(e => { c.vis = e[e.length - 1].isIntersecting; if (!c.vis) { c.kt = c.k = 0; return; }
-      if (c.tex) { c.toca = true; cae(); return; } textura(z.dataset.luz).then(t => { c.tex = t; cartas.add(c); el.prepend(n); const a = performance.now(); dibuja(c); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); dibuja(c); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); if (performance.now() - a > 60) lento = true;      // sin aceleración gráfica: el cristal se queda quieto
+      if (c.tex) { c.toca = true; cae(); return; } textura(z.dataset.luz).then(t => { c.tex = t; cartas.add(c); el.prepend(n); estrena(c);
         el.classList.add("cr"); const medida = new ResizeObserver(() => { c.toca = true; cae(); }); new Set([el, ...partes]).forEach(p => medida.observe(p));
         const cambios = new MutationObserver(() => { if (n.parentNode !== el) el.prepend(n); c.colT = mira(); cae(); }); cambios.observe(el, { childList: true, attributes: true, attributeFilter: ["style", "class"] }); for (const p of partes) if (p !== el) cambios.observe(p, { attributes: true, attributeFilter: ["style"] }); }).catch(() => {}); }, { rootMargin: "300px 0px" }).observe(el); }
 }
