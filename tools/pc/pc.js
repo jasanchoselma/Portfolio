@@ -19,7 +19,7 @@ function hayGrafica() { if (forzada) return true; try { const g = document.creat
 function imagenes() {
   const marco = document.createElement("div"); marco.id = "fondo"; marco.setAttribute("aria-hidden", "true"); document.body.prepend(marco); let va = 0;
   const pon = n => { if (n === va) return; va = n; const i = new Image(); i.alt = ""; i.decoding = "async"; i.src = `${RUTA}fase-${n}.webp?v=${V}`; i.decode().catch(() => { }).then(() => { if (va !== n) return; marco.append(i); requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add("on"))); setTimeout(() => { while (marco.firstChild !== i && marco.contains(i)) marco.firstChild.remove(); }, 1300); }); };
-  let pend = 0; const mira = () => { pend = 0; const [k, v] = alumbra(portadas()); marco.classList.toggle("luz", k > .4 && !v.luz); marco.classList.toggle("media", k > .2 && !!v.luz); if (k > 0) pon(v.fija); };
+  let pend = 0; const mira = () => { pend = 0; const [k, v] = alumbra(portadas()); marco.classList.toggle("plena", k > .4 && !v.luz); marco.classList.toggle("media", k > .2 && !!v.luz); if (k > 0) pon(v.fija); };
   addEventListener("scroll", () => { pend ||= requestAnimationFrame(mira); }, { passive: true }); addEventListener("resize", mira); mira(); return null;
 }
 

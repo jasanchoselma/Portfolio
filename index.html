@@ -479,6 +479,10 @@
   .more button{font:400 11px var(--mono);color:var(--vio-2);background:rgba(82,165,255,.08);border:1px solid var(--line-2);border-radius:5px;padding:3px 8px;cursor:pointer}
   .more button:hover{border-color:var(--vio);color:var(--text)}
   h2.title{position:relative}
+  /* título apagado → la luz lo recorre → encendido (al acabar se quita la máscara) */
+  .luz-off{-webkit-mask:linear-gradient(90deg,#000 0 40%,rgba(0,0,0,.13) 60%) 100% 0/260% 100%;mask:linear-gradient(90deg,#000 0 40%,rgba(0,0,0,.13) 60%) 100% 0/260% 100%;-webkit-mask-clip:no-clip;mask-clip:no-clip}
+  .luz-off.luz-on{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.1s cubic-bezier(.35,.05,.25,1),mask-position 1.1s cubic-bezier(.35,.05,.25,1)}
+  @media print{ .luz-off{-webkit-mask:none;mask:none} }
   h2.title:hover::before,h2.title:hover::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:.85}
   h2.title:hover::before{color:var(--alert);transform:translateX(-2px);animation:gl1 .5s steps(3) forwards}
   h2.title:hover::after{color:var(--vio);transform:translateX(2px);animation:gl2 .5s steps(3) forwards}
@@ -2058,7 +2062,7 @@ a.port:hover i{transform:translateY(-1px)}
   canvas#fondo{opacity:0;transition:opacity 1.4s ease-out} .pc-3d canvas#fondo{opacity:1}
   .pc-3d .spot{display:none}
   /* sin 3D: la misma pieza en una imagen por sección, que se apaga cuando pasa la portada */
-  div#fondo{opacity:.12;transition:opacity .8s ease-out} div#fondo.luz{opacity:1} div#fondo.media{opacity:.4}
+  div#fondo{opacity:.12;transition:opacity .8s ease-out} div#fondo.plena{opacity:1} div#fondo.media{opacity:.4}
   div#fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease-out} div#fondo img.on{opacity:1}
   div#fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.93) 46%,rgba(13,14,16,0) 74%)}
   /* ===== cristal: el material de las tarjetas (motor en tools/cristal.js) =====
@@ -2170,7 +2174,7 @@ a.port:hover i{transform:translateY(-1px)}
   <div class="wrap hero">
     <div class="pt" id="pt-inicio">
       <p class="prompt"><span>jasancho@soc</span>:~$ whoami<i class="cur" aria-hidden="true"></i></p>
-      <h1 aria-label="José Antonio Sancho Selma"><span class="l1" data-scramble aria-hidden="true">José Antonio</span><span class="l2" data-scramble aria-hidden="true">Sancho Selma</span></h1>
+      <h1 aria-label="José Antonio Sancho Selma"><span class="l1" aria-hidden="true">José Antonio</span><span class="l2" aria-hidden="true">Sancho Selma</span></h1>
       <p class="role">Monto, conecto y protejo servicios: Linux, Docker, AWS y Active Directory. Cada tecla del mapa es una práctica de mi laboratorio.</p>
       <div class="stats" id="stats"></div>
       <div class="status"><span class="led" aria-hidden="true"></span>Buscando FCT · marzo a julio de 2027</div>
@@ -2210,7 +2214,7 @@ a.port:hover i{transform:translateY(-1px)}
       <div class="sec-head">
         <div class="pt">
           <p class="path">~/proyectos</p>
-          <h2 class="title" id="p-title" data-scramble>Proyectos</h2>
+          <h2 class="title" id="p-title">Proyectos</h2>
           <p class="lead">Cada rack es un bloque de prácticas del curso, montado desde cero. Abre uno para ver lo más importante, o entra en su página para ver todas las prácticas.</p>
         </div>
         <div class="filters" role="group" aria-label="Filtrar proyectos" id="filters"></div>
@@ -2226,7 +2230,7 @@ a.port:hover i{transform:translateY(-1px)}
       <div class="sec-head">
         <div class="pt">
           <p class="path">~/despliegue</p>
-          <h2 class="title" id="d-title" data-scramble>Cómo está desplegada esta web</h2>
+          <h2 class="title" id="d-title">Cómo está desplegada esta web</h2>
           <p class="lead">Un portfolio de sistemas también es un sistema. Este es el camino que ha seguido tu petición para llegar hasta aquí.</p>
         </div>
         <button type="button" class="act2" id="dp-replay"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span id="dp-replay-t">repetir petición</span></button>
@@ -2247,7 +2251,7 @@ a.port:hover i{transform:translateY(-1px)}
       <div class="au-head">
         <div class="pt">
           <p class="path">~/auditoria</p>
-          <h2 class="title" id="a-title" data-scramble>Auditoría de esta web</h2>
+          <h2 class="title" id="a-title">Auditoría de esta web</h2>
           <p class="lead">Detalles que no se ven a simple vista, pero que cualquier técnico revisaría. Cada uno tiene su porqué.</p>
           <div class="au-bar"><div class="au-prog"><i id="au-fill"></i></div><span id="au-status"></span><button type="button" class="act2" id="au-rescan"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span id="au-rescan-t">volver a escanear</span></button></div>
         </div>
@@ -2259,14 +2263,14 @@ a.port:hover i{transform:translateY(-1px)}
 
   <section class="block" id="stack" aria-labelledby="s-title">
     <div class="wrap">
-      <div class="sec-head"><div class="pt"><p class="path">~/stack</p><h2 class="title" id="s-title" data-scramble>Stack</h2><p class="lead">Lo que he configurado con mis manos en prácticas, no una lista de palabras clave.</p></div></div>
+      <div class="sec-head"><div class="pt"><p class="path">~/stack</p><h2 class="title" id="s-title">Stack</h2><p class="lead">Lo que he configurado con mis manos en prácticas, no una lista de palabras clave.</p></div></div>
       <div class="stk" id="stk"></div>
     </div>
   </section>
 
   <section class="block" id="trayectoria" aria-labelledby="t-title">
     <div class="wrap">
-      <div class="sec-head"><div class="pt"><p class="path">~/trayectoria</p><h2 class="title" id="t-title" data-scramble>Trayectoria</h2><p class="lead" id="tr-lead"></p></div></div>
+      <div class="sec-head"><div class="pt"><p class="path">~/trayectoria</p><h2 class="title" id="t-title">Trayectoria</h2><p class="lead" id="tr-lead"></p></div></div>
       <div data-luz="6">
       <div class="scene sc3 tl-scene"><div class="stage" id="tl-stage" style="--H:600px" data-bleed="70"></div><aside class="sc-panel cristal" data-forma="expediente" id="tl-panel" aria-live="polite"></aside></div>
       <div class="tr2">
@@ -2290,7 +2294,7 @@ a.port:hover i{transform:translateY(-1px)}
       <div class="ct-head">
         <div>
           <p class="path">~/contacto</p>
-          <h2 class="title" id="c-title" data-scramble>¿Hablamos?</h2>
+          <h2 class="title" id="c-title">¿Hablamos?</h2>
           <p class="ct-lead" id="ct-lead">Si buscas alumno de FCT para sistemas o ciberseguridad, escríbeme aquí. El mensaje me llega al momento y respondo en el día.</p>
         </div>
         <div class="ct-plate" aria-label="Disponibilidad">
@@ -2414,7 +2418,7 @@ a.port:hover i{transform:translateY(-1px)}
 <script src="/vendor/lenis.min.js"></script>
 <script type="module" src="/vendor/lab3d.js?v=66cde9cc8e"></script>
 <script type="module" src="/vendor/cristal.js?v=b22d7a2c24"></script>
-<script type="module" src="/vendor/pc.js?v=92d3c7c5cb"></script>
+<script type="module" src="/vendor/pc.js?v=49cb68d535"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
 window.TL_MODE="archive"; /* trayectoria 3D: "archive" = archivador · "board" = placa base */
 
@@ -2670,22 +2674,11 @@ console.log("%c¿Abriendo las DevTools? Me caes bien. / Opening DevTools? I like
   step();
 })();
 
-/* =================== texto que se descifra =================== */
-const GLYPHS="!<>-_\\/[]{}=+*^?#01ABCDEF";
-function scramble(node){
-  if(node.dataset.done) return; node.dataset.done="1";
-  if(reduce) return;
-  const final=node.textContent, len=final.length, start=performance.now(), dur=900;
-  const frame=tm=>{ if(node.textContent!==node._last && node._last!==undefined) return; const p=Math.min(1,(tm-start)/dur), rev=Math.floor(p*len); let s="";
-    for(let i=0;i<len;i++){ const ch=final[i]; s += (i<rev||ch===" ") ? ch : GLYPHS[Math.floor(Math.random()*GLYPHS.length)]; }
-    node.textContent=s; node._last=s; if(p<1) requestAnimationFrame(frame); else { node.textContent=final; node._last=undefined; } };
-  requestAnimationFrame(frame);
-}
-const sio = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ scramble(e.target); sio.unobserve(e.target);} }),{threshold:.6}) : null;
-document.querySelectorAll("[data-scramble]").forEach(n=>{ if(n.closest(".hero")) return; sio ? sio.observe(n) : scramble(n); });
-const heroScramble=()=>document.querySelectorAll(".hero [data-scramble]").forEach((n,i)=>setTimeout(()=>scramble(n),i*220));
-if($("#boot").classList.contains("off")) setTimeout(heroScramble,150);
-else new MutationObserver((m,o)=>{ if($("#boot").classList.contains("off")){ o.disconnect(); setTimeout(heroScramble,250);} }).observe($("#boot"),{attributes:true});
+/* =================== los títulos se encienden: la luz los recorre de izquierda a derecha (solo cambia el brillo, nada se mueve) =================== */
+const enciende=(n,ms=0)=>{ if(reduce||!n||n.classList.contains("luz-on")) return; n.classList.add("luz-off"); setTimeout(()=>{ n.classList.add("luz-on"); setTimeout(()=>n.classList.remove("luz-off"),1150); },ms); };
+/* el nombre se enciende al terminar el arranque; si no hay arranque (al recargar) ya sale encendido, para que no parpadee */
+(()=>{ const box=$("#boot"), N=document.querySelectorAll(".hero h1 span"); if(reduce||box.classList.contains("off")) return; N.forEach(n=>n.classList.add("luz-off"));
+  new MutationObserver((m,o)=>{ if(box.classList.contains("off")){ o.disconnect(); N.forEach((n,i)=>enciende(n,200+i*220)); } }).observe(box,{attributes:true}); })();
 
 /* =================== foco del cursor =================== */
 if(!reduce && matchMedia("(pointer:fine)").matches){
@@ -3700,11 +3693,12 @@ function initMotion(){
     gsap.fromTo(tr,{xPercent:dir<0?0:-25},{xPercent:dir<0?-25:0,ease:"none",duration:30,repeat:-1});
     ScrollTrigger.create({trigger:m,start:"top bottom",end:"bottom top",onUpdate:s=>{ const v=gsap.utils.clamp(-12,12,s.getVelocity()/220); gsap.to(tr,{skewX:-v,duration:.4,overwrite:"auto"}); }});
   });
-  // cabeceras: número, título y entradilla entran escalonados; el fantasma hace parallax
+  // cabeceras: el título se enciende en su sitio; la ruta y la entradilla lo acompañan con un fundido corto; el fantasma hace parallax
   document.querySelectorAll("section.block").forEach(s=>{
     const head=s.querySelector(".sec-head")||s.querySelector(".ct-head > div:first-child")||s.querySelector(".wrap > div");
-    const parts=head?head.querySelectorAll(".path,h2.title,.lead,.filters,p:not(.path)"):[];
-    if(parts.length) gsap.from(parts,{y:46,opacity:0,duration:1,ease:"power4.out",stagger:.09,scrollTrigger:{trigger:head.querySelector(".path")||head,start:"top 88%"}});
+    const parts=head?head.querySelectorAll(".path,.lead,.filters,p:not(.path)"):[], tit=s.querySelector("h2.title");
+    if(parts.length) gsap.from(parts,{y:16,opacity:0,duration:.8,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:tit||head,start:"top 80%",once:true}});
+    if(tit){ tit.classList.add("luz-off"); ScrollTrigger.create({trigger:tit,start:"top 80%",once:true,onEnter:()=>enciende(tit,120)}); }
     const g=s.querySelector(".ghost"); if(g) gsap.fromTo(g,{xPercent:8},{xPercent:-14,ease:"none",scrollTrigger:{trigger:s,start:"top bottom",end:"bottom top",scrub:true}});
   });
   // tarjetas y filas aparecen en cascada
@@ -4683,16 +4677,12 @@ const OLD_IDS={teleport:"docker",minio:"docker",glpi:"docker",vault:"docker",nft
 })();
 </script>
 <script>
-/* v12 · coreografía de entrada: los títulos se revelan con una máscara y cada escena 3D se escanea al aparecer */
+/* v12 · cada escena 3D se escanea al aparecer */
 (()=>{ const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if('IntersectionObserver' in window && !rm){
     const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("swept"); io.unobserve(e.target); } }),{threshold:.35});
     document.querySelectorAll(".stage").forEach(s=>io.observe(s));
   }
-  if(rm || !window.gsap || !window.ScrollTrigger) return;
-  document.querySelectorAll("section.block h2.title").forEach(h=>{
-    gsap.fromTo(h,{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 -20% 0)",duration:1.1,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 88%"}});
-  });
 })();
 </script>
 <script>
