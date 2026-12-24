@@ -33,7 +33,7 @@ ALU, ALU2, ACERO = mat("#AEB4BD", .42, .55), mat("#7D838C", .5, .5), mat("#C4C9D
 def lazo(p, A, za, B, zb, m, cierra=False):
     """superficie entre dos contornos con el mismo número de puntos (marco de la pantalla)"""
     a, b = A(0), B(0); n = len(a); V = [(x, y, za) for x, y in a] + [(x, y, zb) for x, y in b]; T_ = []
-    for k in range(n): q = (k + 1) % n; T_ += [(k, q, n + q), (k, n + q, n + k)]
+    for k in range(n): q = (k + 1) % n; T_ += [(k, n + q, q), (k, n + k, n + q)]
     p.tris(V, T_, m, 60)
 
 
@@ -54,7 +54,7 @@ def ordenador(p):
     with p.at(0, cy, 0):
         with p.detail(1.8): p.plate(rrect(W, H, .17, seg=8), .34, CREMA, .035, [marco, rrect(1.16, .24, .09, rx_, ry_ - cy, seg=5)], seg=4)
         with p.detail(1.6):
-            lazo(p, rrect(pw - .04, ph - .04, .12, px, py - cy, seg=8), -.25, boca, -.2, NEGRO); lazo(p, boca, -.2, marco, -.03, CREMA2)                                                                        # el marco baja hacia el cristal
+            lazo(p, rrect(pw - .04, ph - .04, .12, px, py - cy, seg=8), -.25, boca, -.2, NEGRO); lazo(p, boca, -.2, rrect(pw + .31, ph + .29, .155, px, py - cy, seg=8), -.032, CREMA2)                                                                        # el marco baja hacia el cristal
             with p.at(0, 0, -.05): p.plate(rrect(1.2, .28, .09, rx_, ry_ - cy, seg=5), .1, CREMA2, 0, [ranura, ], seg=1)
         with p.detail(.3): p.box(1.1, .16, .01, NEGRO, rx_, ry_ - cy, -.6, 0); p.box(1.06, .012, .5, GRAFITO, rx_, ry_ - cy - .04, -.4, 0); p.box(1.06, .012, .5, GRAFITO, rx_, ry_ - cy + .04, -.4, 0)
         with p.at(rx_, ry_ - cy - .062, -.052): p.plate(rrect(.3, .07, .03, seg=4), .02, CREMA3, .004, seg=1)              # hueco para el dedo
@@ -279,7 +279,7 @@ def limpia(a):
 
 
 # a qué valor equivale el blanco de cada textura (se guarda la raíz cuadrada: más detalle en lo oscuro) y calidad
-TOPE = dict(maq_hab=(1.5, 82), maq_pan=(.5, 74), mesa_hab=(.6, 88), mesa_pan=(.3, 78), disco_hab=(1., 84), disco_pan=(.3, 74), vidrio_hab=(.5, 84))
+TOPE = dict(maq_hab=(1.5, 91), maq_pan=(.5, 88), mesa_hab=(.45, 95), mesa_pan=(.02, 90), disco_hab=(1.2, 92), disco_pan=(.1, 88), vidrio_hab=(.06, 96))
 
 
 def texturas(dest, solo=()):

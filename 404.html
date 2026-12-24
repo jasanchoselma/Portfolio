@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="description" content="Página no encontrada en jasancho.com, el portfolio de José Antonio Sancho.">
 <meta name="theme-color" content="#0B0E13">
 <meta name="color-scheme" content="dark">
 <title>404 · Esta página no existe · jasancho.com</title>
@@ -21,17 +22,17 @@
   #escena,.foto{position:absolute;inset:0;width:100%;height:100%}
   #escena{opacity:0;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent} .viva #escena{opacity:1}
   /* sin JavaScript o sin WebGL: la misma escena, en foto */
-  .foto{background:url(/vendor/3d/404/foto.webp?v=352efcbf88) 50% 0/cover no-repeat}
-  html[lang=en] .foto{background-image:url(/vendor/3d/404/foto-en.webp?v=352efcbf88)}
+  .foto{background:url(/vendor/3d/404/foto.webp?v=8b87183fba) 50% 0/cover no-repeat}
+  html[lang=en] .foto{background-image:url(/vendor/3d/404/foto-en.webp?v=8b87183fba)}
   .js:not(.fija) .foto{display:none}
 
-  header{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,56px)}
+  header{position:relative;width:100%;max-width:1720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,56px)}
   .host{color:var(--soft);font:500 13px var(--mono);text-decoration:none;padding:6px 0} .host b{color:#fff;font-weight:600} .host:hover{color:#fff}
   #idioma{all:unset;box-sizing:border-box;min-width:46px;padding:10px 13px 13px;text-align:center;cursor:pointer;border-radius:9px;color:#E6E9EE;font:500 12px/1.2 var(--mono);background:linear-gradient(180deg,#34363B,#232428);box-shadow:inset 0 -3px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6)}
   #idioma:hover{color:#fff;background:linear-gradient(180deg,#3E4147,#2A2C31)} #idioma:active{box-shadow:inset 0 -1px 0 #141517,inset 0 1px 0 rgba(255,255,255,.12)} #idioma:focus-visible{outline:2px solid var(--warn);outline-offset:3px}
   html:not(.js) #idioma{display:none}
 
-  main{position:relative;flex:1;display:flex;align-items:center;padding:8px clamp(18px,4vw,56px) 40px;pointer-events:none}
+  main{position:relative;flex:1;width:100%;max-width:1720px;margin:0 auto;display:flex;align-items:center;padding:8px clamp(18px,4vw,56px) 40px;pointer-events:none}
   /* la tarjeta tiene forma de disquete: esquina cortada y dos muescas. Con WebGL la dibuja la escena (cristal que refracta); aquí va su versión ligera */
   .tarjeta{position:relative;isolation:isolate;pointer-events:auto;width:min(404px,100%);padding:26px 26px 38px}
   .tarjeta::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:22px;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%);background:linear-gradient(118deg,transparent 30%,rgba(214,230,255,.045) 43%,transparent 52%),linear-gradient(180deg,rgba(31,34,41,.97),rgba(16,18,22,.97));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
@@ -55,10 +56,10 @@
   .yendo .tarjeta,.yendo header{pointer-events:none} .yendo header{opacity:0;transition:opacity .4s}
 
   /* en vertical la escena va arriba y la tarjeta debajo */
-  @media (max-width:900px) and (orientation:portrait),(max-width:640px){
-    main{align-items:flex-start;justify-content:center;padding-top:clamp(270px,46vh,620px);padding-top:clamp(270px,46svh,620px);padding-bottom:28px} header{position:absolute;left:0;right:0;z-index:1;padding:12px 18px}
-    .tarjeta{width:min(520px,100%);padding:22px 20px 46px} .foto{height:min(56vh,620px);background-image:url(/vendor/3d/404/foto-m.webp?v=352efcbf88);background-position:50% 50%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
-    html[lang=en] .foto{background-image:url(/vendor/3d/404/foto-m-en.webp?v=352efcbf88)}
+  @media (max-width:1100px) and (orientation:portrait),(max-width:640px){
+    main{align-items:flex-start;justify-content:center;padding-top:clamp(270px,46vh,700px);padding-top:clamp(270px,46svh,700px);padding-bottom:28px} header{position:absolute;left:0;right:0;z-index:1;padding:12px 18px}
+    .tarjeta{width:min(520px,100%);padding:22px 20px 46px} .foto{height:min(56vh,760px);background-image:url(/vendor/3d/404/foto-m.webp?v=8b87183fba);background-position:50% 50%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+    html[lang=en] .foto{background-image:url(/vendor/3d/404/foto-m-en.webp?v=8b87183fba)}
   }
   @media (max-height:640px) and (orientation:landscape){ header{padding-block:8px} main{padding-block:0 16px} .tarjeta{padding:18px 20px 44px;width:min(372px,100%)} h1{margin-top:12px;font-size:24px} nav ul{margin-top:12px} nav a{min-height:44px} .intro{display:none} }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
@@ -90,7 +91,7 @@
 </div>
 <script>
 (function(){
-  var de = document.documentElement, $ = function(q){ return document.querySelector(q); }, links = [].slice.call(document.querySelectorAll("nav a")), escena = null, lang = "es";
+  var de = document.documentElement, $ = function(q){ return document.querySelector(q); }, links = [].slice.call(document.querySelectorAll("nav a")), escena = null, ido = false, lang = "es";
   de.classList.add("js");
   try{ lang = localStorage.getItem("lang") || (/^(es|ca|gl|eu)/i.test(navigator.language || "es") ? "es" : "en"); }catch(_){}
   // la ruta pedida: siempre como texto, sin caracteres de control ni de cambio de dirección
@@ -124,10 +125,14 @@
     ["/practicas/wazuh/", -1, "wazuh siem", "Wazuh", "Wazuh", "prácticas", "labs"]
   ];
   function lejos(a, b){ var p = [], i, j, d, t; for(j = 0; j <= b.length; j++) p[j] = j; for(i = 1; i <= a.length; i++){ d = p[0]; p[0] = i; for(j = 1; j <= b.length; j++){ t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = t; } } return p[b.length]; }
-  function parecido(){
-    var mejor = null, nota = .34; ruta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(function(x){ return x.length > 1 && !/^(html?|php|aspx?|www|com|es|en)$/.test(x); }).slice(0, 8).forEach(function(w, i){ w = w.slice(0, 30);
-      SITIOS.forEach(function(s){ s[2].split(" ").forEach(function(a){ var n = lejos(w, a) / Math.max(w.length, a.length); if(a.length < 5 && n > 0) return; n -= i * .02; if(n < nota){ nota = n; mejor = s; } }); }); });      // las palabras cortas, solo si son exactas · entre iguales gana la última, que es la más concreta
-    return mejor;
+  function parecido(){      // de la última palabra a la primera: lo más concreto manda; «index» y «home», solo si no hay nada mejor
+    var P = ruta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(function(x){ return x.length > 1 && !/^(html?|php|aspx?|www|com|es|en)$/.test(x); }).slice(0, 8).reverse(), casa = null;
+    for(var i = 0; i < P.length; i++){
+      var w = P[i].slice(0, 30), mejor = null, nota = .34;
+      SITIOS.forEach(function(s){ s[2].split(" ").forEach(function(a){ var n = lejos(w, a) / Math.max(w.length, a.length); if((a.length < 5 || w.length < 4) && n > 0) return; if(n < nota){ nota = n; mejor = s; } }); });      // las palabras cortas, solo si son exactas
+      if(mejor && mejor[0] !== "/") return mejor; casa = casa || mejor;
+    }
+    return casa;
   }
   var pista = parecido(), k = pista ? pista[1] : -1, central = 2; if(pista && k < 0) k = central;
 
@@ -157,9 +162,9 @@
   // ---- la escena ----
   function fija(){ de.classList.remove("viva","yendo"); de.classList.add("fija"); escena = null; textos(); }
   if(matchMedia("(forced-colors:active)").matches || (navigator.connection && navigator.connection.saveData) || !("DecompressionStream" in window)) return fija();
-  Promise.all([import("/vendor/404.js?v=352efcbf88"), new Promise(function(ok, no){ var s = document.createElement("script"); s.src = "/vendor/gsap.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); })]).then(function(m){
-    return m[0].arranca({ lienzo: $("#escena"), tarjeta: $(".tarjeta"), textos: Object.assign({}, TX[lang]), discos: discos(), ruta: ruta, lineas: traza(), roto: fija,
-      elegido: function(d){ links.forEach(function(a, i){ a.classList.toggle("on", !!d && d.k === i); }); }, llega: function(d, fin){ if(fin) location.href = d.href; else if(/^\/practicas/.test(d.href)){ var l = document.createElement("link"); l.rel = "prefetch"; l.href = d.href; document.head.append(l); } } });
+  import("/vendor/404.js?v=8b87183fba").then(function(m){
+    return m.arranca({ lienzo: $("#escena"), tarjeta: $(".tarjeta"), textos: Object.assign({}, TX[lang]), discos: discos(), ruta: ruta, lineas: traza(), roto: fija,
+      elegido: function(d){ links.forEach(function(a, i){ a.classList.toggle("on", !!d && d.k === i); }); }, llega: function(d, fin){ if(fin){ if(!ido){ ido = true; location.href = d.href; } } else if(/^\/practicas/.test(d.href)){ var l = document.createElement("link"); l.rel = "prefetch"; l.href = d.href; document.head.append(l); } } });
   }).then(function(x){ escena = x; de.classList.add("viva"); textos(); }).catch(function(){ fija(); });
 })();
 </script>
