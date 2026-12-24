@@ -29,6 +29,7 @@ export function monta() {
   const e = estado(), tl = guion(gsap, e); let nivel = forzada && +forzada >= 0 ? +forzada : tactil || estrecho() ? 0 : (navigator.hardwareConcurrency || 4) >= 8 ? 2 : 1, rend, mundo, rev, W = 0, H = 0, cargando = null, antes = 0, dprK = 1, vivo = true, fallos = 0;
 
   const reloj = () => performance.now() / 1000;
+  const boot = document.getElementById("boot"), arrancando = () => !!boot && !boot.classList.contains("off");      // la pantalla de arranque tapa la página: mientras dura no se dibuja nada
   // ---- el director: un solo ScrollTrigger para toda la página. La curva dice en qué momento de la película cae cada punto del scroll
   let paso = r => r, tope = 1, P = [];
   function hitos() {
@@ -61,7 +62,9 @@ export function monta() {
       rend = new T.WebGLRenderer({ canvas: lienzo, antialias: false, alpha: false, powerPreference: "high-performance", stencil: false }); rend.toneMapping = T.NoToneMapping; rend.outputColorSpace = T.LinearSRGBColorSpace; rend.debug.checkShaderErrors = !!forzada; rend.info.autoReset = false;
       lienzo.addEventListener("webglcontextlost", ev => { ev.preventDefault(); caida(); }, { once: true });
       mundo = await crea(T, rend, cal, undefined); if (!vivo) return; rev = revelado(T, rend, cal); rev.zonas.fuera.value = LUZ.fuera; talla(true); mideZonas();
-      mundo.pon(e, 0); await rend.compileAsync(mundo.esc, mundo.cam).catch(() => {}); if (!vivo) return; raiz.classList.add("pc-3d"); antes = 0; despierta(); gsap.to(lleva, { k: 1, duration: ENCIENDE, ease: "sine.inOut" }); if (api.lista) api.lista();
+      mundo.pon(e, 0); await rend.compileAsync(mundo.esc, mundo.cam).catch(() => {}); if (!vivo) return; raiz.classList.add("pc-3d"); const enciende = () => { if (!vivo) return; antes = 0; despierta(); gsap.to(lleva, { k: 1, duration: ENCIENDE, ease: "sine.inOut" }); };
+      if (arrancando()) { dibuja(0); new MutationObserver((x, o) => { if (!arrancando()) { o.disconnect(); enciende(); } }).observe(boot, { attributes: true, attributeFilter: ["class"] }); } else enciende();      // la torre se enciende cuando ya se ve; antes solo se calienta con un fotograma
+      if (api.lista) api.lista();
     })().catch(x => { console.warn("Fondo 3D:", forzada ? x.stack : x.message); caida(); if (api.falla) api.falla(); });
   }
   function tres() { return new Promise((si, no) => { let n = 0; const m = () => window.__3d ? si(window.__3d) : ++n > 400 ? no(Error("three.js no ha cargado")) : setTimeout(m, 50); m(); }); }
@@ -83,7 +86,7 @@ export function monta() {
   // la luz sigue a la portada, pero si la página pasa volando (un enlace del menú, un arrastre largo) se queda baja: nada de destellos
   let yA = scrollY, tA = 0, vel = 0; function luzAhora(t) { const d = Math.min(.25, t - tA) || .016, y = scrollY, v = Math.abs(y - yA) / innerHeight / d; tA = t; yA = y; vel += (v - vel) * (1 - Math.exp(-d * (v > vel ? 30 : 7))); const o = alumbra(P)[0] * (1 - Math.min(1, Math.max(0, (vel - 2.5) / 2.5))); porta += (o - porta) * (1 - Math.exp(-d * 9)); if (Math.abs(o - porta) < .004) porta = o; return o; }
   function tic(t) {
-    if (!rev || document.hidden || raiz.classList.contains("map-full")) { antes = 0; return; }
+    if (!rev || document.hidden || raiz.classList.contains("map-full") || arrancando()) { antes = 0; return; }
     const r = reloj(), corre = r - mueve < 1.6 || lleva.k < 1 || viaje.scrollTrigger.getTween()?.isActive(), quieta = r - ultimo - REPOSO; marcha = quieta > 0 ? Math.max(0, 1 - quieta / 2.5) : Math.min(1, marcha + .04);
     if (r - medida > 3 && r - mueve > .5 && marcha) { medida = r; remide(0); }                      // los textos también cambian solos: entradas, contadores, avisos
     const quiereL = luzAhora(t); if (!quiereL && !porta && Math.abs(lleva.t * lleva.k - pintado) < .004) { if (antes && cifras) anota(t, "apagado"); antes = 0; una = false; return; }      // manda el contenido: la escena se queda como está y no gasta
