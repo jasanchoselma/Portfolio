@@ -44,7 +44,7 @@ export function monta() {
   // ---- los textos que van directamente sobre el fondo: detrás de ellos la escena se queda en penumbra. Se miden al pararse, nunca durante el scroll
   let zonas = [], huella = 0, medida = 0, una = false;                                           // una: hay que dibujar un fotograma aunque esté en reposo
   function mideZonas() {
-    if (raiz.classList.contains("desk-on") || raiz.classList.contains("map-full")) return; const y = scrollY, ancho = innerWidth, G = [], C = [], vistos = new Map(), g = document.createRange();
+    if (raiz.classList.contains("map-full")) return; const y = scrollY, ancho = innerWidth, G = [], C = [], vistos = new Map(), g = document.createRange();
     const tapa = n => { if (!n || n === document.body) return false; if (vistos.has(n)) return vistos.get(n); const s = getComputedStyle(n), c = s.backgroundColor.match(/[\d.]+/g), i = s.backgroundImage, r = c && (c.length < 4 || +c[3] > .82) || i.includes("gradient") && !/rgba|transparent|\/ 0?\./.test(i) || tapa(n.parentElement); vistos.set(n, r); return r; };
     for (const z of document.querySelectorAll("main,body>footer")) for (const w = document.createTreeWalker(z, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, p = n.parentElement; if (!/\S/.test(n.data) || p.closest("script,style,svg,noscript") || tapa(p)) continue; g.selectNodeContents(n); const r = g.getBoundingClientRect(); if (r.width < 4 || r.height < 4 || r.right < 0 || r.left > ancho) continue; C.push([r.left - (p.id === "sev" ? 110 : 12), r.top + y - 12, r.right + 12, r.bottom + y + 12]); }      // #sev crece hacia la izquierda cuando salta un incidente
     C.sort((a, b) => a[1] - b[1]); for (const c of C) { const k = G.findLast(k => c[1] < k[3] + 26 && c[0] < k[2] + 26 && c[2] > k[0] - 26); if (k) { k[0] = Math.min(k[0], c[0]); k[2] = Math.max(k[2], c[2]); k[3] = Math.max(k[3], c[3]); } else G.push(c); }
@@ -83,7 +83,7 @@ export function monta() {
   // la luz sigue a la portada, pero si la página pasa volando (un enlace del menú, un arrastre largo) se queda baja: nada de destellos
   let yA = scrollY, tA = 0, vel = 0; function luzAhora(t) { const d = Math.min(.25, t - tA) || .016, y = scrollY, v = Math.abs(y - yA) / innerHeight / d; tA = t; yA = y; vel += (v - vel) * (1 - Math.exp(-d * (v > vel ? 30 : 7))); const o = alumbra(P)[0] * (1 - Math.min(1, Math.max(0, (vel - 2.5) / 2.5))); porta += (o - porta) * (1 - Math.exp(-d * 9)); if (Math.abs(o - porta) < .004) porta = o; return o; }
   function tic(t) {
-    if (!rev || document.hidden || raiz.classList.contains("desk-on") || raiz.classList.contains("map-full")) { antes = 0; return; }
+    if (!rev || document.hidden || raiz.classList.contains("map-full")) { antes = 0; return; }
     const r = reloj(), corre = r - mueve < 1.6 || lleva.k < 1 || viaje.scrollTrigger.getTween()?.isActive(), quieta = r - ultimo - REPOSO; marcha = quieta > 0 ? Math.max(0, 1 - quieta / 2.5) : Math.min(1, marcha + .04);
     if (r - medida > 3 && r - mueve > .5 && marcha) { medida = r; remide(0); }                      // los textos también cambian solos: entradas, contadores, avisos
     const quiereL = luzAhora(t); if (!quiereL && !porta && Math.abs(lleva.t * lleva.k - pintado) < .004) { if (antes && cifras) anota(t, "apagado"); antes = 0; una = false; return; }      // manda el contenido: la escena se queda como está y no gasta
