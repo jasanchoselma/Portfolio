@@ -22,8 +22,8 @@
   #escena,.foto{position:absolute;inset:0;width:100%;height:100%}
   #escena{opacity:0;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent} .viva #escena{opacity:1}
   /* sin JavaScript o sin WebGL: la misma escena, en foto */
-  .foto{background:url(/vendor/3d/404/foto.webp?v=8b87183fba) 50% 0/cover no-repeat}
-  html[lang=en] .foto{background-image:url(/vendor/3d/404/foto-en.webp?v=8b87183fba)}
+  .foto{background:url(/vendor/3d/404/foto.webp?v=9f41d32f5c) 50% 0/cover no-repeat}
+  html[lang=en] .foto{background-image:url(/vendor/3d/404/foto-en.webp?v=9f41d32f5c)}
   .js:not(.fija) .foto{display:none}
 
   header{position:relative;width:100%;max-width:1720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,56px)}
@@ -58,8 +58,8 @@
   /* en vertical la escena va arriba y la tarjeta debajo */
   @media (max-width:1100px) and (orientation:portrait),(max-width:640px){
     main{align-items:flex-start;justify-content:center;padding-top:clamp(270px,46vh,700px);padding-top:clamp(270px,46svh,700px);padding-bottom:28px} header{position:absolute;left:0;right:0;z-index:1;padding:12px 18px}
-    .tarjeta{width:min(520px,100%);padding:22px 20px 46px} .foto{height:min(56vh,760px);background-image:url(/vendor/3d/404/foto-m.webp?v=8b87183fba);background-position:50% 50%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
-    html[lang=en] .foto{background-image:url(/vendor/3d/404/foto-m-en.webp?v=8b87183fba)}
+    .tarjeta{width:min(520px,100%);padding:22px 20px 46px} .foto{height:min(56vh,760px);background-image:url(/vendor/3d/404/foto-m.webp?v=9f41d32f5c);background-position:50% 50%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+    html[lang=en] .foto{background-image:url(/vendor/3d/404/foto-m-en.webp?v=9f41d32f5c)}
   }
   @media (max-height:640px) and (orientation:landscape){ header{padding-block:8px} main{padding-block:0 16px} .tarjeta{padding:18px 20px 44px;width:min(372px,100%)} h1{margin-top:12px;font-size:24px} nav ul{margin-top:12px} nav a{min-height:44px} .intro{display:none} }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
@@ -80,7 +80,7 @@
       <nav aria-label="Secciones" id="nav"><ul>
         <li><a href="/" data-k="0"><span class="dq" style="--d:#DCD3BD"></span><b>Inicio</b><em>la portada</em></a></li>
         <li><a href="/#proyectos" data-k="1"><span class="dq" style="--d:#7FB0E0"></span><b>Proyectos</b><em>los 6 racks</em></a></li>
-        <li><a href="/practicas/" data-k="2"><span class="dq" style="--d:#4A515B"></span><b>Prácticas</b><em>las 66, una a una</em></a></li>
+        <li><a href="/practicas/" data-k="2"><span class="dq" style="--d:#4A515B"></span><b>Prácticas</b><em>las 65, una a una</em></a></li>
         <li><a href="/#trayectoria" data-k="3"><span class="dq" style="--d:#3E74B0"></span><b>Trayectoria</b><em>estudios y trabajo</em></a></li>
         <li><a href="/#contacto" data-k="4"><span class="dq" style="--d:#E39A34"></span><b>Contacto</b><em>escríbeme</em></a></li>
       </ul></nav>
@@ -100,10 +100,10 @@
 
   var TX = {
     es:{ titulo:"404 · Esta página no existe · jasancho.com", h1:"Esta página no existe", p:"La he buscado en todos los discos y el traceroute acaba en <i>Destination host unreachable</i>. ", raton:"Mete otro disco en el ordenador, o elígelo aquí.", dedo:"Elige otro disco y te llevo.", quiza:"¿Buscabas", nav:"Secciones", intro:"Pulsa <kbd>Intro</kbd> para volver al inicio.", abre:"Abriendo ", boton:["EN","Switch to English","en"],
-      d:[["Inicio","la portada"],["Proyectos","los 6 racks"],["Prácticas","las 66, una a una"],["Trayectoria","estudios y trabajo"],["Contacto","escríbeme"]],
+      d:[["Inicio","la portada"],["Proyectos","los 6 racks"],["Prácticas","las 65, una a una"],["Trayectoria","estudios y trabajo"],["Contacto","escríbeme"]],
       menu:["Archivo","Edición","Disco"], pide:"Mete un disco", lee:"Leyendo el disco…", vamos:"Abriendo", ilegible:"disco ilegible", saltos:["tu navegador","Cloudflare"] },
     en:{ titulo:"404 · This page doesn't exist · jasancho.com", h1:"This page doesn't exist", p:"I looked for it on every disk and the traceroute ends in <i>Destination host unreachable</i>. ", raton:"Put another disk in the computer, or pick one here.", dedo:"Pick another disk and I'll take you there.", quiza:"Were you looking for", nav:"Sections", intro:"Press <kbd>Enter</kbd> to go back home.", abre:"Opening ", boton:["ES","Cambiar a español","es"],
-      d:[["Home","the front page"],["Projects","the 6 racks"],["Labs","all 66, one by one"],["Career","studies and work"],["Contact","write to me"]],
+      d:[["Home","the front page"],["Projects","the 6 racks"],["Labs","all 65, one by one"],["Career","studies and work"],["Contact","write to me"]],
       menu:["File","Edit","Disk"], pide:"Insert a disk", lee:"Reading the disk…", vamos:"Opening", ilegible:"unreadable disk", saltos:["your browser","Cloudflare"] }
   };
 
@@ -162,7 +162,7 @@
   // ---- la escena ----
   function fija(){ de.classList.remove("viva","yendo"); de.classList.add("fija"); escena = null; textos(); }
   if(matchMedia("(forced-colors:active)").matches || (navigator.connection && navigator.connection.saveData) || !("DecompressionStream" in window)) return fija();
-  import("/vendor/404.js?v=8b87183fba").then(function(m){
+  import("/vendor/404.js?v=9f41d32f5c").then(function(m){
     return m.arranca({ lienzo: $("#escena"), tarjeta: $(".tarjeta"), textos: Object.assign({}, TX[lang]), discos: discos(), ruta: ruta, lineas: traza(), roto: fija,
       elegido: function(d){ links.forEach(function(a, i){ a.classList.toggle("on", !!d && d.k === i); }); }, llega: function(d, fin){ if(fin){ if(!ido){ ido = true; location.href = d.href; } } else if(/^\/practicas/.test(d.href)){ var l = document.createElement("link"); l.rel = "prefetch"; l.href = d.href; document.head.append(l); } } });
   }).then(function(x){ escena = x; de.classList.add("viva"); textos(); }).catch(function(){ fija(); });
