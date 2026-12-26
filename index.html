@@ -8,7 +8,7 @@
   |__/
 
   ¿Mirando el código fuente? Buena señal: eres de los míos.
-  Sin frameworks, sin plantillas. HTML, CSS y JavaScript escritos a mano.
+  Sin frameworks y sin cookies: HTML, CSS y JavaScript.
   Si buscas alumno de FCT para sistemas o ciberseguridad:
   jasancho.com/#contacto (formulario, sin correo público)
 -->
@@ -40,7 +40,7 @@
 <link rel="canonical" href="https://jasancho.com/">
 <link rel="author" href="/humans.txt">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315122A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234FE0A6'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="/vendor/lab3d.js?v=66cde9cc8e">
+<link rel="modulepreload" href="/vendor/lab3d.js?v=67b05d6375">
 <link rel="preload" href="/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1853,6 +1853,30 @@ a.port:hover i{transform:translateY(-1px)}
   .sk-map i.on{background:var(--bc);box-shadow:0 0 6px color-mix(in srgb,var(--bc) 55%,transparent);animation:skPop .45s both;animation-delay:calc(var(--k)*22ms)}
   @keyframes skPop{from{transform:scale(.2);opacity:0}}
   #rk-panel .scp-act{flex-wrap:wrap}
+  /* ===================== rack «Otros proyectos» ===================== */
+  .ot-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .ot-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ot-row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:7px;border-radius:13px;background:var(--pozo,#121316);box-shadow:inset 0 1px 3px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.05);transition:box-shadow .2s}
+  .ot-row:hover{box-shadow:inset 0 1px 3px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+  .ot-row:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+  .ot-tv{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#0B0D0C}
+  .ot-tv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 22px rgba(0,0,0,.6);background:linear-gradient(160deg,rgba(255,255,255,.09),transparent 34%)}
+  .ot-tv img{display:block;width:100%;height:100%;object-fit:cover}
+  .ot-tx{display:block;min-width:0} .ot-tx b{display:block;font:600 16px/1.25 var(--sans);color:var(--text)} .ot-tx>span{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--soft);text-wrap:balance}
+  .ot-list.solo .ot-row{grid-template-columns:1fr;gap:0} .ot-list.solo .ot-tx{padding:11px 8px 7px}
+  #pr-panel .ot-list.solo+.scp-chips{margin-top:2px}
+  /* ficha: el monitor de los diagramas, con la imagen principal */
+  #dlg .ot-crt{padding:0;overflow:visible;background-image:none} #dlg .ot-crt .ot-main{display:block;width:100%;height:auto;aspect-ratio:2.3;object-fit:cover;object-position:50% 46%;border-radius:22px}
+  #dlg .ot-crt::after{background:radial-gradient(130% 120% at 30% 0%,rgba(255,255,255,.07),transparent 40%),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.45))}      /* sin líneas de barrido: con el rayado del grabado harían aguas */
+  .ot .pj-grid>*{min-width:0} .ot .pj-dl dd{overflow-wrap:anywhere}
+  .ot+.ot{margin-top:46px;padding-top:40px;border-top:1px solid var(--line)}
+  #dlg .dlg-body .ot-t{font:700 26px/1.15 var(--disp);letter-spacing:-.02em;text-transform:none;color:var(--text);margin:0 0 6px;outline:0}
+  #dlg .dlg-body .ot-k{text-wrap:balance;font-size:17px;color:var(--text);margin:0 0 10px}
+  #dlg .dlg-body .ot-act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0} #dlg .dlg-body .ot-note{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+  .ot-fotos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 26px} .ot-fotos figure{margin:0} .ot-fotos .ancha{grid-column:1/-1}
+  .ot-fotos img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 30px -18px #000} .ot-fotos figcaption{font:400 11.5px/1.5 var(--mono);color:var(--muted);margin-top:8px}
+  .ot-ix{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px} .ot-ix button{font:500 12px var(--mono);color:#2B2A26;border:0;border-radius:7px;padding:9px 13px 11px;cursor:pointer;background:linear-gradient(180deg,#E9E3D2,#CFC6AE);box-shadow:inset 0 -3px 0 #B3A98E,inset 0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(0,0,0,.5)}
+  @media (max-width:700px){ #dlg .ot-crt .ot-main{aspect-ratio:16/9} .ot-fotos{grid-template-columns:1fr;margin-top:26px} .ot .pj-dl{gap:8px 12px;font-size:11.5px} #dlg .dlg-body .ot-act .btn{flex:1 1 100%;text-align:center} }
   @media (min-width:1041px){ #pr-panel .scp-act:has(#pr-doc,.btn-ico,.scp-doc)>.btn.primary{flex:1 1 calc(100% - 70px);justify-content:center} }
   #rk-panel{container-type:inline-size} #rk-panel .scp-act .btn.primary{flex:1 0 100%;justify-content:center} @container (min-width:560px){ #rk-panel .scp-act .btn.primary{flex-basis:auto} }
   @keyframes lqMorph{0%{border-radius:42% 58% 63% 37%/44% 38% 62% 56%}33%{border-radius:63% 37% 41% 59%/58% 61% 39% 42%}66%{border-radius:36% 64% 57% 43%/37% 52% 48% 63%}100%{border-radius:55% 45% 35% 65%/62% 40% 60% 38%}}
@@ -2210,7 +2234,7 @@ a.port:hover i{transform:translateY(-1px)}
         <div class="pt">
           <p class="path">~/proyectos</p>
           <h2 class="title" id="p-title">Proyectos</h2>
-          <p class="lead">Cada rack es un bloque de prácticas del curso, montado desde cero. Abre uno para ver lo más importante, o entra en su página para ver todas las prácticas.</p>
+          <p class="lead">Cada rack es un bloque de prácticas del curso, montado desde cero, salvo el último, que guarda mis proyectos personales. Abre uno para ver lo más importante, o entra en su página para ver todas las prácticas.</p>
         </div>
         <div class="filters" role="group" aria-label="Filtrar proyectos" id="filters"></div>
       </div>
@@ -2379,9 +2403,9 @@ a.port:hover i{transform:translateY(-1px)}
         <span class="rl-holo" aria-hidden="true"><b>ASIR</b><small>2025·27</small></span>
         <div class="rl-head"><b>jasancho.com</b><span>MODEL JS-ASIR · 2027</span></div>
         <p class="rl-designed">Designed by José Antonio in Valencia.</p>
-        <p class="ft-made">HTML, CSS y JS a mano · three.js, GSAP y Lenis autoalojados · <a href="https://github.com/jasanchoselma/Portfolio" target="_blank" rel="noopener">código en GitHub</a></p>
+        <p class="ft-made">HTML, CSS y JavaScript · three.js, GSAP y Lenis autoalojados · <a href="https://github.com/jasanchoselma/Portfolio" target="_blank" rel="noopener">código en GitHub</a></p>
         <div class="rl-foot"><span class="rl-bar" aria-hidden="true"></span><span class="rl-sn">S/N <b id="ft-sn">JASS-2026</b></span><span class="rl-upd"><span id="ft-upd-l">última actualización</span> <b id="ft-upd">—</b></span></div>
-        <div class="rl-legal"><p class="rl-copy">© 2026 José Antonio Sancho Selma</p><span class="rl-marks" aria-hidden="true"><i class="m-bin"></i><i class="m-hand">100% hecho a mano</i></span></div>
+        <div class="rl-legal"><p class="rl-copy">© 2026 José Antonio Sancho Selma</p><span class="rl-marks" aria-hidden="true"><i class="m-bin"></i><i class="m-hand">Sin frameworks · sin cookies</i></span></div>
       </div>
     </div>
   </div>
@@ -2411,7 +2435,7 @@ a.port:hover i{transform:translateY(-1px)}
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
-<script type="module" src="/vendor/lab3d.js?v=66cde9cc8e"></script>
+<script type="module" src="/vendor/lab3d.js?v=67b05d6375"></script>
 <script type="module" src="/vendor/cristal.js?v=b22d7a2c24"></script>
 <script type="module" src="/vendor/pc.js?v=49cb68d535"></script>
 <script>if(location.hash.length>1&&location.hash!=="#inicio") document.documentElement.classList.add("hash-wait");
@@ -2502,7 +2526,43 @@ const PROJECTS_EN = {
     learned:"The jump from detecting to responding: chaining separate pieces into a flow that acts in seconds, without waiting for someone to read the email.",
     flow:[["Agents","Linux · Windows"],["wazuh","Wazuh · rules"],["Response","block · quarantine"]] }
 };
-const CAT_EN = {Seguridad:"security",Docker:"docker",Sistemas:"systems",Redes:"networking",Cloud:"cloud",Todos:"all"};
+/* =================== otros proyectos: los míos, fuera del curso ===================
+   Van en su propio rack y no cuentan como bloque ni como práctica: PROJECTS se queda con los seis del curso.
+   Para añadir uno, se copia una entrada y se cambian sus textos (es / en). No hay que tocar nada más:
+   · las imágenes van en vendor/otros/ por duplicado: nombre.webp (1600 px de ancho) y nombre-m.webp (800 px). La primera es la principal; las que llevan ancha:1 ocupan todo el ancho.
+   · links: el primero es el botón principal. note, learned, how y cmd se pueden quitar si no hacen falta.
+   · al acabar: python3 tools/rehash.py, porque la huella de este script está en _headers (y los dos archivos van en el mismo commit). */
+const OTROS = [
+  { id:"tenebrario", name:"Tenebrario", since:2026,
+    short:{ es:"La saga Darkest Dungeon en 3D, dirigida por mí", en:"The Darkest Dungeon saga in 3D, directed by me" },
+    text:{ es:"Una web de aficionado con cinco salas en 3D dibujadas como grabados, una película de entrada y veinte personajes de diseño propio. Yo puse la idea, el estilo y cada decisión, y di el visto bueno antes de publicar.",
+           en:"A fan site with five 3D rooms drawn like engravings, an opening film and twenty characters of original design. The idea, the style and every decision were mine, and nothing was published without my approval." },
+    links:[ { es:["Entrar en Tenebrario","https://tenebrario.jasancho.com/"], en:["Enter Tenebrario","https://tenebrario.jasancho.com/en/"] },
+            { es:["Cómo se hizo","https://tenebrario.jasancho.com/como-se-hizo/"], en:["How it was made","https://tenebrario.jasancho.com/en/como-se-hizo/"] } ],
+    note:{ es:"Web no oficial, sin relación con Red Hook Studios.", en:"Unofficial site, not affiliated with Red Hook Studios." },
+    stack:["Astro","TypeScript","Three.js","Cloudflare Pages","Blender","Python"],
+    img:[
+      { f:"tenebrario-nave.webp", w:1600, h:900, es:["La Nave","Un candelabro encendido proyecta cuatro sombras en los muros de una sala inundada."], en:["The Nave","A lit candelabrum casts four shadows on the walls of a flooded hall."] },
+      { f:"tenebrario-cisterna.webp", w:1600, h:900, es:["La Cisterna","Pasillo inundado con frascos de tinta de colores a los lados."], en:["The Cistern","A flooded corridor lined with bottles of coloured ink."] },
+      { f:"tenebrario-scriptorium.webp", w:1600, h:900, es:["El Scriptorium","Libro abierto del que se levanta un candelabro de papel."], en:["The Scriptorium","An open book with a paper candelabrum rising from its pages."] },
+      { f:"tenebrario-personajes.webp", w:1920, h:540, ancha:1, es:["Veinte personajes de diseño propio","Los veinte personajes de Tenebrario en fila sobre el agua."], en:["Twenty characters of original design","The twenty Tenebrario characters standing in a row on the water."] } ],
+    how:{ es:["Web estática en Cloudflare Pages: sin servidor propio, base de datos, formularios ni claves en el código.",
+              "Dos ramas: «main» sale en una dirección de pruebas que pide a los buscadores que no la enseñen; «produccion» es la pública y solo recibe lo que yo apruebo.",
+              "Cabeceras de seguridad: política de contenido con la huella de cada script, HSTS, X-Frame-Options y Permissions-Policy. X-Version dice qué versión está en línea.",
+              "Funciona con ratón, teclado o dedo, y también sin 3D, sin JavaScript o con menos movimiento. Pasa sin fallos las pruebas automáticas de accesibilidad (axe)."],
+          en:["Static site on Cloudflare Pages: no server of its own, no database, no forms and no keys in the code.",
+              "Two branches: “main” goes to a test address that asks search engines not to list it; “produccion” is the public one and only gets what I approve.",
+              "Security headers: a content policy with the hash of every script, HSTS, X-Frame-Options and Permissions-Policy. X-Version tells which version is live.",
+              "Works with mouse, keyboard or touch, and also without 3D, without JavaScript or with reduced motion. It passes the automated accessibility tests (axe) with no failures."] },
+    cmd:["curl -sI https://tenebrario.jasancho.com"],
+    plate:{ es:[["dominio","tenebrario.jasancho.com"],["tipo","web estática"],["alojamiento","Cloudflare Pages"],["idiomas","español · inglés"],["código","privado"]],
+            en:[["domain","tenebrario.jasancho.com"],["type","static site"],["hosting","Cloudflare Pages"],["languages","Spanish · English"],["code","private"]] } }
+];
+const RACK_OTROS = { id:"otros", host:"otros", otros:true, title:"Otros proyectos", short:"Proyectos personales, al margen del curso", cats:["Personales"], area:"Personal", status:"ok", stack:[...new Set(OTROS.flatMap(o=>o.stack))] };
+PROJECTS_EN.otros = { host:"other", title:"Other projects", short:"Personal projects, apart from the course", area:"Personal" };
+/* lo que se ve en la sección Proyectos: los seis bloques y, si hay algo que enseñar, el rack de los personales */
+const RACKS = OTROS.length ? [...PROJECTS, RACK_OTROS] : PROJECTS;
+const CAT_EN = {Personales:"personal",Seguridad:"security",Docker:"docker",Sistemas:"systems",Redes:"networking",Cloud:"cloud",Todos:"all"};
 
 /* mapa de la portada: máquinas de cada zona [tipo, nombre, papel] y tecla de cada práctica (logo del sprite o texto).
    Solo zonas y papeles: nada de direcciones ni usuarios. Lo pintan tools/hero_map.js (3D) y el SVG de reserva */
@@ -2585,7 +2645,7 @@ const STATIC = [
  ["#map-cap b","soc · laboratorio · simulación","soc · lab · simulated"],["#kl-ev","eventos/min","events/min"],["#kl-bl","ataques bloqueados","attacks blocked"],["#kl-up","disponibilidad","availability"],["#kl-mt","MTTR medio","mean MTTR"],
  [".map-foot .lg",'<span><i style="background:var(--ok)"></i>activo</span><span><i style="background:var(--warn)"></i>en curso</span><span><i style="background:var(--alert)"></i>incidente</span>','<span><i style="background:var(--ok)"></i>up</span><span><i style="background:var(--warn)"></i>in progress</span><span><i style="background:var(--alert)"></i>incident</span>',1],
  ["#proyectos .path","~/proyectos","~/projects"],["#p-title","Proyectos","Projects"],
- ["#proyectos .lead","Cada rack es un bloque de prácticas del curso, montado desde cero. Abre uno para ver lo más importante, o entra en su página para ver todas las prácticas.","Each rack is one block of practicals from the course, built from scratch. Open one to see the highlights, or go to its page to see every practical."],
+ ["#proyectos .lead","Cada rack es un bloque de prácticas del curso, montado desde cero, salvo el último, que guarda mis proyectos personales. Abre uno para ver lo más importante, o entra en su página para ver todas las prácticas.","Each rack is one block of practicals from the course, built from scratch, except the last one, which holds my personal projects. Open one to see the highlights, or go to its page to see every practical."],
  [".svc-head","<span>Servicio</span><span>Stack</span><span>Área</span><span>Estado</span>","<span>Service</span><span>Stack</span><span>Area</span><span>Status</span>",1],
  ['nav.main a[href="#auditoria"]',"Auditoría","Audit"],["#auditoria .path","~/auditoria","~/audit"],["#a-title","Auditoría de esta web","Auditing this site"],
  ["#auditoria .lead","Detalles que no se ven a simple vista, pero que cualquier técnico revisaría. Cada uno tiene su porqué.","Details you don't notice at first glance but any engineer would check. Each one has a reason."],
@@ -2611,8 +2671,8 @@ const STATIC = [
   '<li class="next"><time>mar – jul 2027</time><strong>Formación en empresa (FCT)</strong><span>Buscando empresa de sistemas o ciberseguridad</span></li><li class="now"><time>2025 – 2027</time><strong>CFGS Administración de Sistemas Informáticos en Red</strong><span>CEP Sorolla, Valencia</span></li><li><time>LinkedIn</time><strong>Certificaciones</strong><span>Están todas en mi perfil de LinkedIn, siempre al día.</span></li><li><time>jun – sep 2025</time><strong>Atención al cliente</strong><span>Consum Cooperativa Valenciana</span></li><li><time>2022 – 2024</time><strong>Bachillerato de Ciencias de la Salud</strong><span>Maristas Valencia</span></li><li><time>2022 – 2023</time><strong>Profesor particular</strong><span>Matemáticas, física, química y biología</span></li>',
   '<li class="next"><time>Mar – Jul 2027</time><strong>Work placement (FCT internship)</strong><span>Looking for a systems or cybersecurity company</span></li><li class="now"><time>2025 – 2027</time><strong>Higher VET Diploma in Network Systems Administration (ASIR)</strong><span>CEP Sorolla, Valencia</span></li><li><time>LinkedIn</time><strong>Certifications</strong><span>They’re all on my LinkedIn profile, always up to date.</span></li><li><time>Jun – Sep 2025</time><strong>Customer service</strong><span>Consum Cooperativa Valenciana</span></li><li><time>2022 – 2024</time><strong>High school diploma, Health Sciences</strong><span>Maristas Valencia</span></li><li><time>2022 – 2023</time><strong>Private tutor</strong><span>Maths, physics, chemistry and biology</span></li>',1],
  ["#contacto .path","~/contacto","~/contact"],["#c-title","¿Hablamos?","Let's talk"],
- ["footer .ft-made",'HTML, CSS y JS a mano · three.js, GSAP y Lenis autoalojados · <a href="https://github.com/jasanchoselma/Portfolio" target="_blank" rel="noopener">código en GitHub</a>','Hand-written HTML, CSS and JS · self-hosted three.js, GSAP and Lenis · <a href="https://github.com/jasanchoselma/Portfolio" target="_blank" rel="noopener">source on GitHub</a>',1],
- [".rear-sw span","arriba","top"],[".m-hand","100% hecho a mano","100% handmade"],
+ ["footer .ft-made",'HTML, CSS y JavaScript · three.js, GSAP y Lenis autoalojados · <a href="https://github.com/jasanchoselma/Portfolio" target="_blank" rel="noopener">código en GitHub</a>','HTML, CSS and JavaScript · self-hosted three.js, GSAP and Lenis · <a href="https://github.com/jasanchoselma/Portfolio" target="_blank" rel="noopener">source on GitHub</a>',1],
+ [".rear-sw span","arriba","top"],[".m-hand","Sin frameworks · sin cookies","No frameworks · no cookies"],
  ["#dlg-close","Cerrar","Close"],["#hello-x","Cerrar","Close"],["#hello code","conexión entrante","incoming connection"]
 ];
 
@@ -2626,7 +2686,7 @@ const NS = "http://www.w3.org/2000/svg";
 const el = (n,a={},p) => { const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; };
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const P = id => PROJECTS.find(p=>p.id===id);
+const P = id => RACKS.find(p=>p.id===id);
 const pill = s => s==="ok" ? `<span class="pill ok">${t("active")}</span>` : `<span class="pill wip">${t("wip")}</span>`;
 const C = {panel:"#1C1E23",line:"#424751",text:"#F0F0F3",muted:"#A2A7AD",dim:"#737880",vio:"#52A5FF",ok:"#4FE0A6",warn:"#FFC56B",alert:"#FF5C7A"};
 function toast(html){ const tt=$("#toast"); tt.innerHTML=html; tt.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>tt.classList.remove("show"),2400); }
@@ -2640,7 +2700,7 @@ if(EMPRESA){ $("#hello").classList.add("show"); $("#hello-x").onclick=()=>$("#he
 
 /* =================== consola =================== */
 console.log("%c jasancho@soc ","background:#52A5FF;color:#0D0E10;font:700 14px monospace;padding:4px 8px;border-radius:4px");
-console.log("%c¿Abriendo las DevTools? Me caes bien. / Opening DevTools? I like you already.\nSin frameworks: HTML, CSS y JS escrito a mano. Pulsa ` para abrir la terminal.\nCódigo: https://github.com/jasanchoselma/Portfolio\nFCT / internship: "+CONTACT,"color:#D4D4DE;font:12px/1.6 monospace");
+console.log("%c¿Abriendo las DevTools? Me caes bien. / Opening DevTools? I like you already.\nSin frameworks y sin cookies: HTML, CSS y JavaScript. Pulsa ` para abrir la terminal.\nCódigo: https://github.com/jasanchoselma/Portfolio\nFCT / internship: "+CONTACT,"color:#D4D4DE;font:12px/1.6 monospace");
 
 /* =================== arranque =================== */
 (function boot(){
@@ -2826,7 +2886,7 @@ const SYSLOG=[];
 
 /* =================== lista de proyectos =================== */
 const svcEl=$("#services"), fEl=$("#filters");
-const cats=["Todos",...new Set(PROJECTS.flatMap(p=>p.cats))];
+const cats=["Todos",...new Set(RACKS.flatMap(p=>p.cats))];
 let curCat="Todos";
 function renderFilters(){
   fEl.innerHTML="";
@@ -2983,8 +3043,8 @@ const AUDIT=[
    en:["Automatically bilingual","Detects your browser language, remembers your choice and can be forced with ?lang=es."]},
  {tag:"a11y", live:"a11y", es:["Accesible","Se recorre entera con el teclado, respeta la opción de «reducir movimiento» del sistema y mantiene buen contraste."],
    en:["Accessible","Fully keyboard-navigable, honours the system's “reduce motion” setting and keeps good contrast throughout."]},
- {tag:"privacy", es:["0 cookies, 0 rastreadores, 0 frameworks","HTML, CSS y JavaScript escritos a mano. Las tipografías y las librerías (three.js para el 3D, GSAP y Lenis) se sirven desde este mismo dominio: ninguna petición a Google ni a CDNs. Las únicas peticiones externas son a la API de GitHub (donde vive el código) para mostrar el último cambio, a mi propio Worker y a la analítica sin cookies de Cloudflare."],
-   en:["0 cookies, 0 trackers, 0 frameworks","Hand-written HTML, CSS and JavaScript. Fonts and libraries (three.js for 3D, GSAP and Lenis) are served from this same domain: no requests to Google or CDNs. The only external requests go to the GitHub API (where the code lives) to show the last change, to my own Worker and to Cloudflare's cookieless analytics."]},
+ {tag:"privacy", es:["0 cookies, 0 rastreadores, 0 frameworks","Solo HTML, CSS y JavaScript. Las tipografías y las librerías (three.js para el 3D, GSAP y Lenis) se sirven desde este mismo dominio: ninguna petición a Google ni a CDNs. Las únicas peticiones externas son a la API de GitHub (donde vive el código) para mostrar el último cambio, a mi propio Worker y a la analítica sin cookies de Cloudflare."],
+   en:["0 cookies, 0 trackers, 0 frameworks","Just HTML, CSS and JavaScript. Fonts and libraries (three.js for 3D, GSAP and Lenis) are served from this same domain: no requests to Google or CDNs. The only external requests go to the GitHub API (where the code lives) to show the last change, to my own Worker and to Cloudflare's cookieless analytics."]},
  {tag:"F12", es:["Mensajes para curiosos","Abre las herramientas de desarrollador (F12) o el código fuente: hay un saludo esperándote."],
    en:["Messages for the curious","Open the developer tools (F12) or view the source: there's a greeting waiting for you."]}
 ];
@@ -3195,9 +3255,9 @@ const ICONS={
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
 };
 /* logotipos oficiales a color y dibujos propios (d-…): sprite externo /vendor/logos.svg */
-const LOGO_V="8ab8ea267b", LOGOSET=new Set(["amazonec2", "apache", "aws", "carbonio", "clonezilla", "cloudflare", "cloudflarepages", "consum", "d-acceso", "d-cabeceras", "d-candado", "d-empresa", "d-f12", "d-idiomas", "d-pizarra", "d-robot", "d-securitytxt", "d-sincookies", "d-terminal", "d-triste", "dbeaver", "debian", "docker", "dovecot", "ejabberd", "ffmpeg", "filezilla", "github", "glpi", "icecast", "kopia", "letsencrypt", "linkedin", "linux", "mailcow", "mariadb", "maristas", "microsoft", "minio", "moodle", "mysql", "nextcloud", "nginx", "nginxproxymanager", "nmap", "odoo", "onlyoffice", "openssl", "openvpn", "owasp", "pfsense", "pgadmin", "php", "postfix", "postgresql", "samba", "snort", "sorolla", "squid", "suricata", "teleport", "ubuntu", "vaultwarden", "virustotal", "wazuh", "windows", "wireguard", "wordpress", "xmpp", "yara"]);
+const LOGO_V="b98f11fb52", LOGOSET=new Set(["amazonec2", "apache", "aws", "carbonio", "clonezilla", "cloudflare", "cloudflarepages", "consum", "d-acceso", "d-cabeceras", "d-candado", "d-empresa", "d-f12", "d-disquete", "d-idiomas", "d-pizarra", "d-robot", "d-securitytxt", "d-sincookies", "d-terminal", "d-triste", "dbeaver", "debian", "docker", "dovecot", "ejabberd", "ffmpeg", "filezilla", "github", "glpi", "icecast", "kopia", "letsencrypt", "linkedin", "linux", "mailcow", "mariadb", "maristas", "microsoft", "minio", "moodle", "mysql", "nextcloud", "nginx", "nginxproxymanager", "nmap", "odoo", "onlyoffice", "openssl", "openvpn", "owasp", "pfsense", "pgadmin", "php", "postfix", "postgresql", "samba", "snort", "sorolla", "squid", "suricata", "teleport", "ubuntu", "vaultwarden", "virustotal", "wazuh", "windows", "wireguard", "wordpress", "xmpp", "yara"]);
 const LOGO=(n,cls="")=>`<svg class="ico logo${cls?" "+cls:""}" aria-hidden="true"><use href="/vendor/logos.svg?v=${LOGO_V}#${n}"/></svg>`;
-const PLOGO={sri:"ubuntu",samba:"samba",docker:"docker",aws:"aws",pfsense:"pfsense",wazuh:"wazuh"};
+const PLOGO={otros:"d-disquete",sri:"ubuntu",samba:"samba",docker:"docker",aws:"aws",pfsense:"pfsense",wazuh:"wazuh"};
 const ICON=n=>LOGOSET.has(n)?LOGO(n):`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const tx=o=>typeof o==="string"?o:o[LANG];
 
@@ -3254,12 +3314,49 @@ function flowSVG(flow,dir,label){
 }
 
 /* ---- ficha de proyecto (expediente) ---- */
+/* ---- rack «Otros proyectos»: lista del panel y fichas, todo sale de OTROS ---- */
+const otImg=(m,cls="",mini=false)=>{ const f="/vendor/otros/"+m.f, k=f.replace(/\.webp$/,"-m.webp"), [,alt]=m[LANG];
+  return `<img${cls?` class="${cls}"`:""} src="${mini?k:f}"${mini?"":` srcset="${k} ${m.ancha?960:800}w, ${f} ${m.w}w" sizes="${m.ancha?"(max-width:1060px) 92vw, 1000px":cls==="ot-main"?"(max-width:1060px) 88vw, 960px":"(max-width:700px) 88vw, 480px"}"`} width="${m.w}" height="${m.h}" alt="${esc(alt)}" loading="lazy" decoding="async">`; };
+const otN=()=>{ const n=OTROS.length; return LANG==="en"?`${n} personal project${n>1?"s":""}`:n>1?`${n} proyectos personales`:"1 proyecto personal"; };
+const otGo=(o,cls,k=0)=>{ const [tt,u]=o.links[k][LANG]; return `<a class="${cls}" href="${u}" target="_blank" rel="noopener">${esc(tt)} <span aria-hidden="true">↗</span><span class="ot-sr"> ${LANG==="en"?"(opens in a new tab)":"(se abre en otra pestaña)"}</span></a>`; };
+const otList=()=>`<ul class="ot-list${OTROS.length===1?" solo":""}">${OTROS.map(o=>`<li><button type="button" class="ot-row" data-ot="${o.id}"><span class="ot-tv">${otImg(o.img[0],"",true)}</span><span class="ot-tx"><b>${esc(o.name)}</b><span>${esc(o.short[LANG])}.</span></span></button></li>`).join("")}</ul>${OTROS.length===1?`<div class="scp-chips">${OTROS[0].stack.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}`;
+const otMD=o=>{ const en=LANG==="en"; return `# ${o.name}\n${o.short[LANG]}.\n\n${o.text[LANG]}\n${o.how?`\n## ${en?"How it is set up":"Cómo está montado"}\n${o.how[LANG].map(x=>"- "+x).join("\n")}\n`:""}\n## ${en?"Technologies":"Tecnologías"}\n${o.stack.join(" · ")}\n\n${o.links.map(l=>`${l[LANG][0]}: ${l[LANG][1]}`).join("\n")}${o.note?`\n\n${o.note[LANG]}`:""}`; };
+function otBody(){ const en=LANG==="en", I=OTROS.length;
+  return (I>1?`<nav class="ot-ix" aria-label="${en?"Projects in this rack":"Proyectos de este rack"}">${OTROS.map(o=>`<button type="button" data-ot="${o.id}">${esc(o.name)}</button>`).join("")}</nav>`:"")+OTROS.map(o=>{ const [m,...r]=o.img;
+    return `<article class="ot" id="ot-${o.id}" aria-labelledby="ot-t-${o.id}">
+    <figure class="diagram pj-diagram ot-crt">${otImg(m,"ot-main")}</figure>
+    <div class="pj-grid">
+      <div class="pj-main">
+        <section style="--s:0"><h4 class="ot-t" id="ot-t-${o.id}" tabindex="-1">${esc(o.name)}</h4><p class="ot-k">${esc(o.short[LANG])}.</p><p>${esc(o.text[LANG])}</p>
+          <p class="ot-act">${o.links.map((l,k)=>otGo(o,k?"btn":"btn primary",k)).join("")}</p>${o.note?`<p class="ot-note">${esc(o.note[LANG])}</p>`:""}</section>
+        ${o.how?`<section style="--s:1"><h4>// ${en?"how it is set up":"cómo está montado"}</h4><ol class="pj-steps">${o.how[LANG].map((x,k)=>`<li style="--d:${k}"><span class="n">${String(k+1).padStart(2,"0")}</span><p>${esc(x)}</p></li>`).join("")}</ol></section>`:""}
+      </div>
+      <aside class="pj-side">
+        <div class="pj-card pj-plate"><h4>${en?"SPEC SHEET":"FICHA TÉCNICA"}<span>MODEL ${esc(o.id.toUpperCase())}</span></h4><dl class="pj-dl">${o.plate[LANG].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}<dt>${en?"status":"estado"}</dt><dd><span class="pill ok">${en?"online":"en línea"}</span></dd></dl></div>
+        <div class="pj-card pj-keys"><h4>${t("tech")}</h4><div class="tags">${o.stack.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
+        ${o.learned?`<div class="pj-card pj-quote"><h4>${t("learned")}</h4><p>${esc(o.learned[LANG])}</p></div>`:""}
+        ${o.cmd?`<div class="pj-term"><div class="pj-term-bar"><span>${en?"check it yourself":"compruébalo tú"}</span><button type="button" class="pj-copy" data-cmd="${esc(o.cmd.join("\n"))}">${ICON("copy")}<span>${en?"copy":"copiar"}</span></button></div><pre>${o.cmd.map(c=>`<span class="pp">$</span> ${esc(c)}`).join("\n")}</pre></div>`:""}
+      </aside>
+    </div>
+    ${r.length?`<div class="ot-fotos">${r.map(x=>`<figure${x.ancha?' class="ancha"':""}>${otImg(x)}<figcaption>${esc(x[LANG][0])}</figcaption></figure>`).join("")}</div>`:""}
+  </article>`; }).join(""); }
+function otWire(){ const b=$("#dlg-body");
+  b.querySelectorAll(".pj-copy").forEach(cp=>cp.onclick=async()=>{ const en=LANG==="en"; try{ await navigator.clipboard.writeText(cp.dataset.cmd); cp.querySelector("span").textContent=en?"copied":"copiado"; }catch(e){ cp.querySelector("span").textContent=en?"select and copy":"selecciona y copia"; } });
+  b.querySelectorAll("[data-ot]").forEach(x=>x.onclick=()=>otIr(x.dataset.ot)); }
+/* con varios proyectos, la ficha se coloca en el que se ha pulsado; con uno solo se abre por arriba */
+function otIr(id){ const n=$("#ot-"+id); if(!n||OTROS.length<2) return; n.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"}); $("#ot-t-"+id).focus({preventScroll:true}); }
+function openOtro(id){ openProject(P("otros")); if(OTROS.length>1&&OTROS[0].id!==id){ let k=0; const w=()=>dlg.open&&$("#ot-"+id)?setTimeout(()=>otIr(id),420):k++<30&&setTimeout(w,100); w(); } }
 function fillProject(p){
   dlg.classList.remove("stkd"); if(typeof curStk!=="undefined") curStk=null;
-  const lp=L(p), i=PROJECTS.indexOf(p), prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length], en=LANG==="en";
+  const lp=L(p), i=RACKS.indexOf(p), prev=RACKS[(i-1+RACKS.length)%RACKS.length], next=RACKS[(i+1)%RACKS.length], en=LANG==="en";
   $("#dlg-path").textContent=t("projPath")+p.id+".md"; document.querySelector("#dlg .dlg-head").dataset.file=p.id+".md";
-  $("#dlg-status").innerHTML=pill(p.status)+`<span class="dmeta">${esc(p.host)} · ${PIP[p.id]} · ${esc(tx(PZONE[p.id]))}</span>`;
+  $("#dlg-status").innerHTML=pill(p.status)+`<span class="dmeta">${p.otros?esc(otN()):`${esc(p.host)} · ${PIP[p.id]} · ${esc(tx(PZONE[p.id]))}`}</span>`;
   $("#dlg-title").textContent=lp.title; { const ic=$("#dlg-ico"); if(ic){ ic.innerHTML=ICON(PLOGO[p.id]||AU_ICON_P[p.area]||"server"); ic.style.setProperty("--c",prColor(p)); $("#dlg").style.setProperty("--dc",prColor(p)); } }
+  const nav=`<nav class="pj-nav" aria-label="${en?"The other racks":"Los demás racks"}">
+      <button type="button" data-go="${prev.id}"><small>← ${en?"previous":"anterior"}</small>${esc(L(prev).title)}</button>
+      <button type="button" data-go="${next.id}"><small>${en?"next":"siguiente"} →</small>${esc(L(next).title)}</button>
+    </nav>`;
+  if(p.otros){ $("#dlg-body").innerHTML=otBody()+nav; otWire(); $("#dlg-body").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>swapProject(P(b.dataset.go))); return; }
   const cmds=(PCMD[p.id]||[]).map(c=>`<span class="pp">$</span> ${esc(c)}`).join("\n");
   $("#dlg-body").innerHTML=`<div class="diagram pj-diagram" id="dg"></div>
     <div class="pj-grid">
@@ -3276,10 +3373,7 @@ function fillProject(p){
         <div class="pj-card pj-keys"><h4>${t("tech")}</h4><div class="tags">${p.stack.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
       </aside>
     </div>
-    <nav class="pj-nav" aria-label="${en?"Other projects":"Otros proyectos"}">
-      <button type="button" data-go="${prev.id}"><small>← ${en?"previous":"anterior"}</small>${esc(L(prev).title)}</button>
-      <button type="button" data-go="${next.id}"><small>${en?"next":"siguiente"} →</small>${esc(L(next).title)}</button>
-    </nav>`;
+    ${nav}`;
   $("#dg").appendChild(flowSVG(lp.flow,p.dir,t("archPrefix")+lp.flow.map(f=>f[0]).join(", ")));
   const cp=$("#dlg-body .pj-copy");
   cp.onclick=async()=>{ try{ await navigator.clipboard.writeText((PCMD[p.id]||[]).join("\n")); cp.querySelector("span").textContent=en?"copied":"copiado"; }catch(e){ cp.querySelector("span").textContent=en?"select and copy":"selecciona y copia"; } };
@@ -3301,8 +3395,8 @@ function vtOpen(p,card){ vtPair(card,true); dlg.classList.add("vt");
   const tr=document.startViewTransition(()=>{ vtPair(card,false); showDlg(p,null); vtDlg(true); });
   tr.finished.finally(()=>{ vtDlg(false); dlg.classList.remove("vt"); }); }
 function openProject(p){
-  if(dlg.open){ swapProject(p); const L=window.LAB; if(dlgFocus&&L&&L.pr) L.pr.focus(PROJECTS.indexOf(p)); return; }
-  if(prStageOn()){ const L=window.LAB, i=PROJECTS.indexOf(p); dlgFocus=true; L.pr.focus(i); if(window.prShow) window.prShow(i,false);
+  if(dlg.open){ swapProject(p); const L=window.LAB; if(dlgFocus&&L&&L.pr) L.pr.focus(RACKS.indexOf(p)); return; }
+  if(prStageOn()){ const L=window.LAB, i=RACKS.indexOf(p); dlgFocus=true; L.pr.focus(i); if(window.prShow) window.prShow(i,false);
     setTimeout(()=>{ const card=VT&&vtCard(); if(card){ vtOpen(p,card); return; }
       const o=L.pr.screenOf(i); showDlg(p,o&&{x:o.x-(innerWidth-Math.min(1060,innerWidth-32))/2,y:o.y-24}); },VT?650:950); return; }
   const card=VT&&vtCard(); if(card){ vtOpen(p,card); return; }
@@ -3310,14 +3404,14 @@ function openProject(p){
 }
 function closeDlg(){ if(!dlg.open||dlg.classList.contains("closing")) return;
   const card=VT&&!dlg.classList.contains("zoom")&&curProj&&$("#pr-panel")&&vtCard();
-  if(card&&PROJECTS.indexOf(curProj)===prSel){ vtDlg(true); dlg.classList.add("vt");
+  if(card&&RACKS.indexOf(curProj)===prSel){ vtDlg(true); dlg.classList.add("vt");
     const tr=document.startViewTransition(()=>{ vtDlg(false); dlg.close(); vtPair(card,true); });
     tr.finished.finally(()=>{ vtPair(card,false); dlg.classList.remove("vt"); }); return; }
   if(!dlg.classList.contains("zoom")){ dlg.close(); return; }
   dlg.classList.add("closing"); setTimeout(()=>{ dlg.classList.remove("closing"); dlg.close(); },340); }
-dlg.addEventListener("keydown",e=>{ if(!curProj) return; const i=PROJECTS.indexOf(curProj);
-  if(e.key==="ArrowRight"){ e.preventDefault(); swapProject(PROJECTS[(i+1)%PROJECTS.length]); }
-  if(e.key==="ArrowLeft"){ e.preventDefault(); swapProject(PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length]); } });
+dlg.addEventListener("keydown",e=>{ if(!curProj) return; const i=RACKS.indexOf(curProj);
+  if(e.key==="ArrowRight"){ e.preventDefault(); swapProject(RACKS[(i+1)%RACKS.length]); }
+  if(e.key==="ArrowLeft"){ e.preventDefault(); swapProject(RACKS[(i-1+RACKS.length)%RACKS.length]); } });
 
 /* ---- despliegue: recorrido, cascada de tiempos, zona DNS ---- */
 const navT=()=>performance.getEntriesByType("navigation")[0];
@@ -3588,7 +3682,7 @@ function rkShow(i,force){
 
 /* =================== v7 · capa visual =================== */
 const FINE = matchMedia("(pointer:fine)").matches;
-const AREA_C = {Seguridad:"#FF5C7A",Soporte:"#FFC56B",Sistemas:"#52A5FF",Redes:"#4FD8E0",Cloud:"#FFA94D",Docker:"#6FA8FF"};
+const AREA_C = {Personal:"#E8D7AE",Seguridad:"#FF5C7A",Soporte:"#FFC56B",Sistemas:"#52A5FF",Redes:"#4FD8E0",Cloud:"#FFA94D",Docker:"#6FA8FF"};
 const arrowSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 /* --- proyectos como lista grande con vista previa flotante --- */
@@ -4039,8 +4133,8 @@ const stageEl = (id, h, bleed = 60) => `<div class="stage" id="${id}" style="--H
 function renderList(){
   const host = svcEl; if(!host) return;
   if(!$("#pr-stage")){ host.innerHTML = `<div class="scene sc3" data-luz="2">${stageEl("pr-stage", 620, 70)}<aside class="sc-panel cristal" data-forma="puerta" id="pr-panel" aria-live="polite"></aside></div>`; if(window.cristal) window.cristal.monta(); }
-  const lab = LABX(); if(lab && lab.pr) lab.pr.filter(curCat);
-  const vis = PROJECTS.map((p, i) => [p, i]).filter(([p]) => curCat === "Todos" || p.cats.includes(curCat));
+  const lab = LABX(); if(lab && lab.pr){ lab.pr.filter(curCat); lab.pr.relabel(); }
+  const vis = RACKS.map((p, i) => [p, i]).filter(([p]) => curCat === "Todos" || p.cats.includes(curCat));
   if(curCat !== "Todos" && vis.length && !vis.some(([, i]) => i === prSel)) prShow(vis[0][1]);
   else prShow(prSel, false, true);
 }
@@ -4060,20 +4154,20 @@ function blkDash(p){
 const animIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("anim-off", !e.isIntersecting))) : null;
 const animWatch = el => { if(animIO && el && !el.dataset.io){ el.dataset.io = 1; animIO.observe(el); } };
 function prShow(i, fly = true, hoverOnly = false){
-  prSel = i; const p = PROJECTS[i]; if(!p) return; const lp = L(p), c = prColor(p), en = LANG === "en", panel = $("#pr-panel"); if(!panel) return;
+  prSel = i; const p = RACKS[i]; if(!p) return; const lp = L(p), c = prColor(p), en = LANG === "en", panel = $("#pr-panel"); if(!panel) return;
   panel.style.setProperty("--c", c);
   panel.innerHTML = `<div class="scp">
-    <div class="scp-top"><span class="scp-ico">${ICON(PLOGO[p.id] || AU_ICON_P[p.area] || "server")}</span><div class="scp-plate"><small><b>RACK-0${i + 1}</b> · ${esc(p.host)}</small><small>${esc(PIP[p.id] || "")} · ${esc(tx(PZONE[p.id] || ""))}</small></div>${pill(p.status)}</div>
+    <div class="scp-top"><span class="scp-ico">${ICON(PLOGO[p.id] || AU_ICON_P[p.area] || "server")}</span><div class="scp-plate"><small><b>RACK-0${i + 1}</b> · ${esc(lp.host)}</small><small>${p.otros ? esc(otN()) : `${esc(PIP[p.id] || "")} · ${esc(tx(PZONE[p.id] || ""))}`}</small></div>${pill(p.status)}</div>
     <h3>${esc(lp.title)}</h3><p>${esc(lp.short)}.</p>
-    <p class="scp-sub">${esc(lp.problem)}</p>${p.page ? blkDash(p) : ""}
-    <div class="scp-chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
-    <div class="scp-act"><button type="button" class="btn primary" id="pr-open">${en ? "Open file" : "Abrir ficha"} →</button>${p.page ? `<a class="btn scp-all" href="${p.page}">${en ? `All ${p.n}` : `Las ${p.n}`} ${en ? "practicals" : "prácticas"} ↗</a>` : ""}${p.doc ? `<a class="btn scp-doc" href="${p.doc}" target="_blank" rel="noopener" title="${en ? "Documentation (PDF)" : "Documentación (PDF)"}" aria-label="${en ? "Documentation (PDF)" : "Documentación (PDF)"}">${ICON("file")}</a>` : ""}
-      <span class="scp-n"><b>${String(i + 1).padStart(2, "0")}</b>/${String(PROJECTS.length).padStart(2, "0")}</span>
+    ${p.otros ? otList() : `<p class="scp-sub">${esc(lp.problem)}</p>${p.page ? blkDash(p) : ""}
+    <div class="scp-chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>`}
+    <div class="scp-act"><button type="button" class="btn primary" id="pr-open">${en ? "Open file" : "Abrir ficha"} →</button>${p.page ? `<a class="btn scp-all" href="${p.page}">${en ? `All ${p.n}` : `Las ${p.n}`} ${en ? "practicals" : "prácticas"} ↗</a>` : ""}${p.otros && OTROS.length === 1 ? otGo(OTROS[0], "btn scp-all") : ""}${p.doc ? `<a class="btn scp-doc" href="${p.doc}" target="_blank" rel="noopener" title="${en ? "Documentation (PDF)" : "Documentación (PDF)"}" aria-label="${en ? "Documentation (PDF)" : "Documentación (PDF)"}">${ICON("file")}</a>` : ""}
+      <span class="scp-n"><b>${String(i + 1).padStart(2, "0")}</b>/${String(RACKS.length).padStart(2, "0")}</span>
       <button type="button" class="scp-nav" id="pr-prev" aria-label="${en ? "Previous" : "Anterior"}">${ARW_L}</button><button type="button" class="scp-nav" id="pr-next" aria-label="${en ? "Next" : "Siguiente"}">${ARW_R}</button></div>
-    <div class="scp-face" aria-hidden="true"><i class="led"></i><i class="led a"></i><span class="scp-vent"></span><span class="scp-badge">JASANCHO · ${esc(p.area || "")}</span></div></div>`;
-  animWatch(panel); $("#pr-open").onclick = () => openProject(p);
-  $("#pr-prev").onclick = () => prShow((i - 1 + PROJECTS.length) % PROJECTS.length);
-  $("#pr-next").onclick = () => prShow((i + 1) % PROJECTS.length);
+    <div class="scp-face" aria-hidden="true"><i class="led"></i><i class="led a"></i><span class="scp-vent"></span><span class="scp-badge">JASANCHO · ${esc(lp.area || "")}</span></div></div>`;
+  animWatch(panel); $("#pr-open").onclick = () => openProject(p); panel.querySelectorAll("[data-ot]").forEach(b => b.onclick = () => openOtro(b.dataset.ot));
+  $("#pr-prev").onclick = () => prShow((i - 1 + RACKS.length) % RACKS.length);
+  $("#pr-next").onclick = () => prShow((i + 1) % RACKS.length);
   if(fly && !hoverOnly && window.cristal) window.cristal.pasa(panel);
   const lab = LABX(); if(lab && lab.pr && !hoverOnly) lab.pr.select(i, fly);
 }
@@ -4505,7 +4599,7 @@ window.labReady = k => {
 function stageCaps(){
   const en = LANG === "en";
   const C = {
-    "pr-stage":[en ? `room-01 · ${PROJECTS.length} racks` : `sala-01 · ${PROJECTS.length} racks`, en ? "all online" : "todo en línea", en ? "click a rack to open it" : "pulsa un rack para abrirlo"],
+    "pr-stage":[en ? `room-01 · ${RACKS.length} racks` : `sala-01 · ${RACKS.length} racks`, en ? "all online" : "todo en línea", en ? "click a rack to open it" : "pulsa un rack para abrirlo"],
     "au-stage":[en ? "audit room · 12 checks" : "sala de auditoría · 12 checks", en ? "live" : "en directo", en ? "every object is a check · click it" : "cada objeto es una comprobación · púlsalo"],
     "rk-stage":[en ? `rack-01 · ${STACK.length} servers` : `rack-01 · ${STACK.length} servidores`, "online", en ? "click a server to pull it out" : "pulsa un servidor para sacarlo"],
     "tl-stage":window.TL_MODE === "board" ? [en ? "motherboard · 6 chips" : "placa base · 6 chips", en ? "signal on" : "señal activa", en ? "click a chip to read it" : "pulsa un chip para leerlo"] : [en ? `archive · ${TIMELINE.length} drawers` : `archivo · ${TIMELINE.length} cajones`, en ? "indexing" : "indexando", en ? "click a drawer to open it" : "pulsa un cajón para abrirlo"],
@@ -4528,7 +4622,7 @@ function setLang(l, save){ setTimeout(()=>window.footStamp&&footStamp(),0);
 }
 $("#btn-lang").addEventListener("click",()=>{ setLang(LANG==="es"?"en":"es",true); if(window.termLang) window.termLang(); });
 setLang(LANG,false);
-const OLD_IDS={teleport:"docker",minio:"docker",glpi:"docker",vault:"docker",nft:"sri",cloudflare:"aws"}, hId=location.hash.slice(1), fromHash=P(OLD_IDS[hId]||hId); if(fromHash) setTimeout(()=>openProject(fromHash),50);
+const OLD_IDS={teleport:"docker",minio:"docker",glpi:"docker",vault:"docker",nft:"sri",cloudflare:"aws"}, hId=location.hash.slice(1), fromHash=P(OLD_IDS[hId]||hId); if(fromHash) setTimeout(()=>openProject(fromHash),50); else if(OTROS.some(o=>o.id===hId)) setTimeout(()=>openOtro(hId),50);
 
 /* =================== terminal =================== */
 (function terminal(){
@@ -4539,7 +4633,7 @@ const OLD_IDS={teleport:"docker",minio:"docker",glpi:"docker",vault:"docker",nft
   const files=()=>{
     const f={}; f[tr("sobre-mi.txt","about.txt")]="about"; f[tr("contacto.txt","contact.txt")]="contact"; f["stack.txt"]="stack";
     f[tr("trayectoria.log","background.log")]="timeline"; f[".secreto"]="secret"; f[dirName()+"/"]="dir"; return f; };
-  const projFiles=()=>PROJECTS.map(p=>p.id+".md");
+  const projFiles=()=>[...PROJECTS,...OTROS].map(p=>p.id+".md");
   const line=(html,cls="")=>{ const d=document.createElement("div"); if(cls) d.className=cls; d.innerHTML=html; out.appendChild(d); out.scrollTop=out.scrollHeight; };
   const txt=(s,cls)=>line(esc(s),cls);
   const promptStr=()=>`<span class="tp-u">jasancho@soc</span>:<span class="tp-d">${esc(cwd)}</span>$`;
@@ -4590,10 +4684,11 @@ const OLD_IDS={teleport:"docker",minio:"docker",glpi:"docker",vault:"docker",nft
     cat:a=>{ if(!a[0]) return txt("cat: "+tr("falta el archivo","missing file"),"err");
       let name=a[0].replace(/^~\//,""); let inProj=cwd!=="~";
       if(name.startsWith(dirName()+"/")){ inProj=true; name=name.slice(dirName().length+1); }
-      if(inProj){ const p=PROJECTS.find(x=>x.id+".md"===name||x.id===name); return p?txt(projMD(p)):txt(`cat: ${a[0]}: ${tr("no existe","no such file")}`,"err"); }
+      if(inProj){ const o=OTROS.find(x=>x.id+".md"===name||x.id===name); if(o) return txt(otMD(o));
+        const p=PROJECTS.find(x=>x.id+".md"===name||x.id===name); return p?txt(projMD(p)):txt(`cat: ${a[0]}: ${tr("no existe","no such file")}`,"err"); }
       const k=files()[name]; if(!k||k==="dir") return txt(`cat: ${a[0]}: ${k==="dir"?tr("es un directorio","is a directory"):tr("no existe","no such file")}`,"err"); txt(content[k]()); },
-    projects:()=>line(PROJECTS.map(p=>{const lp=L(p); return `<span class="${p.status==="ok"?"tok":"twarn"}">●</span> <span class="tc">${esc(p.id.padEnd(10," ")).replace(/ /g,"&nbsp;")}</span>${esc(lp.title)}`}).join("<br>")+"<br><span class='dim'>"+tr("→ 'open &lt;id&gt;' para ver uno","→ 'open &lt;id&gt;' to view one")+"</span>"),
-    open:a=>{ const p=P((a[0]||"").replace(/\.md$/,"")); if(!p) return txt(`open: ${a[0]||""}: ${tr("proyecto no encontrado. Prueba 'projects'","project not found. Try 'projects'")}`,"err"); close(); openProject(p); },
+    projects:()=>{ const ancho=Math.max(...projFiles().map(f=>f.length)); line(PROJECTS.map(p=>{const lp=L(p); return `<span class="${p.status==="ok"?"tok":"twarn"}">●</span> <span class="tc">${esc(p.id.padEnd(ancho," ")).replace(/ /g,"&nbsp;")}</span>${esc(lp.title)}`}).concat(OTROS.map(o=>`<span class="tok">●</span> <span class="tc">${esc(o.id.padEnd(ancho," ")).replace(/ /g,"&nbsp;")}</span>${esc(o.name)} <span class="dim">· ${tr("proyecto personal","personal project")}</span>`)).join("<br>")+"<br><span class='dim'>"+tr("→ 'open &lt;id&gt;' para ver uno","→ 'open &lt;id&gt;' to view one")+"</span>"); },
+    open:a=>{ const id=(a[0]||"").replace(/\.md$/,""); if(OTROS.some(o=>o.id===id)){ close(); return openOtro(id); } const p=P(id); if(!p) return txt(`open: ${a[0]||""}: ${tr("proyecto no encontrado. Prueba 'projects'","project not found. Try 'projects'")}`,"err"); close(); openProject(p); },
     status:()=>line(PROJECTS.map(p=>{ const inc=incidentOpen&&N[incidentOpen].p===p.id; const st=inc?`<span class="err">failed</span>`:p.status==="ok"?`<span class="tok">active (running)</span>`:`<span class="twarn">activating</span>`; return `● ${esc((p.host+".service").padEnd(20," ")).replace(/ /g,"&nbsp;")} ${st}`; }).join("<br>")),
     systemctl:a=>CMDS.status(a),
     journalctl:a=>{ SYSLOG.slice(-8).forEach(([ts,h,m,c])=>line(`<span class="dim">${esc(ts)}</span> <span class="tp-u">${esc(h)}</span> <span class="${c==="crit"?"err":c==="okk"?"tok":c==="wrn"?"twarn":""}">${esc(m)}</span>`));
@@ -4649,7 +4744,7 @@ const OLD_IDS={teleport:"docker",minio:"docker",glpi:"docker",vault:"docker",nft
     else if(e.key==="ArrowUp"){ e.preventDefault(); if(hi>0){ hi--; inp.value=hist[hi]; } }
     else if(e.key==="ArrowDown"){ e.preventDefault(); if(hi<hist.length-1){ hi++; inp.value=hist[hi]; } else { hi=hist.length; inp.value=""; } }
     else if(e.key==="Tab"){ e.preventDefault(); const parts=inp.value.split(/\s+/); const last=parts[parts.length-1]||"";
-      let pool = parts.length===1 ? Object.keys(CMDS) : (["open","incident"].includes(parts[0]) ? PROJECTS.map(p=>p.id) : parts[0]==="goto" ? Object.keys(SECTIONS) : (cwd==="~"?Object.keys(files()):projFiles()));
+      let pool = parts.length===1 ? Object.keys(CMDS) : (parts[0]==="open" ? [...PROJECTS,...OTROS].map(p=>p.id) : parts[0]==="incident" ? PROJECTS.map(p=>p.id) : parts[0]==="goto" ? Object.keys(SECTIONS) : (cwd==="~"?Object.keys(files()):projFiles()));
       const m=pool.filter(x=>x.startsWith(last));
       if(m.length===1){ parts[parts.length-1]=m[0]; inp.value=parts.join(" ")+(m[0].endsWith("/")?"":" "); }
       else if(m.length>1){ line(`${promptStr()} ${esc(inp.value)}`,"tline"); line(m.map(esc).join("&nbsp;&nbsp;&nbsp;"),"dim"); } }

@@ -1,12 +1,26 @@
-// Escena de Proyectos: seis racks en arco alrededor de la consola. Mueble, frontales, consola y suelo vienen de Blender
+// Escena de Proyectos: siete racks en arco alrededor de la consola (los seis bloques y «Otros proyectos»: lista RACKS de index.html). Mueble, frontales, consola y suelo vienen de Blender
 // (tools/blender/proyectos.py); aquí va lo que se mueve o cambia: puertas, cajones, luces, bobinas, radar, cables, pantalla y etiquetas.
+function __tele() {                                                                             // pantalla con la imagen de cada proyecto; si hay más de uno, va cambiando de canal
+  const W = 512, H = 380, c = document.createElement("canvas"), g = c.getContext("2d"), fotos = []; c.width = W; c.height = H; let va = 0, reloj = 0;
+  const tex = new p.CanvasTexture(c); tex.colorSpace = p.SRGBColorSpace; tex.anisotropy = 4; tex.generateMipmaps = true;
+  const pinta = i => {
+    g.fillStyle = "#0B0D0C"; g.fillRect(0, 0, W, H); const f = fotos[i]; if (f) { const k = Math.max(W / f.width, H / f.height), w = f.width * k, h = f.height * k; g.filter = "brightness(1.45) saturate(1.1)"; g.drawImage(f, (W - w) / 2, (H - h) / 2, w, h); g.filter = "none"; }
+    g.fillStyle = "rgba(0,0,0,.16)"; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1.5);                 // líneas de barrido
+    const v = g.createRadialGradient(W / 2, H / 2, H * .42, W / 2, H / 2, H * .82); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.5)"); g.fillStyle = v; g.fillRect(0, 0, W, H); tex.needsUpdate = true;
+  };
+  OTROS.slice(0, 6).forEach((o, i) => { const f = new Image(); f.onload = () => { fotos[i] = f; if (i === va) { pinta(i); __go(400); } }; f.src = "/vendor/otros/" + o.img[0].f.replace(/\.webp$/, "-m.webp"); }); pinta(0);
+  const malla = new p.Mesh(Fs(.45, .335, .02), new p.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  return { malla, tick(dt) { if (OTROS.length < 2 || !dt) return; reloj += dt; if (reloj > 5) { reloj = 0; va = (va + 1) % Math.min(6, OTROS.length); pinta(va); } } };
+}
 function wx(s) {
   return Yn(s, e => {
-    const { scene } = e, n = PROJECTS.length, R = 4.4, O = new p.Vector3(0, 0, .6), W = .95, H = 2.2, D = .95, ZF = D / 2 - .03, YS = [1.19, .9, .61, .32], YM = 1.632, YC = 2.035, mono = '"Courier New", monospace';
+    const { scene } = e, n = RACKS.length, R = 4.4, O = new p.Vector3(0, 0, .6), W = .95, H = 2.2, D = .95, ZF = D / 2 - .03, YS = [1.19, .9, .61, .32], YM = 1.632, YC = 2.035, mono = '"Courier New", monospace';
+    const nom = j => (LANG === "en" && PROJECTS_EN[j.id] || {}).host || j.host;             // nombre del equipo; solo cambia con el idioma el de «Otros proyectos»
     const up = j => j.status === "ok" ? je.ok : je.warn, fine = matchMedia("(pointer:fine)").matches;
     e.horneada = true;                                                                       // la oclusión viene de Blender: sin GTAO y con antialias de 4 muestras
     qn(scene, { size: 8, key: 1.2 }); pi(scene, { y: 5, z: -.4, i: 3, dist: 18 });
     e.rig = new Dn(e.camera, { target: [0, .55, -.15], r: 14.6, th: 0, ph: 1.1, sway: .12 });
+    let tele = null;                                                                         // el televisor de «Otros proyectos»
     const all = new p.Group(); all.visible = false; scene.add(all);                         // nada a la vista hasta que el modelo está entero
     let ready = false, start = null;
 
@@ -14,9 +28,9 @@ function wx(s) {
     const quieto = __m3quads([[-.09, YC + .008, D / 2 - .028, .535, .096, 0, 0, 535 / TW, 96 / TH], ...[0, 2, 3].map(k => [-.185, YS[k] + .032, ZF - .006, .252, .102, ...plate(k)])]), movil = __m3quads([[-.185, .032, -.006, .252, .102, ...plate(1)]]);
     const rotulos = (j, i, c) => ct(TW, TH, (g, w, h) => {
       const l = g.createLinearGradient(0, 0, 0, 96); l.addColorStop(0, "#E9E6DE"); l.addColorStop(1, "#B9B6AE"); g.fillStyle = l; g.fillRect(0, 0, w, 98); g.fillStyle = c; g.fillRect(0, 0, 16, 98); g.fillStyle = "#24221E";
-      g.font = "700 54px Helvetica, Arial, sans-serif"; g.fillText(j.host.toUpperCase(), 36, 67); g.font = "700 26px " + mono; g.textAlign = "right"; g.fillStyle = "#6A6353"; g.fillText("RACK-0" + (i + 1), 520, 63); g.textAlign = "left";
+      g.font = "700 54px Helvetica, Arial, sans-serif"; g.fillText(nom(j).toUpperCase(), 36, 67); g.font = "700 26px " + mono; g.textAlign = "right"; g.fillStyle = "#6A6353"; g.fillText("RACK-0" + (i + 1), 520, 63); g.textAlign = "left";
       for (let k = 0; k < 4; k++) {
-        const x = k % 2 * 270, y = 100 + (k >> 1) * 105, t = tx((j.stack || [])[k] || j.host); g.fillStyle = "#EDE6D4"; g.fillRect(x, y, 266, 103); g.fillStyle = "#1F1D19";
+        const x = k % 2 * 270, y = 100 + (k >> 1) * 105, t = tx((j.stack || [])[k] || nom(j)); g.fillStyle = "#EDE6D4"; g.fillRect(x, y, 266, 103); g.fillStyle = "#1F1D19";
         let z = 38, r; do {                                                                   // en una o dos líneas, lo más grande que quepa
           g.font = `700 ${z}px Helvetica, Arial, sans-serif`; r = [""]; for (const q of t.split(" ")) { const a = (r[r.length - 1] + " " + q).trim(); if (g.measureText(a).width <= 226 || !r[r.length - 1]) r[r.length - 1] = a; else r.push(q.replace("·", "")); } r = r.map(a => a.replace(/ ·$/, "")).filter(Boolean); z -= 2;
         } while (z > 18 && (r.length > 2 || r.some(a => g.measureText(a).width > 226)));
@@ -26,7 +40,7 @@ function wx(s) {
 
     // --- racks ---
     const bola = new p.SphereGeometry(.5, 12, 8), barra = Re(.015, .17, .014, .005), tmp = new p.Object3D(), radar = { value: 0 }, reels = [];
-    const T = PROJECTS.map((j, i) => {
+    const T = RACKS.map((j, i) => {
       const a = (i / Math.max(1, n - 1) - .5) * Math.min(2.35, .336 * (n - 1)), g = new p.Group(), inner = new p.Group(), dr = new p.Group(), hinge = new p.Group(), col = new p.Color(AREA_C[j.area] || AREA_C[j.cats[0]] || je.vio).getStyle();
       g.position.set(Math.sin(a) * R, 0, O.z - Math.cos(a) * R); g.rotation.y = -a; g.add(inner); all.add(g); dr.position.set(0, YS[1], ZF); hinge.position.set(-W / 2 + .01, 0, D / 2 + .012); inner.add(dr, hinge);
       const tag = rotulos(j, i, col), tm = new p.MeshStandardMaterial({ map: tag.tex, color: "#D8D8D8", roughness: .9, metalness: 0, envMapIntensity: .5 });
@@ -39,8 +53,8 @@ function wx(s) {
       const pool = bt(col, 1.7, .16); pool.position.set(0, .06, .78); inner.add(pool);
       const hit = new p.Mesh(new p.BoxGeometry(W + .06, H + .1, D + .1)); hit.visible = false; hit.position.y = H / 2 + .05; hit.userData.pick = i; inner.add(hit); e.pickables.push(hit);      // el ratón prueba contra una caja, no contra miles de triángulos
       const dir = new p.Vector3(-Math.sin(a), 0, Math.cos(a)), P = d => g.position.clone().addScaledVector(dir, d).setY(.027), cable = Wi(new p.LineCurve3(P(.6), P(R - .84)), col, .017, .55 + i * .03, 3); all.add(cable);
-      const lb = _n(e, `<b><i style="background:${up(j)};box-shadow:0 0 8px ${up(j)}"></i>${esc(j.host)}</b>`, g, "hn rk", H + .17);
-      return { j, g, inner, dr, hinge, bars, bar, leds, led2, pool, cable, lb, a, col, door: 0, gDoor: 0, open: 0, lift: 0, dim: 0, gDim: 0, d: "" };
+      const lb = _n(e, `<b><i style="background:${up(j)};box-shadow:0 0 8px ${up(j)}"></i>${esc(nom(j))}</b>`, g, "hn rk", H + .17);
+      return { j, tag, g, inner, dr, hinge, bars, bar, leds, led2, pool, cable, lb, a, col, door: 0, gDoor: 0, open: 0, lift: 0, dim: 0, gDim: 0, d: "" };
     });
 
     // --- consola ---
@@ -48,7 +62,7 @@ function wx(s) {
     let sel = -1, hov = null, shown = -2;
     const term = ct(512, 384, (g, w, h, k = -1) => {
       g.fillStyle = "#120A02"; g.fillRect(0, 0, w, h); g.font = "700 28px " + mono; g.shadowColor = g.fillStyle = Ne.AMBER; g.shadowBlur = 9; g.fillText("core-sw# show racks", 24, 48);
-      PROJECTS.slice(0, 7).forEach((j, i) => { const y = 98 + i * 40; if (i === k) { g.shadowBlur = 0; g.fillRect(14, y - 28, w - 28, 38); g.fillStyle = "#120A02"; } g.fillText(`${i === k ? ">" : " "} ${String(i + 1).padStart(2, "0")} ${j.host.padEnd(11)}${j.status === "ok" ? "up" : "wip"}`, 24, y); g.fillStyle = Ne.AMBER; g.shadowBlur = 9; }); cs(g, w, h);
+      RACKS.slice(0, 7).forEach((j, i) => { const y = 98 + i * 40; if (i === k) { g.shadowBlur = 0; g.fillRect(14, y - 28, w - 28, 38); g.fillStyle = "#120A02"; } g.fillText(`${i === k ? ">" : " "} ${String(i + 1).padStart(2, "0")} ${nom(j).padEnd(11)}${j.status === "ok" ? "up" : "wip"}`, 24, y); g.fillStyle = Ne.AMBER; g.shadowBlur = 9; }); cs(g, w, h);
     });
     const show = k => { if (k !== shown) { shown = k; term.redraw(k); } };
     const scr = new p.Mesh(Fs(.47, .35, .028), new p.MeshBasicMaterial({ map: term.tex, toneMapped: false })), glow = bt(Ne.AMBER, 1.3, .08); scr.position.set(0, 1.11, .096); glow.position.set(0, 1.11, .4); con.add(scr, glow);
@@ -61,12 +75,13 @@ function wx(s) {
     const haz = new p.Mesh(new p.CylinderGeometry(.35, 1, 4.2, 32, 1, true), new p.MeshBasicMaterial({ color: "#8CC8FF", transparent: true, opacity: 0, blending: p.AdditiveBlending, depthWrite: false, side: p.DoubleSide, toneMapped: false })); haz.visible = false; all.add(haz);
 
     // --- piezas de Blender ---
-    const frente = { sri: ["rejilla", "puertos", "mandos"], samba: ["discos", "mandos", "rejilla"], docker: ["puertos", "turbinas", "discos"], aws: ["cinta", "rejilla", "turbinas"], pfsense: ["puertos", "mandos", "rejilla"], wazuh: ["mandos", "cinta", "discos"] }, caras = Object.keys(frente);
+    const frente = { sri: ["rejilla", "puertos", "mandos"], samba: ["discos", "mandos", "rejilla"], docker: ["puertos", "turbinas", "discos"], aws: ["cinta", "rejilla", "turbinas"], pfsense: ["puertos", "mandos", "rejilla"], wazuh: ["mandos", "cinta", "discos"], otros: ["cinta", "turbinas", "rejilla"] }, caras = Object.keys(frente);
     __m3load(e, "proyectos", { sala: ["sala"], suelo: ["suelo"], mueble: ["caja", "puerta"], frentes: [...caras, "discos", "puertos", "rejilla", "turbinas", "mandos", "cinta", "bobina"], bandeja: ["bandeja"] }, { suelo: __m3suelo(13.4, 6.48, .72, 6.498, 5.9) }).then(m => {
       m.suelo.castShadow = false; all.add(m.sala, m.suelo);
       T.forEach((t, i) => {
-        const c = frente[t.j.id] ? t.j.id : caras[i % 6]; t.inner.add(m.caja.clone(), __m3une([[m[c], 0, YM, ZF], ...frente[c].map((u, k) => [m[u], 0, YS[k ? k + 1 : 0], ZF])])); t.hinge.add(m.puerta.clone()); t.tray = m.bandeja.clone(); t.tray.visible = false; t.dr.add(m.discos.clone(), t.tray);
+        const c = frente[t.j.id] ? t.j.id : caras[i % caras.length]; t.inner.add(m.caja.clone(), __m3une([[m[c], 0, YM, ZF], ...frente[c].map((u, k) => [m[u], 0, YS[k ? k + 1 : 0], ZF])])); t.hinge.add(m.puerta.clone()); t.tray = m.bandeja.clone(); t.tray.visible = false; t.dr.add(m.discos.clone(), t.tray);
         if (t.j.id === "aws") for (const k of [-1, 1]) { const b = m.bobina.clone(); b.position.set(k * .185, YM + .062, ZF - .014); b.castShadow = false; t.inner.add(b); reels.push(b); }
+        if (t.j.id === "otros") { tele = __tele(); tele.malla.position.set(-.125, YM + .03, ZF - .02); t.inner.add(tele.malla); }
         if (t.j.id === "wazuh") { const r = new p.Mesh(new p.CircleGeometry(.197, 48), new p.ShaderMaterial({
           uniforms: { t: radar }, toneMapped: false, vertexShader: "varying vec2 v; void main(){ v = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
           fragmentShader: `uniform float t; varying vec2 v;
@@ -99,6 +114,7 @@ function wx(s) {
       const t = T[i]; if (!t) return null; const v = t.g.localToWorld(new p.Vector3(0, 1.3, .4)).project(e.camera), r = e.el.getBoundingClientRect(), b = e.bleed;
       return { x: r.left - b + (v.x + 1) / 2 * (r.width + 2 * b), y: r.top - b + (1 - v.y) / 2 * (r.height + 2 * b) };
     };
+    let habla = LANG; e.relabel = () => { if (habla === LANG) return; habla = LANG; T.forEach(t => { t.lb.el.querySelector("b").lastChild.textContent = nom(t.j); t.tag.redraw(); }); term.redraw(shown); };
     e.home = () => e.rig.goHome(1.6); e.poke = () => { idle = 0; };
     e.filter = c => T.forEach(t => { t.gDim = c === "Todos" || t.j.cats.includes(c) ? 0 : 1; });
     e.onHover = i => { hov = i; T.forEach((t, k) => t.lb.el.classList.toggle("hv", k === i)); marca(); show(i ?? sel); if (i != null && fine && window.prShow) window.prShow(i, false, true); };
@@ -118,7 +134,7 @@ function wx(s) {
         t.bars.material.emissiveIntensity = em * l; t.pool.material.opacity = po * l * k; t.cable.tick(Bt ? 0 : dt * (on ? 2.2 : 1)); t.cable.userData.flow.material.opacity = l * k; t.cable.userData.base.material.opacity = .22 * l * k;
         t.leds.mesh.visible = t.led2.mesh.visible = l > .4; t.leds.tick(foco === i ? dt * 2 : dt); t.led2.tick(dt); const d = l.toFixed(2); if (d !== t.d) t.lb.el.style.setProperty("--dim", t.d = d);
       });
-      lamps.tick(dt); if (!Bt) { radar.value = (radar.value + dt) % 6981.317; reels.forEach(r => { r.rotation.z -= dt * 1.1; }); }
+      if (tele) tele.tick(Bt ? 0 : dt); lamps.tick(dt); if (!Bt) { radar.value = (radar.value + dt) % 6981.317; reels.forEach(r => { r.rotation.z -= dt * 1.1; }); }
       brillo = Et(brillo, foco >= 0 ? 1 : 0, 3, dt); golpe = Et(golpe, 0, 2.2, dt); haz.visible = brillo > .01; haz.material.opacity = brillo * .025 + golpe * .05;
       idle += dt; if (idle > 14 && sel >= 0 && hov == null) { idle = -999; e.rig.goHome(1.2); }
     };

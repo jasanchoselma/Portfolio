@@ -61,7 +61,7 @@ function Ix(s) {
 
     // 6 · máquina de escribir
     EM.c = grupo(EM.g, .1, 1.036, -.11);
-    const hoja = plano(.4, .5, papel(ct(400, 500, (c, w, h) => { c.fillStyle = "#F2EBDA"; c.fillRect(0, 0, w, h); c.fillStyle = "#26231E"; c.font = "700 34px " + mono; ["/* humans.txt */", "", "TEAM", " José Antonio", " Sancho Selma", "", "SITE", " hecho a mano"].forEach((t, i) => c.fillText(t, 34, 70 + i * 48)); }).tex, { side: p.DoubleSide }), 0, .27, -.075, EM.c); hoja.rotation.x = -.22;
+    const hoja = plano(.4, .5, papel(ct(400, 500, (c, w, h) => { c.fillStyle = "#F2EBDA"; c.fillRect(0, 0, w, h); c.fillStyle = "#26231E"; c.font = "700 34px " + mono; ["/* humans.txt */", "", "TEAM", " José Antonio", " Sancho Selma", "", "SITE", " sin cookies"].forEach((t, i) => c.fillText(t, 34, 70 + i * 48)); }).tex, { side: p.DoubleSide }), 0, .27, -.075, EM.c); hoja.rotation.x = -.22;
     const nota = plano(.24, .075, papel(ct(320, 100, (c, w, h) => { c.fillStyle = "#EFE8D6"; c.fillRect(0, 0, w, h); c.fillStyle = "#1F1D19"; c.font = "700 46px " + mono; c.textAlign = "center"; c.fillText("robots.txt", w / 2, 65); }).tex), -.5, .795, .33, EM.g); nota.rotation.set(-.35, .2, 0);
 
     // 7 · consola: servicios, registro y tráfico en un solo dibujo

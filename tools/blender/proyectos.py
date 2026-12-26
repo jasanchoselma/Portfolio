@@ -1,9 +1,9 @@
-"""Escena de Proyectos: seis racks con el mismo mueble y un módulo propio cada uno, consola de mando, silla y suelo técnico.
+"""Escena de Proyectos: siete racks (seis bloques de prácticas y «Otros proyectos») con el mismo mueble y un módulo propio cada uno, consola de mando, silla y suelo técnico.
 
 Uso:  pip install bpy pillow numpy
       python tools/blender/proyectos.py [muestras]      →  vendor/3d/proyectos.bin y vendor/3d/proyectos-*.webp
 
-El suelo y los cables se hornean con seis racks en arco (N): si cambia el número de proyectos hay que volver a hornear.
+El suelo y los cables se hornean con siete racks en arco (N): si cambia el número de racks hay que volver a hornear. Añadir un proyecto a «Otros proyectos» no lo cambia.
 """
 import os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -12,7 +12,7 @@ random.seed(12); OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 SPP = int(sys.argv[1]) if len(sys.argv) > 1 else 48; ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 else None
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-N, ARCO, OZ = 6, 4.4, .6                                            # número de racks, radio del arco y centro (la consola)
+N, ARCO, OZ = 7, 4.4, .6                                            # número de racks, radio del arco y centro (la consola)
 W, H, D = .95, 2.2, .95                                             # mueble
 E, UH = .81, .27                                                    # ancho y alto de una unidad
 YS, YM, YC = (1.19, .9, .61, .32), 1.632, 2.035                     # unidades (la segunda es el cajón), módulo grande y cabecera
@@ -243,6 +243,19 @@ def m_wazuh(p):                                                   # radar (lo di
     p.box(.13, .15, .01, GRAPH, .28, -.16, -.024, .001)
 
 
+def m_otros(p):                                                   # televisor: la imagen del proyecto la pone la web en la pantalla
+    sx, sy = -.125, .03; marco(p, [rrect(.5, .385, .05, sx, sy), rrect(.17, .43, .02, .278, .03)], CREAM); p.box(.52, .4, .006, INK, sx, sy, -.046, .001)
+    with p.at(sx, sy, .004): p.plate(rrect(.535, .42, .06, seg=6), .03, WOOD, .012, [rrect(.485, .37, .05, seg=6)], seg=2)
+    with p.at(sx, sy, -.006): p.plate(rrect(.5, .385, .05, seg=6), .03, GRAPH, .012, [rrect(.44, .325, .045, seg=6)], seg=2)
+    with p.at(.278, .03, -.006): p.plate(rrect(.172, .432, .018), .02, STEEL, .002, [rrect(.12, .011, .005, 0, -.185 + k * .022) for k in range(7)], seg=1); p.box(.13, .16, .004, INK, 0, -.12, -.022, .001)
+    for y, r in ((.14, .056), (.01, .046)):                          # canal y volumen
+        with p.at(.278, .03 + y, -.004):
+            p.lathe([(r * 1.22, 0), (r * 1.22, .005), (r * 1.02, .006)], CHROME, 32); p.lathe([(r, .004), (r * .95, .03), (r * .86, .036), (0, .036)], GRAPH, 28); p.box(.009, r * 1.5, .012, CREAM, 0, 0, .034, .003)
+            for k in range(8): a = k * pi / 4; p.box(.005, .009, .002, INK, r * 1.42 * math.cos(a), r * 1.42 * math.sin(a), .002, .0005, rz=a - pi / 2)
+    for i in range(4): p.box(.052, .026, .018, [RED, SAND, SAND, SAND][i], -.31 + i * .062, -.222, .003, .005, seg=2)
+    with p.at(.08, -.222, 0): p.lathe([(.018, 0), (.018, .006), (.014, .01), (0, .01)], CHROME, 18)
+
+
 # ------------------------------------------------------------------ bandeja del cajón (z=0 en la cara del frontal; se guarda hacia atrás)
 def bandeja(p):
     d, y0 = .78, -UH / 2 + .02; z = -d / 2 - .05
@@ -336,8 +349,8 @@ def bake(q, k, size, *con, dist, edge): ver(q.ob, *con); want(k) and q.bake(size
 
 mueble = grupo("mueble", dict(caja=caja, puerta=puerta), 1024 if want("mueble") else 0, f"{OUT}/proyectos-mueble.webp", paso=3, dist=.3, spp=SPP, edge=.01)
 # cada módulo y cada tipo de unidad va una sola vez; la web los junta en el frente de cada rack
-FR = dict(sri=m_sri, samba=m_samba, docker=m_docker, aws=m_aws, pfsense=m_pfsense, wazuh=m_wazuh, discos=u_discos, puertos=u_puertos, rejilla=u_rejilla, turbinas=u_turbinas, mandos=u_mandos, cinta=u_cinta, bobina=bobina)
-frentes = grupo("frentes", FR, 1536 if want("frentes") else 0, f"{OUT}/proyectos-frentes.webp", fuera=(0, 0, -1), dist=.12, spp=SPP, edge=.007)
+FR = dict(sri=m_sri, samba=m_samba, docker=m_docker, aws=m_aws, pfsense=m_pfsense, wazuh=m_wazuh, otros=m_otros, discos=u_discos, puertos=u_puertos, rejilla=u_rejilla, turbinas=u_turbinas, mandos=u_mandos, cinta=u_cinta, bobina=bobina)
+frentes = grupo("frentes", FR, 1664 if want("frentes") else 0, f"{OUT}/proyectos-frentes.webp", fuera=(0, 0, -1), dist=.12, spp=SPP, edge=.007)
 ban = Part("bandeja"); ban.fuera = np.array((0, -1., 0)); bandeja(ban); ban.build(.0015); bake(ban, "bandeja", 512, dist=.18, edge=.006)
 # bulto de cada rack para la sombra del suelo
 bul = Part("bulto")
